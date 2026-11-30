@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-30T00:12:27.889Z",
+ "updated_at": "2026-11-30T00:13:19.235Z",
  "count": 579,
  "badges": [
   {
@@ -17,6 +17,9 @@
    "removed_at": null,
    "campaign": {
     "game": "Old School RuneScape",
+    "start": "2026-12-01T00:00:00Z",
+    "end": "2026-12-27T23:59:00Z",
+    "note_extra": "Watch 60 minutes of any channel streaming in the Old School RuneScape category during December 2026.",
     "source": "manual"
    },
    "notified": {},
