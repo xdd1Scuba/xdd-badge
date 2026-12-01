@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-01T12:11:18.266Z",
+ "updated_at": "2026-12-01T12:12:19.367Z",
  "count": 590,
  "badges": [
   {
@@ -15,12 +15,17 @@
    "first_seen": "2026-12-01T12:10:41.145Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "game": "Rust",
+    "note": "透過訂閱或贈訂分類為 Rust 的實況主獲得",
+    "note_extra": "This badge was earned by subscribing or gifting a sub to a streamer in the Rust category during Rustmas 2026.",
+    "source": "manual"
+   },
    "notified": {},
-   "type": null,
+   "type": "sub",
    "column": null,
    "cmd": null,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "set_id": "dragonwilds-prayer-icon",
@@ -36,7 +41,7 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
-    "game": "Rust",
+    "game": "RuneScape: Dragonwilds",
     "source": "manual"
    },
    "notified": {},
