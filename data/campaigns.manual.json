@@ -346,8 +346,8 @@
       {
         "id": "68puyy7",
         "show": true,
-        "title": "SUB/GIFT",
-        "title2": "",
+        "title": "訂閱/贈訂",
+        "title2": "SUB/GIFT",
         "to": "2026-12-03T11:27:00Z",
         "end_mode": "zero",
         "end_text": "",
@@ -373,8 +373,8 @@
       {
         "id": "d911u7u",
         "show": true,
-        "title": "30 MINS",
-        "title2": "",
+        "title": "看 30 分鐘",
+        "title2": "30 MINS",
         "to": "2026-12-03T11:27:00Z",
         "end_mode": "zero",
         "end_text": "",
