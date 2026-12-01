@@ -720,6 +720,11 @@
     "cmd": "!DOOM",
     "reviewed": true
   },
+  "dragonwilds-prayer-icon/1": {
+    "game": "Rust",
+    "column": "left",
+    "reviewed": true
+  },
   "edgerunners-talia/1": {
     "game": "Cyberpunk 2077",
     "start": "2026-10-19T22:01:00Z",
