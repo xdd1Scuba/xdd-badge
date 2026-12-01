@@ -1135,6 +1135,11 @@
     "column": "left",
     "reviewed": true
   },
+  "witcher-holidays-geralt/1": {
+    "game": "Witcher 3: Wild Hunt Remastered",
+    "note_extra": "This badge was earned by watching a streamer in The Witcher 3: Wild Hunt Remastered category for 30 minutes",
+    "reviewed": true
+  },
   "witchspire-logo/1": {
     "game": "Witchspire",
     "start": "2026-10-21T16:00:00Z",
