@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-01T10:36:10.840Z",
+ "updated_at": "2026-12-01T10:36:44.970Z",
  "count": 586,
  "badges": [
   {
@@ -42,6 +42,8 @@
    "removed_at": null,
    "campaign": {
     "game": "Two Point Museum",
+    "note": "觀看分類為 Two Point Museum 的實況主 30 分鐘獲得",
+    "note_extra": "This badge was earned by watching a streamer in the Two Point Museum category for 30 minutes.",
     "source": "manual"
    },
    "notified": {},
