@@ -865,7 +865,9 @@
     "game": "Charity",
     "note": "透過在 Twitch Together for Good 2026 捐贈 100  美元來獲得",
     "note_extra": "This badge was earned by donating $100 or more during Twitch Together for Good 2026!",
-    "type": "sub",
+    "tags": "other",
+    "tags_manual": true,
+    "type": "other",
     "column": "sub",
     "reviewed": true
   },
