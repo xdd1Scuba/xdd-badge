@@ -769,6 +769,12 @@
     "end": "2026-10-20T22:00:00Z",
     "minutes": 15
   },
+  "extractionin/1": {
+    "game": "Escape from Tarkov",
+    "type": "free",
+    "column": "left",
+    "reviewed": true
+  },
   "fallout-76-world-pets/1": {
     "game": "Fallout 76",
     "start": "2026-12-01T17:00:00Z",
