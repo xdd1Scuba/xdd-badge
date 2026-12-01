@@ -1044,6 +1044,7 @@
   },
   "two-point-dino/1": {
     "game": "Two Point Museum",
+    "column": "left",
     "reviewed": true
   },
   "two-point-pet-rock/1": {
