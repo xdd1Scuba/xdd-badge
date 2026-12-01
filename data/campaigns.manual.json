@@ -589,6 +589,13 @@
     "end": "2026-10-20T22:00:00Z",
     "minutes": 15
   },
+  "fallout-76-world-pets/1": {
+    "game": "Fallout 76",
+    "start": "2026-12-01T17:00:00Z",
+    "end": "2026-12-28T04:59:00Z",
+    "note_extra": "This badge was earned by subscribing or gifting a sub to a Fallout 76 creator during the launch of Fallout 76 World Pets.",
+    "reviewed": true
+  },
   "final-fantasy-xiv-fan-festival-2026-jp---alpha-chat/1": {
     "game": "Final Fantasy XIV Online",
     "start": "2026-10-30T15:00:00Z",
