@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-01T23:44:45.618Z",
+ "updated_at": "2026-12-01T23:45:17.931Z",
  "count": 612,
  "badges": [
   {
@@ -715,13 +715,14 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
+    "game": "Charity",
     "note": "透過在 Twitch Together for Good 2026 捐贈 50  美元來獲得",
     "note_extra": "This badge was earned by donating $50 or more during Twitch Together for Good 2026!",
     "source": "manual"
    },
    "notified": {},
-   "type": null,
-   "column": "left",
+   "type": "other",
+   "column": "sub",
    "cmd": null,
    "reviewed": true
   },
