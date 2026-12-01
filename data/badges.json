@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-01T10:38:43.965Z",
+ "updated_at": "2026-12-01T10:39:12.108Z",
  "count": 586,
  "badges": [
   {
@@ -140,7 +140,11 @@
    "first_seen": "2026-11-30T19:06:41.332Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "note": "透過在 Twitch Together for Good 2026 捐贈 50  美元來獲得",
+    "note_extra": "This badge was earned by donating $50 or more during Twitch Together for Good 2026!",
+    "source": "manual"
+   },
    "notified": {},
    "type": null,
    "column": "left",
@@ -160,7 +164,11 @@
    "first_seen": "2026-11-30T19:06:41.332Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "note": "透過在 Twitch Together for Good 2026 捐贈 100  美元來獲得",
+    "note_extra": "This badge was earned by donating $100 or more during Twitch Together for Good 2026!",
+    "source": "manual"
+   },
    "notified": {},
    "type": null,
    "column": "left",
