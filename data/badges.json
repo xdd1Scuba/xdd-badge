@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-01T11:54:55.172Z",
+ "updated_at": "2026-12-01T12:02:28.025Z",
  "count": 589,
  "badges": [
   {
@@ -341,7 +341,9 @@
    "removed_at": null,
    "campaign": {
     "game": "Old School RuneScape",
-    "note_extra": "Watch 60 minutes of any channel streaming in the RuneScape category",
+    "start": "2026-12-02T11:00:00Z",
+    "end": "2026-12-17T23:59:00Z",
+    "note_extra": "This badge was earned by watching 60 minutes of any channel streaming in the RuneScape category.",
     "source": "manual"
    },
    "notified": {},
