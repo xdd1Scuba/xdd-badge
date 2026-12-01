@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-01T11:10:42.648Z",
+ "updated_at": "2026-12-01T11:12:24.269Z",
  "count": 588,
  "badges": [
   {
@@ -15,12 +15,15 @@
    "first_seen": "2026-12-01T11:10:42.648Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "game": "Witcher 3: Wild Hunt Remastered",
+    "source": "manual"
+   },
    "notified": {},
    "type": null,
-   "column": null,
+   "column": "left",
    "cmd": null,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "set_id": "witcher-holidays-geralt",
