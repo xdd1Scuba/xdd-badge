@@ -1,7 +1,27 @@
 {
- "updated_at": "2026-12-01T12:41:42.313Z",
- "count": 592,
+ "updated_at": "2026-12-01T16:08:49.630Z",
+ "count": 593,
  "badges": [
+  {
+   "set_id": "extractionin",
+   "id": "1",
+   "title": "Extraction_in",
+   "description": "Hold the Point is in Escape from Tarkov! Watch EFT streamers fight off massive waves of Scavs on Woods while you earn in-game rewards just for tuning in!\nPlus, watch any streamer live in the EFT category for 15 min to unlock the exclusive \"Extraction_in\" chat badge!",
+   "click_action": null,
+   "click_url": null,
+   "image_url_1x": "https://static-cdn.jtvnw.net/badges/v1/bb2454a9-57b8-42e5-8fa1-d5f34d13438b/1",
+   "image_url_2x": "https://static-cdn.jtvnw.net/badges/v1/bb2454a9-57b8-42e5-8fa1-d5f34d13438b/2",
+   "image_url_4x": "https://static-cdn.jtvnw.net/badges/v1/bb2454a9-57b8-42e5-8fa1-d5f34d13438b/3",
+   "first_seen": "2026-12-01T16:08:49.630Z",
+   "baseline": false,
+   "removed_at": null,
+   "campaign": null,
+   "notified": {},
+   "type": null,
+   "column": null,
+   "cmd": null,
+   "reviewed": false
+  },
   {
    "set_id": "festive-gift",
    "id": "1",
@@ -159,13 +179,15 @@
    "removed_at": null,
    "campaign": {
     "game": "Two Point Museum",
+    "start": "2026-12-01T15:00:00Z",
+    "end": "2026-12-29T02:58:00Z",
     "note": "透過訂閱或贈訂分類為 Two Point Museum 的實況主獲得",
     "note_extra": "This badge was earned by subscribing or gifting a sub to a streamer in the Two Point Museum category.",
     "source": "manual"
    },
    "notified": {},
    "type": null,
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
