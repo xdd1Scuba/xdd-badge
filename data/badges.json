@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-01T16:54:43.209Z",
+ "updated_at": "2026-12-01T17:19:54.226Z",
  "count": 595,
  "badges": [
   {
@@ -15,12 +15,15 @@
    "first_seen": "2026-12-01T16:54:43.209Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "note_extra": "This badge was earned by watching Clix during Clixmas!",
+    "source": "manual"
+   },
    "notified": {},
    "type": null,
    "column": null,
    "cmd": null,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "set_id": "santa-clix",
