@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-01T02:04:14.227Z",
+ "updated_at": "2026-12-01T03:00:16.780Z",
  "count": 584,
  "badges": [
   {
@@ -44,9 +44,9 @@
    "campaign": null,
    "notified": {},
    "type": null,
-   "column": null,
+   "column": "left",
    "cmd": null,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "set_id": "giving",
@@ -64,9 +64,9 @@
    "campaign": null,
    "notified": {},
    "type": null,
-   "column": null,
+   "column": "left",
    "cmd": null,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "set_id": "givinger",
@@ -84,9 +84,9 @@
    "campaign": null,
    "notified": {},
    "type": null,
-   "column": null,
+   "column": "left",
    "cmd": null,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "set_id": "givingest",
@@ -104,9 +104,9 @@
    "campaign": null,
    "notified": {},
    "type": null,
-   "column": null,
+   "column": "left",
    "cmd": null,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "set_id": "runescape-santa-hat",
