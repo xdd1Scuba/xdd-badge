@@ -263,15 +263,15 @@
         "clear": false
       },
       {
-        "id": "ih7pbqs",
-        "show": false,
-        "title": "60 MINS",
-        "title2": "60分鐘解鎖",
-        "to": "2026-11-21T08:34:00Z",
+        "id": "uyn0h4x",
+        "show": true,
+        "title": "RuneScape Santa Hat",
+        "title2": "",
+        "to": "2026-12-03T03:08:00Z",
         "end_mode": "zero",
         "end_text": "",
         "images": [
-          "https://static-cdn.jtvnw.net/badges/v1/95507c79-f87e-4a0d-9940-92af830b3b36/3"
+          "https://static-cdn.jtvnw.net/badges/v1/2bee9264-647c-4bdc-921f-cb5e651b1c64/3"
         ],
         "layout": "auto",
         "show_cd": false,
@@ -281,7 +281,7 @@
         "note1": "",
         "note2": "",
         "show_img": true,
-        "badge": "runescape-bones/1",
+        "badge": "runescape-santa-hat/1",
         "x": 1360,
         "y": 740,
         "w": 520,
@@ -420,24 +420,17 @@
           "y": 958,
           "w": 440,
           "h": 106,
-          "show": true
+          "show": false
         },
         "wpnfgbq": {
           "x": 1054,
           "y": 958,
           "w": 440,
           "h": 106,
-          "show": true
+          "show": false
         },
         "pz2uqyd": {
           "x": 1464,
-          "y": 958,
-          "w": 440,
-          "h": 106,
-          "show": false
-        },
-        "ih7pbqs": {
-          "x": 1006,
           "y": 958,
           "w": 440,
           "h": 106,
