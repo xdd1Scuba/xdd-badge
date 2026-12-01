@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-01T11:54:02.041Z",
+ "updated_at": "2026-12-01T11:54:55.172Z",
  "count": 589,
  "badges": [
   {
@@ -64,6 +64,7 @@
    "removed_at": null,
    "campaign": {
     "game": "Witcher 3: Wild Hunt Remastered",
+    "note": "觀看分類為 The Witcher 3: Wild Hunt Remastered 的實況主 30 分鐘獲得",
     "note_extra": "This badge was earned by watching a streamer in The Witcher 3: Wild Hunt Remastered category for 30 minutes",
     "source": "manual"
    },
