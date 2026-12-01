@@ -1039,6 +1039,12 @@
     "note_extra": "Watch 60 minutes of any channel streaming in the Old School RuneScape category during December 2026.",
     "reviewed": true
   },
+  "rustmas-2026/1": {
+    "game": "Rust",
+    "note_extra": "This badge was earned by subscribing or gifting a sub to a streamer in the Rust category during Rustmas 2026.",
+    "type": "sub",
+    "reviewed": true
+  },
   "scored-big/1": {
     "game": "Grand Theft Auto VI",
     "start": "2026-11-18T11:00:00Z",
