@@ -633,6 +633,10 @@
     "column": "sub",
     "reviewed": true
   },
+  "apex-sigil/1": {
+    "note_extra": "This badge was earned by watching a streamer in the Apex Legends category for 30 minutes",
+    "reviewed": true
+  },
   "beagoldfish/1": {
     "game": "任意分類",
     "start": "2026-10-20T19:00:00Z",
