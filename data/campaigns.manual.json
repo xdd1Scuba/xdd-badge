@@ -641,6 +641,10 @@
     "column": "hide",
     "reviewed": true
   },
+  "giving/1": {
+    "column": "left",
+    "reviewed": true
+  },
   "gold-chain/1": {
     "start": "2026-11-18T11:00:00Z",
     "end": "2026-12-01T07:59:00Z",
