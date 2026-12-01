@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-01T10:34:34.305Z",
+ "updated_at": "2026-12-01T10:35:05.883Z",
  "count": 586,
  "badges": [
   {
@@ -15,10 +15,13 @@
    "first_seen": "2026-12-01T10:20:46.955Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "game": "Two Point Museum",
+    "source": "manual"
+   },
    "notified": {},
    "type": null,
-   "column": null,
+   "column": "left",
    "cmd": null,
    "reviewed": true
   },
@@ -35,12 +38,15 @@
    "first_seen": "2026-12-01T10:20:46.955Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "game": "Two Point Museum",
+    "source": "manual"
+   },
    "notified": {},
    "type": null,
    "column": null,
    "cmd": null,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "set_id": "fallout-76-world-pets",
