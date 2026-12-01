@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-01T16:10:34.064Z",
+ "updated_at": "2026-12-01T16:22:00.739Z",
  "count": 593,
  "badges": [
   {
@@ -243,6 +243,8 @@
     "end": "2026-12-28T04:59:00Z",
     "note": "透過訂閱或贈訂分類為 Fallout 76 的實況主獲得",
     "note_extra": "This badge was earned by subscribing or gifting a sub to a Fallout 76 creator during the launch of Fallout 76 World Pets.",
+    "drop_id": "ed9141d3-f019-4f1c-9264-20128a824aee",
+    "drop_src": "dashboard",
     "source": "manual"
    },
    "notified": {},
