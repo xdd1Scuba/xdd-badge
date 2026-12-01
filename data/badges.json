@@ -1,7 +1,27 @@
 {
- "updated_at": "2026-12-01T11:24:19.284Z",
- "count": 588,
+ "updated_at": "2026-12-01T11:30:50.887Z",
+ "count": 589,
  "badges": [
+  {
+   "set_id": "dragonwilds-prayer-icon",
+   "id": "1",
+   "title": "Dragonwilds Prayer Icon",
+   "description": "This badge was awarded to viewers who tuned in to an eligible RuneScape: Dragonwilds stream celebrating the launch of Luminance, including the Prayer Skill. ",
+   "click_action": null,
+   "click_url": null,
+   "image_url_1x": "https://static-cdn.jtvnw.net/badges/v1/ab888886-d15d-47d5-925a-69255dbc9fb4/1",
+   "image_url_2x": "https://static-cdn.jtvnw.net/badges/v1/ab888886-d15d-47d5-925a-69255dbc9fb4/2",
+   "image_url_4x": "https://static-cdn.jtvnw.net/badges/v1/ab888886-d15d-47d5-925a-69255dbc9fb4/3",
+   "first_seen": "2026-12-01T11:30:50.887Z",
+   "baseline": false,
+   "removed_at": null,
+   "campaign": null,
+   "notified": {},
+   "type": null,
+   "column": null,
+   "cmd": null,
+   "reviewed": false
+  },
   {
    "set_id": "witcher-holidays-ciri",
    "id": "1",
