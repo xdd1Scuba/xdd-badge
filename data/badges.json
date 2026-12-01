@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-01T10:20:46.955Z",
+ "updated_at": "2026-12-01T10:34:34.305Z",
  "count": 586,
  "badges": [
   {
@@ -20,7 +20,7 @@
    "type": null,
    "column": null,
    "cmd": null,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "set_id": "two-point-pet-rock",
