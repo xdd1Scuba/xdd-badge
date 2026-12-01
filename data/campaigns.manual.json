@@ -342,6 +342,33 @@
         "h": 300,
         "colors": null,
         "clear": false
+      },
+      {
+        "id": "68puyy7",
+        "show": true,
+        "title": "SUB/GIFT",
+        "title2": "",
+        "to": "2026-12-03T11:27:00Z",
+        "end_mode": "zero",
+        "end_text": "",
+        "images": [
+          "https://static-cdn.jtvnw.net/badges/v1/6384f1b7-ba6d-4caf-8b00-330182524219/3"
+        ],
+        "layout": "auto",
+        "show_cd": false,
+        "to_mode": "time",
+        "show_n1": false,
+        "show_n2": false,
+        "note1": "",
+        "note2": "",
+        "show_img": true,
+        "badge": "witcher-holidays-ciri/1",
+        "x": 1360,
+        "y": 740,
+        "w": 520,
+        "h": 300,
+        "colors": null,
+        "clear": false
       }
     ],
     "game": {
