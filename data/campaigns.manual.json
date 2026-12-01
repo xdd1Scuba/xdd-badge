@@ -303,7 +303,7 @@
         "layout": "auto",
         "show_cd": true,
         "to_mode": "badge",
-        "show_n1": true,
+        "show_n1": false,
         "show_n2": false,
         "note1": "",
         "note2": "",
@@ -466,6 +466,13 @@
         "uyn0h4x": {
           "x": 1464,
           "y": 958,
+          "w": 440,
+          "h": 106,
+          "show": true
+        },
+        "jq1oa3n": {
+          "x": 1015,
+          "y": 962,
           "w": 440,
           "h": 106,
           "show": true
