@@ -1,7 +1,47 @@
 {
- "updated_at": "2026-12-01T17:20:36.320Z",
- "count": 595,
+ "updated_at": "2026-12-01T18:26:24.032Z",
+ "count": 597,
  "badges": [
+  {
+   "set_id": "apex-sigil",
+   "id": "1",
+   "title": "Apex Sigil",
+   "description": "This badge was earned by watching a streamer in the Apex Legends category for 30 minutes",
+   "click_action": null,
+   "click_url": null,
+   "image_url_1x": "https://static-cdn.jtvnw.net/badges/v1/990f5027-ad94-473b-88d9-7c9dd74b8edd/1",
+   "image_url_2x": "https://static-cdn.jtvnw.net/badges/v1/990f5027-ad94-473b-88d9-7c9dd74b8edd/2",
+   "image_url_4x": "https://static-cdn.jtvnw.net/badges/v1/990f5027-ad94-473b-88d9-7c9dd74b8edd/3",
+   "first_seen": "2026-12-01T18:26:24.032Z",
+   "baseline": false,
+   "removed_at": null,
+   "campaign": null,
+   "notified": {},
+   "type": null,
+   "column": null,
+   "cmd": null,
+   "reviewed": false
+  },
+  {
+   "set_id": "predator-icon",
+   "id": "1",
+   "title": "Predator Icon",
+   "description": "This badge was earned by subscribing or gifting a sub to a streamer in the Apex Legends category",
+   "click_action": null,
+   "click_url": null,
+   "image_url_1x": "https://static-cdn.jtvnw.net/badges/v1/e9ef330a-86fc-40fc-b171-a0773acb8f6c/1",
+   "image_url_2x": "https://static-cdn.jtvnw.net/badges/v1/e9ef330a-86fc-40fc-b171-a0773acb8f6c/2",
+   "image_url_4x": "https://static-cdn.jtvnw.net/badges/v1/e9ef330a-86fc-40fc-b171-a0773acb8f6c/3",
+   "first_seen": "2026-12-01T18:26:24.032Z",
+   "baseline": false,
+   "removed_at": null,
+   "campaign": null,
+   "notified": {},
+   "type": null,
+   "column": null,
+   "cmd": null,
+   "reviewed": false
+  },
   {
    "set_id": "clixmas",
    "id": "1",
@@ -61,12 +101,15 @@
    "first_seen": "2026-12-01T16:08:49.630Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "game": "Escape from Tarkov",
+    "source": "manual"
+   },
    "notified": {},
-   "type": null,
-   "column": null,
+   "type": "free",
+   "column": "left",
    "cmd": null,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "set_id": "festive-gift",
