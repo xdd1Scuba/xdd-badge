@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-01T11:12:57.352Z",
+ "updated_at": "2026-12-01T11:24:19.284Z",
  "count": 588,
  "badges": [
   {
@@ -17,6 +17,8 @@
    "removed_at": null,
    "campaign": {
     "game": "Witcher 3: Wild Hunt Remastered",
+    "start": "2026-12-01T11:04:00Z",
+    "end": "2026-12-14T10:59:00Z",
     "note_extra": "This badge was earned by subscribing or gifting a sub to a streamer in The Witcher 3: Wild Hunt Remastered category",
     "source": "manual"
    },
