@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-01T17:19:54.226Z",
+ "updated_at": "2026-12-01T17:20:36.320Z",
  "count": 595,
  "badges": [
   {
@@ -38,12 +38,15 @@
    "first_seen": "2026-12-01T16:54:43.209Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "note_extra": "This badge was earned by gifting 3 subs in Clix's channel during Clixmas.",
+    "source": "manual"
+   },
    "notified": {},
    "type": null,
-   "column": null,
+   "column": "left",
    "cmd": null,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "set_id": "extractionin",
