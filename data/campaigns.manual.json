@@ -928,6 +928,10 @@
     "start": "2026-08-28T17:00:00Z",
     "end": "2026-10-01T16:59:00Z"
   },
+  "support-a-streamer-2027/1": {
+    "column": "left",
+    "reviewed": true
+  },
   "the-mox/1": {
     "game": "Cyberpunk 2077",
     "start": "2026-10-22T10:00:00Z",
