@@ -1042,6 +1042,9 @@
     "type": "sub",
     "reviewed": true
   },
+  "two-point-dino/1": {
+    "reviewed": true
+  },
   "ultramarine/1": {
     "start": "2026-10-01T08:00:00Z",
     "end": "2026-10-29T07:59:00Z"
