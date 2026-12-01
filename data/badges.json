@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-01T16:09:27.510Z",
+ "updated_at": "2026-12-01T16:10:34.064Z",
  "count": 593,
  "badges": [
   {
@@ -35,12 +35,15 @@
    "first_seen": "2026-12-01T12:41:42.313Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "game": "Sea of Thieves",
+    "source": "manual"
+   },
    "notified": {},
    "type": null,
-   "column": null,
+   "column": "left",
    "cmd": null,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "set_id": "festive-skull",
@@ -55,12 +58,15 @@
    "first_seen": "2026-12-01T12:41:42.313Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "game": "Sea of Thieves",
+    "source": "manual"
+   },
    "notified": {},
    "type": null,
-   "column": null,
+   "column": "left",
    "cmd": null,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "set_id": "rustmas-2026",
