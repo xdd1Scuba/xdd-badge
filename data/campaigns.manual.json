@@ -1071,6 +1071,12 @@
     "type": "sub",
     "reviewed": true
   },
+  "pinata-breaker/5": {
+    "note": "在本頻道中，對 5 個以上的發燒列車皮納塔打出最後一擊。",
+    "note_extra": "Landed the final hit on 5 or more Hype Train Piñatas in this channel",
+    "column": "left",
+    "reviewed": true
+  },
   "piplup/1": {
     "note": "於 2026 Twitch Winter Drops Fest 寶可夢徽章活動期間獲得此徽章。",
     "note_extra": "This badge was earned during the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
