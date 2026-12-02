@@ -1,7 +1,27 @@
 {
- "updated_at": "2026-12-02T00:29:43.158Z",
- "count": 622,
+ "updated_at": "2026-12-02T01:09:39.770Z",
+ "count": 623,
  "badges": [
+  {
+   "set_id": "ace-combat-8-tasha",
+   "id": "1",
+   "title": "ACE COMBAT 8 Tasha",
+   "description": "This badge was earned by subscribing or gifting a sub to an ACE COMBAT streamer.",
+   "click_action": null,
+   "click_url": null,
+   "image_url_1x": "https://static-cdn.jtvnw.net/badges/v1/8f276a6e-7c1a-4563-bab5-9adfdc70d13a/1",
+   "image_url_2x": "https://static-cdn.jtvnw.net/badges/v1/8f276a6e-7c1a-4563-bab5-9adfdc70d13a/2",
+   "image_url_4x": "https://static-cdn.jtvnw.net/badges/v1/8f276a6e-7c1a-4563-bab5-9adfdc70d13a/3",
+   "first_seen": "2026-12-02T01:09:39.770Z",
+   "baseline": false,
+   "removed_at": null,
+   "campaign": null,
+   "notified": {},
+   "type": null,
+   "column": null,
+   "cmd": null,
+   "reviewed": false
+  },
   {
    "set_id": "st-trina",
    "id": "1",
