@@ -1089,6 +1089,12 @@
     "column": "left",
     "reviewed": true
   },
+  "psyduck/1": {
+    "note": "於 2026 Twitch Winter Drops Fest 寶可夢徽章活動期間獲得此徽章。",
+    "note_extra": "This badge was earned during the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
+    "column": "left",
+    "reviewed": true
+  },
   "purple-chain/1": {
     "game": "Grand Theft Auto VI",
     "start": "2026-11-18T11:00:00Z",
