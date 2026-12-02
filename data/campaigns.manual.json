@@ -1071,6 +1071,12 @@
     "type": "sub",
     "reviewed": true
   },
+  "piplup/1": {
+    "note": "於 2026 Twitch Winter Drops Fest 寶可夢徽章活動期間獲得此徽章。",
+    "note_extra": "This badge was earned during the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
+    "column": "left",
+    "reviewed": true
+  },
   "predator-icon/1": {
     "game": "Apex Legends",
     "note": "透過訂閱或贈訂分類為 Apex Legends 的實況主獲得",
