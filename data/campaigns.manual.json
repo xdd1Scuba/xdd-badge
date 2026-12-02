@@ -1265,9 +1265,11 @@
   },
   "santa-clix/1": {
     "game": "/Clix",
+    "start": "2026-12-02T08:00:00Z",
+    "end": "2026-12-13T23:29:00Z",
     "note": "透過在 Clixmas 活動期間到頻道 \"Clix\" 贈送 3 份訂閱獲得",
     "note_extra": "This badge was earned by gifting 3 subs in Clix's channel during Clixmas.",
-    "column": "left",
+    "type": "sub",
     "reviewed": true
   },
   "scored-big/1": {
