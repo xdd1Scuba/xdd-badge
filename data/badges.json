@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02T07:22:47.319Z",
+ "updated_at": "2026-12-02T07:23:11.745Z",
  "count": 623,
  "badges": [
   {
@@ -551,12 +551,16 @@
    "first_seen": "2026-12-01T20:42:43.181Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "note": "透過觀看你的 2026 年 Twitch 回顧並觀看更多實況來獲得此徽章。傳奇！",
+    "note_extra": "This badge was earned by viewing your 2026 Twitch Recap and watching even more streams. Legendary!",
+    "source": "manual"
+   },
    "notified": {},
-   "type": null,
-   "column": null,
+   "type": "free",
+   "column": "left",
    "cmd": null,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "set_id": "purple-recap",
@@ -571,12 +575,16 @@
    "first_seen": "2026-12-01T20:42:43.181Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "note": "透過觀看你的 2026 年 Twitch 回顧與實況來獲得此徽章。",
+    "note_extra": "This badge was earned by viewing your 2026 Twitch Recap and watching streams.\n\nC",
+    "source": "manual"
+   },
    "notified": {},
-   "type": null,
-   "column": null,
+   "type": "free",
+   "column": "left",
    "cmd": null,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "set_id": "silver-recap",
