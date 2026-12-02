@@ -1217,6 +1217,12 @@
     "column": "left",
     "reviewed": true
   },
+  "snorlax/1": {
+    "note": "透過進化 2026 Twitch Winter Drops Fest 寶可夢徽章活動中的徽章來獲得此徽章。",
+    "note_extra": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
+    "column": "left",
+    "reviewed": true
+  },
   "streamer-awards-2026-vote/1": {
     "game": "The Streamer Awards",
     "start": "2026-11-12T17:00:00Z",
