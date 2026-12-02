@@ -1281,6 +1281,13 @@
     "cmd": "!GTAVI",
     "reviewed": true
   },
+  "silver-recap/1": {
+    "note": "透過查看你的 2026 年 Twitch 回顧來獲得此徽章。",
+    "note_extra": "This badge was earned by checking out your 2026 Twitch Recap.",
+    "type": "free",
+    "column": "left",
+    "reviewed": true
+  },
   "slowbro/1": {
     "note": "透過進化 2026 Twitch Winter Drops Fest 寶可夢徽章活動中的徽章來獲得此徽章。",
     "note_extra": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
