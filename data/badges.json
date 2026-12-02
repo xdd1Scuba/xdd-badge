@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02T07:21:49.435Z",
+ "updated_at": "2026-12-02T07:22:16.327Z",
  "count": 623,
  "badges": [
   {
@@ -484,7 +484,7 @@
    "type": null,
    "column": null,
    "cmd": null,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "set_id": "pinata-mvp",
@@ -519,12 +519,16 @@
    "first_seen": "2026-12-01T23:09:40.698Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "note": "在本頻道中，於 100 個以上的發燒列車皮納塔活動中貢獻最多。",
+    "note_extra": "Top contributor on 100 or more Hype Train Piñatas in this channel",
+    "source": "manual"
+   },
    "notified": {},
    "type": null,
-   "column": null,
+   "column": "left",
    "cmd": null,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "set_id": "gold-recap",
