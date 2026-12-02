@@ -1,7 +1,27 @@
 {
- "updated_at": "2026-12-02T08:45:58.676Z",
- "count": 623,
+ "updated_at": "2026-12-02T11:50:42.357Z",
+ "count": 624,
  "badges": [
+  {
+   "set_id": "jeff-pool",
+   "id": "1",
+   "title": "Jeff-Pool",
+   "description": "This badge was earned by subscribing or gifting a sub to a streamer in the Marvel Rivals category during Marvel Rivals' 2nd Anniversary!",
+   "click_action": null,
+   "click_url": null,
+   "image_url_1x": "https://static-cdn.jtvnw.net/badges/v1/116f319d-a955-464e-bf5f-583c355c0277/1",
+   "image_url_2x": "https://static-cdn.jtvnw.net/badges/v1/116f319d-a955-464e-bf5f-583c355c0277/2",
+   "image_url_4x": "https://static-cdn.jtvnw.net/badges/v1/116f319d-a955-464e-bf5f-583c355c0277/3",
+   "first_seen": "2026-12-02T11:50:42.357Z",
+   "baseline": false,
+   "removed_at": null,
+   "campaign": null,
+   "notified": {},
+   "type": null,
+   "column": null,
+   "cmd": null,
+   "reviewed": false
+  },
   {
    "set_id": "ace-combat-8-tasha",
    "id": "1",
