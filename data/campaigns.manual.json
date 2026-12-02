@@ -1083,6 +1083,12 @@
     "note_extra": "This badge was earned by subscribing or gifting a sub to a streamer in the Apex Legends category",
     "reviewed": true
   },
+  "prinplup/1": {
+    "note": "透過進化 2026 Twitch Winter Drops Fest 寶可夢徽章活動中的徽章來獲得此徽章。",
+    "note_extra": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
+    "column": "left",
+    "reviewed": true
+  },
   "purple-chain/1": {
     "game": "Grand Theft Auto VI",
     "start": "2026-11-18T11:00:00Z",
