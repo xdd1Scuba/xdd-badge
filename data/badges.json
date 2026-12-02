@@ -1,7 +1,27 @@
 {
- "updated_at": "2026-12-02T22:29:34.421Z",
- "count": 624,
+ "updated_at": "2026-12-02T23:50:41.512Z",
+ "count": 625,
  "badges": [
+  {
+   "set_id": "fast53",
+   "id": "1",
+   "title": "Fast53",
+   "description": "This badge was earned by watching Ludwig's Fast53 event!",
+   "click_action": null,
+   "click_url": null,
+   "image_url_1x": "https://static-cdn.jtvnw.net/badges/v1/4a6680d9-aa36-4b90-ae9a-55a696bc4499/1",
+   "image_url_2x": "https://static-cdn.jtvnw.net/badges/v1/4a6680d9-aa36-4b90-ae9a-55a696bc4499/2",
+   "image_url_4x": "https://static-cdn.jtvnw.net/badges/v1/4a6680d9-aa36-4b90-ae9a-55a696bc4499/3",
+   "first_seen": "2026-12-02T23:50:41.512Z",
+   "baseline": false,
+   "removed_at": null,
+   "campaign": null,
+   "notified": {},
+   "type": null,
+   "column": null,
+   "cmd": null,
+   "reviewed": false
+  },
   {
    "set_id": "jeff-pool",
    "id": "1",
