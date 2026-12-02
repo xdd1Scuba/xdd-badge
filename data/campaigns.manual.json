@@ -775,6 +775,11 @@
     "end": "2026-10-20T22:00:00Z",
     "minutes": 15
   },
+  "empoleon/1": {
+    "note": "透過進化 2026 Twitch Winter Drops Fest 寶可夢徽章活動中的徽章來獲得此徽章。",
+    "note_extra": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
+    "reviewed": true
+  },
   "extractionin/1": {
     "game": "Escape from Tarkov",
     "type": "free",
@@ -909,6 +914,10 @@
     "column": "sub",
     "reviewed": true
   },
+  "golduck/1": {
+    "column": "left",
+    "reviewed": true
+  },
   "gray-zone-warfare-gold/1": {
     "game": "Gray Zone Warfare",
     "start": "2026-10-22T16:00:00Z",
@@ -1028,6 +1037,12 @@
     "start": "2026-10-23T17:00:00Z",
     "end": "2026-11-13T17:59:00Z",
     "type": "sub",
+    "reviewed": true
+  },
+  "munchlax/1": {
+    "note": "於 2026 Twitch Winter Drops Fest 寶可夢徽章活動期間獲得此徽章。",
+    "note_extra": "This badge was earned during the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
+    "column": "left",
     "reviewed": true
   },
   "pearl/1": {
