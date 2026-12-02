@@ -621,6 +621,13 @@
     "start": "2026-09-28T22:00:00Z",
     "end": "2026-10-26T06:59:00Z"
   },
+  "ace-combat-8-tasha/1": {
+    "game": "ACE COMBAT 8",
+    "note_extra": "This badge was earned by subscribing or gifting a sub to an ACE COMBAT streamer.",
+    "type": "sub",
+    "column": "left",
+    "reviewed": true
+  },
   "alliance/1": {
     "game": "World of Warcraft",
     "start": "2026-11-04T16:00:00Z",
