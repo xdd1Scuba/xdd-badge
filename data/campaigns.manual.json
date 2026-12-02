@@ -1077,6 +1077,12 @@
     "column": "left",
     "reviewed": true
   },
+  "pinata-breaker/10": {
+    "note": "在本頻道中，對 10 個以上的發燒列車皮納塔打出最後一擊。",
+    "note_extra": "Landed the final hit on 10 or more Hype Train Piñatas in this channel",
+    "column": "left",
+    "reviewed": true
+  },
   "pinata-breaker/5": {
     "note": "在本頻道中，對 5 個以上的發燒列車皮納塔打出最後一擊。",
     "note_extra": "Landed the final hit on 5 or more Hype Train Piñatas in this channel",
