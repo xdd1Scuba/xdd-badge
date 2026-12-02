@@ -264,7 +264,7 @@
       },
       {
         "id": "uyn0h4x",
-        "show": true,
+        "show": false,
         "title": "60 MINS",
         "title2": "",
         "to": "2026-12-03T03:08:00Z",
@@ -291,7 +291,7 @@
       },
       {
         "id": "jq1oa3n",
-        "show": true,
+        "show": false,
         "title": "Ends in :",
         "title2": "",
         "to": "2026-12-03T03:32:00Z",
@@ -318,7 +318,7 @@
       },
       {
         "id": "th1dg0r",
-        "show": true,
+        "show": false,
         "title": "Starts in:",
         "title2": "",
         "to": "2026-12-03T03:33:00Z",
@@ -345,7 +345,7 @@
       },
       {
         "id": "68puyy7",
-        "show": true,
+        "show": false,
         "title": "訂閱/贈訂",
         "title2": "SUB/GIFT",
         "to": "2026-12-03T11:27:00Z",
@@ -372,7 +372,7 @@
       },
       {
         "id": "d911u7u",
-        "show": true,
+        "show": false,
         "title": "看 30 分鐘",
         "title2": "30 MINS",
         "to": "2026-12-03T11:27:00Z",
@@ -399,7 +399,7 @@
       },
       {
         "id": "tz5kx1l",
-        "show": true,
+        "show": false,
         "title": "訂閱/贈訂",
         "title2": "SUB/GIFT",
         "to": "2026-12-03T16:57:00Z",
