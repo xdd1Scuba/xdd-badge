@@ -888,12 +888,14 @@
   },
   "givingest/1": {
     "game": "Charity",
+    "start": "2026-12-01T08:00:00Z",
+    "end": "2026-12-14T07:59:00Z",
     "note": "透過在 Twitch Together for Good 2026 捐贈 100  美元來獲得",
     "note_extra": "This badge was earned by donating $100 or more during Twitch Together for Good 2026!",
     "cmd": "!TFG",
     "tags": "other",
     "tags_manual": true,
-    "type": "other",
+    "type": "sub",
     "column": "sub",
     "reviewed": true
   },
