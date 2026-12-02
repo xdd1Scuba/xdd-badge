@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02T07:25:39.967Z",
+ "updated_at": "2026-12-02T08:28:31.967Z",
  "count": 623,
  "badges": [
   {
@@ -684,6 +684,7 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
+    "game": "/Clix",
     "note_extra": "This badge was earned by watching Clix during Clixmas!",
     "source": "manual"
    },
