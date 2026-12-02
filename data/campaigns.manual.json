@@ -1118,6 +1118,12 @@
     "note_extra": "Top contributor on 10 or more Hype Train Piñatas in this channel",
     "reviewed": true
   },
+  "pinata-mvp/100": {
+    "note": "在本頻道中，於 100 個以上的發燒列車皮納塔活動中貢獻最多。",
+    "note_extra": "Top contributor on 100 or more Hype Train Piñatas in this channel",
+    "column": "left",
+    "reviewed": true
+  },
   "pinata-mvp/25": {
     "reviewed": true
   },
