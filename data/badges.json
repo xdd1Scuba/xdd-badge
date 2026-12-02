@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02T07:24:35.800Z",
+ "updated_at": "2026-12-02T07:25:11.809Z",
  "count": 623,
  "badges": [
   {
@@ -17,6 +17,7 @@
    "removed_at": null,
    "campaign": {
     "game": "ACE COMBAT 8",
+    "note": "透過訂閱或贈訂分類為 ACE COMBAT 8 的實況主獲得",
     "note_extra": "This badge was earned by subscribing or gifting a sub to an ACE COMBAT streamer.",
     "source": "manual"
    },
