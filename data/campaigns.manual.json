@@ -731,8 +731,11 @@
   },
   "clixmas/1": {
     "game": "/Clix",
+    "start": "2026-12-02T08:00:00Z",
+    "end": "2026-12-13T23:29:00Z",
     "note": "透過在 Clixmas 活動期間觀看 Clix 的實況獲得",
     "note_extra": "This badge was earned by watching Clix during Clixmas!",
+    "type": "sub",
     "reviewed": true
   },
   "clover/1": {
