@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02T07:18:09.463Z",
+ "updated_at": "2026-12-02T07:18:48.973Z",
  "count": 623,
  "badges": [
   {
@@ -267,12 +267,16 @@
    "first_seen": "2026-12-01T23:09:40.698Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "note": "在本頻道中，對 1 個以上的發燒列車皮納塔打出最後一擊。",
+    "note_extra": "Landed the final hit on 1 or more Hype Train Piñatas in this channel",
+    "source": "manual"
+   },
    "notified": {},
    "type": null,
-   "column": null,
+   "column": "left",
    "cmd": null,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "set_id": "pinata-breaker",
@@ -311,12 +315,16 @@
    "first_seen": "2026-12-01T23:09:40.698Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "note": "在本頻道中，對 10 個以上的發燒列車皮納塔打出最後一擊。",
+    "note_extra": "Landed the final hit on 10 or more Hype Train Piñatas in this channel",
+    "source": "manual"
+   },
    "notified": {},
    "type": null,
-   "column": null,
+   "column": "left",
    "cmd": null,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "set_id": "pinata-breaker",
@@ -331,12 +339,16 @@
    "first_seen": "2026-12-01T23:09:40.698Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "note": "在本頻道中，對 25 個以上的發燒列車皮納塔打出最後一擊。",
+    "note_extra": "Landed the final hit on 25 or more Hype Train Piñatas in this channel",
+    "source": "manual"
+   },
    "notified": {},
    "type": null,
-   "column": null,
+   "column": "left",
    "cmd": null,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "set_id": "pinata-breaker",
