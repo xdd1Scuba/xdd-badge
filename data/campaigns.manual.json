@@ -1181,6 +1181,13 @@
     "cmd": "!GTAVI",
     "reviewed": true
   },
+  "purple-recap/1": {
+    "note": "透過觀看你的 2026 年 Twitch 回顧與實況來獲得此徽章。",
+    "note_extra": "This badge was earned by viewing your 2026 Twitch Recap and watching streams.\n\nC",
+    "type": "free",
+    "column": "left",
+    "reviewed": true
+  },
   "qsmp2/1": {
     "start": "2026-10-21T21:00:00Z",
     "end": "2026-11-18T00:59:00Z",
