@@ -379,17 +379,17 @@
         "end_mode": "zero",
         "end_text": "",
         "images": [
-          "https://static-cdn.jtvnw.net/badges/v1/36680bf1-6216-4261-ae66-9b4d1d2a0d4d/3"
+          "https://static-cdn.jtvnw.net/badges/v1/dde17460-284c-43f8-b694-1766dfe3e1bb/3"
         ],
         "layout": "auto",
         "show_cd": false,
         "to_mode": "time",
-        "show_n1": false,
-        "show_n2": false,
+        "show_n1": true,
+        "show_n2": true,
         "note1": "",
         "note2": "",
         "show_img": true,
-        "badge": "witcher-holidays-geralt/1",
+        "badge": "two-point-pet-rock/1",
         "x": 1360,
         "y": 740,
         "w": 520,
