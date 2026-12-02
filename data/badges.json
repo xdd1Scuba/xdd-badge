@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02T07:23:11.745Z",
+ "updated_at": "2026-12-02T07:23:38.834Z",
  "count": 623,
  "badges": [
   {
@@ -599,12 +599,16 @@
    "first_seen": "2026-12-01T20:42:43.181Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "note": "透過查看你的 2026 年 Twitch 回顧來獲得此徽章。",
+    "note_extra": "This badge was earned by checking out your 2026 Twitch Recap.",
+    "source": "manual"
+   },
    "notified": {},
-   "type": null,
-   "column": null,
+   "type": "free",
+   "column": "left",
    "cmd": null,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "set_id": "apex-sigil",
