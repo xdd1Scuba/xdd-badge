@@ -893,6 +893,13 @@
     "cmd": "!GTAVI",
     "reviewed": true
   },
+  "gold-recap/1": {
+    "note": "透過觀看你的 2026 年 Twitch 回顧並觀看更多實況來獲得此徽章。傳奇！",
+    "note_extra": "This badge was earned by viewing your 2026 Twitch Recap and watching even more streams. Legendary!",
+    "type": "free",
+    "column": "left",
+    "reviewed": true
+  },
   "gold-stamp/1": {
     "game": "Witchspire",
     "start": "2026-10-21T16:00:00Z",
