@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02T07:23:38.834Z",
+ "updated_at": "2026-12-02T07:24:35.800Z",
  "count": 623,
  "badges": [
   {
@@ -15,12 +15,16 @@
    "first_seen": "2026-12-02T01:09:39.770Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "game": "ACE COMBAT 8",
+    "note_extra": "This badge was earned by subscribing or gifting a sub to an ACE COMBAT streamer.",
+    "source": "manual"
+   },
    "notified": {},
-   "type": null,
-   "column": null,
+   "type": "sub",
+   "column": "left",
    "cmd": null,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "set_id": "st-trina",
