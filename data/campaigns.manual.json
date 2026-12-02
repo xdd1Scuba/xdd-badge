@@ -882,7 +882,7 @@
     "cmd": "!TFG",
     "tags": "other",
     "tags_manual": true,
-    "type": "other",
+    "type": "sub",
     "column": "sub",
     "reviewed": true
   },
