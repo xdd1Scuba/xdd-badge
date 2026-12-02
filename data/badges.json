@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02T07:16:25.749Z",
+ "updated_at": "2026-12-02T07:16:52.679Z",
  "count": 623,
  "badges": [
   {
@@ -147,12 +147,16 @@
    "first_seen": "2026-12-02T00:19:39.985Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "note": "透過進化 2026 Twitch Winter Drops Fest 寶可夢徽章活動中的徽章來獲得此徽章。",
+    "note_extra": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
+    "source": "manual"
+   },
    "notified": {},
    "type": null,
-   "column": null,
+   "column": "left",
    "cmd": null,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "set_id": "psyduck",
@@ -167,12 +171,16 @@
    "first_seen": "2026-12-02T00:19:39.985Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "note": "於 2026 Twitch Winter Drops Fest 寶可夢徽章活動期間獲得此徽章。",
+    "note_extra": "This badge was earned during the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
+    "source": "manual"
+   },
    "notified": {},
    "type": null,
-   "column": null,
+   "column": "left",
    "cmd": null,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "set_id": "slowbro",
