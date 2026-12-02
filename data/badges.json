@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02T11:50:42.357Z",
+ "updated_at": "2026-12-02T22:13:26.600Z",
  "count": 624,
  "badges": [
   {
@@ -705,12 +705,14 @@
    "removed_at": null,
    "campaign": {
     "game": "/Clix",
+    "start": "2026-12-02T08:00:00Z",
+    "end": "2026-12-13T23:29:00Z",
     "note": "透過在 Clixmas 活動期間觀看 Clix 的實況獲得",
     "note_extra": "This badge was earned by watching Clix during Clixmas!",
     "source": "manual"
    },
    "notified": {},
-   "type": null,
+   "type": "sub",
    "column": null,
    "cmd": null,
    "reviewed": true
