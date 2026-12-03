@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-03T07:03:05.635Z",
+ "updated_at": "2026-12-03T07:04:27.308Z",
  "count": 628,
  "badges": [
   {
@@ -15,12 +15,16 @@
    "first_seen": "2026-12-03T05:20:45.658Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "note": "透過在 Winter Drops Fest 2026 期間，在特定的 Capcom 遊戲分類訂閱或贈訂給實況主來解鎖",
+    "note_extra": "This badge was earned by subscribing or gifting a sub to a streamer in select Capcom categories during Winter Drops Fest 2026!",
+    "source": "manual"
+   },
    "notified": {},
    "type": null,
    "column": null,
    "cmd": null,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "set_id": "aion-2",
