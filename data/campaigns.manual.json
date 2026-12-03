@@ -415,8 +415,9 @@
     "reviewed": true
   },
   "fast53/1": {
+    "game": "/Ludwig",
+    "note": "透過觀看實況主 \"Ludwig\" 的 Fast53 活動解鎖",
     "note_extra": "This badge was earned by watching Ludwig's Fast53 event!",
-    "type": "sub",
     "column": "left",
     "reviewed": true
   },
