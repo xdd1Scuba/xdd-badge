@@ -22,8 +22,8 @@
       {
         "id": "th1dg0r",
         "show": true,
-        "title": "即將開始",
-        "title2": "Starts in:",
+        "title": "訂閱/贈訂",
+        "title2": "SUB/GIFT",
         "to": "2026-12-03T03:33:00Z",
         "end_mode": "zero",
         "end_text": "",
@@ -31,7 +31,7 @@
           "https://static-cdn.jtvnw.net/badges/v1/8f276a6e-7c1a-4563-bab5-9adfdc70d13a/3"
         ],
         "layout": "auto",
-        "show_cd": true,
+        "show_cd": false,
         "to_mode": "badge",
         "show_n1": false,
         "show_n2": false,
