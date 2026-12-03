@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-03T07:06:15.376Z",
+ "updated_at": "2026-12-03T07:07:12.902Z",
  "count": 628,
  "badges": [
   {
@@ -90,11 +90,13 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
+    "game": "/Ludwig",
+    "note": "透過觀看實況主 \"Ludwig\" 的 Fast53 活動解鎖",
     "note_extra": "This badge was earned by watching Ludwig's Fast53 event!",
     "source": "manual"
    },
    "notified": {},
-   "type": "sub",
+   "type": null,
    "column": "left",
    "cmd": null,
    "reviewed": true
