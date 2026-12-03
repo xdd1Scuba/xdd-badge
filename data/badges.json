@@ -1,7 +1,27 @@
 {
- "updated_at": "2026-12-03T10:14:59.155Z",
- "count": 628,
+ "updated_at": "2026-12-03T16:48:25.415Z",
+ "count": 629,
  "badges": [
+  {
+   "set_id": "merlies",
+   "id": "1",
+   "title": "Merlies",
+   "description": "This badge was earned by watching a streamer in The Merlies category for 30min",
+   "click_action": null,
+   "click_url": null,
+   "image_url_1x": "https://static-cdn.jtvnw.net/badges/v1/73fdb5b6-59dc-41ff-8557-8f09144415b2/1",
+   "image_url_2x": "https://static-cdn.jtvnw.net/badges/v1/73fdb5b6-59dc-41ff-8557-8f09144415b2/2",
+   "image_url_4x": "https://static-cdn.jtvnw.net/badges/v1/73fdb5b6-59dc-41ff-8557-8f09144415b2/3",
+   "first_seen": "2026-12-03T16:48:25.415Z",
+   "baseline": false,
+   "removed_at": null,
+   "campaign": null,
+   "notified": {},
+   "type": null,
+   "column": null,
+   "cmd": null,
+   "reviewed": false
+  },
   {
    "set_id": "mega-man",
    "id": "1",
