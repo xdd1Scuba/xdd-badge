@@ -406,17 +406,17 @@
         "end_mode": "zero",
         "end_text": "",
         "images": [
-          "https://static-cdn.jtvnw.net/badges/v1/966e7cee-132a-408b-be36-6f3a28098177/3"
+          "https://static-cdn.jtvnw.net/badges/v1/b950d645-267a-4517-9be6-f2249a4bd0f9/3"
         ],
         "layout": "auto",
         "show_cd": false,
-        "to_mode": "badge",
+        "to_mode": "time",
         "show_n1": false,
         "show_n2": false,
         "note1": "",
         "note2": "",
         "show_img": true,
-        "badge": "fallout-76-world-pets/1",
+        "badge": "two-point-dino/1",
         "x": 1360,
         "y": 740,
         "w": 520,
