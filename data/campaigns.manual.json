@@ -488,9 +488,10 @@
   },
   "fast53/1": {
     "game": "/Ludwig",
+    "start": "2026-12-04T08:00:00Z",
+    "end": "2026-12-07T07:59:00Z",
     "note": "透過觀看實況主 \"Ludwig\" 的 Fast53 活動解鎖",
     "note_extra": "This badge was earned by watching Ludwig's Fast53 event!",
-    "column": "left",
     "reviewed": true
   },
   "festive-gift/1": {
