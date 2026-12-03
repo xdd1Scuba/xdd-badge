@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-03T07:04:27.308Z",
+ "updated_at": "2026-12-03T07:05:17.500Z",
  "count": 628,
  "badges": [
   {
@@ -39,12 +39,16 @@
    "first_seen": "2026-12-03T02:30:41.854Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "note": "訂閱或贈訂分類為 Aion 2 的實況主解鎖",
+    "note_extra": "This badge was earned by subscribing or gifting a sub to a streamer in the Aion 2 category during the Season 2 launch!",
+    "source": "manual"
+   },
    "notified": {},
    "type": null,
    "column": null,
    "cmd": null,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "set_id": "chijiko",
@@ -62,9 +66,9 @@
    "campaign": null,
    "notified": {},
    "type": null,
-   "column": null,
+   "column": "left",
    "cmd": null,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "set_id": "fast53",
