@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02T23:50:41.512Z",
+ "updated_at": "2026-12-03T00:05:55.417Z",
  "count": 625,
  "badges": [
   {
@@ -15,12 +15,15 @@
    "first_seen": "2026-12-02T23:50:41.512Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "note_extra": "This badge was earned by watching Ludwig's Fast53 event!",
+    "source": "manual"
+   },
    "notified": {},
-   "type": null,
-   "column": null,
+   "type": "sub",
+   "column": "left",
    "cmd": null,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "set_id": "jeff-pool",
