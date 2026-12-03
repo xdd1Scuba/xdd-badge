@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-03T07:07:12.902Z",
+ "updated_at": "2026-12-03T07:07:43.255Z",
  "count": 628,
  "badges": [
   {
@@ -22,7 +22,7 @@
    },
    "notified": {},
    "type": null,
-   "column": null,
+   "column": "left",
    "cmd": null,
    "reviewed": true
   },
@@ -47,7 +47,7 @@
    },
    "notified": {},
    "type": null,
-   "column": null,
+   "column": "left",
    "cmd": null,
    "reviewed": true
   },
@@ -604,7 +604,7 @@
    },
    "notified": {},
    "type": null,
-   "column": null,
+   "column": "left",
    "cmd": null,
    "reviewed": true
   },
@@ -624,7 +624,7 @@
    "campaign": null,
    "notified": {},
    "type": null,
-   "column": null,
+   "column": "left",
    "cmd": null,
    "reviewed": true
   },
@@ -769,7 +769,7 @@
    },
    "notified": {},
    "type": null,
-   "column": null,
+   "column": "left",
    "cmd": null,
    "reviewed": true
   },
@@ -794,7 +794,7 @@
    },
    "notified": {},
    "type": null,
-   "column": null,
+   "column": "left",
    "cmd": null,
    "reviewed": true
   },
