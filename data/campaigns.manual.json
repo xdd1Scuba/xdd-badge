@@ -319,7 +319,7 @@
       {
         "id": "th1dg0r",
         "show": false,
-        "title": "Starts in:",
+        "title": "訂閱/贈訂",
         "title2": "",
         "to": "2026-12-03T03:33:00Z",
         "end_mode": "zero",
@@ -597,14 +597,14 @@
           "y": 958,
           "w": 440,
           "h": 106,
-          "show": true
+          "show": false
         },
         "d911u7u": {
           "x": 1452,
           "y": 958,
           "w": 440,
           "h": 106,
-          "show": true
+          "show": false
         },
         "tz5kx1l": {
           "x": 1464,
