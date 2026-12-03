@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-03T00:05:55.417Z",
+ "updated_at": "2026-12-03T00:06:52.726Z",
  "count": 625,
  "badges": [
   {
@@ -38,12 +38,17 @@
    "first_seen": "2026-12-02T11:50:42.357Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "game": "Marvel Rivals",
+    "note": "透過在 Marvel Rivals 二周年紀念活動訂閱或贈訂給分類為 Marvel Rivals 的實況主解鎖",
+    "note_extra": "This badge was earned by subscribing or gifting a sub to a streamer in the Marvel Rivals category during Marvel Rivals' 2nd Anniversary!",
+    "source": "manual"
+   },
    "notified": {},
-   "type": null,
-   "column": null,
+   "type": "sub",
+   "column": "left",
    "cmd": null,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "set_id": "ace-combat-8-tasha",
