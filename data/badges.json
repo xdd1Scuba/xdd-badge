@@ -1,7 +1,27 @@
 {
- "updated_at": "2026-12-03T02:10:41.004Z",
- "count": 626,
+ "updated_at": "2026-12-03T02:30:41.854Z",
+ "count": 627,
  "badges": [
+  {
+   "set_id": "aion-2",
+   "id": "1",
+   "title": "Aion 2",
+   "description": "This badge was earned by subscribing or gifting a sub to a streamer in the Aion 2 category during the Season 2 launch!",
+   "click_action": null,
+   "click_url": null,
+   "image_url_1x": "https://static-cdn.jtvnw.net/badges/v1/e7e38c47-21b8-4d2f-ab02-43ca47fa43c8/1",
+   "image_url_2x": "https://static-cdn.jtvnw.net/badges/v1/e7e38c47-21b8-4d2f-ab02-43ca47fa43c8/2",
+   "image_url_4x": "https://static-cdn.jtvnw.net/badges/v1/e7e38c47-21b8-4d2f-ab02-43ca47fa43c8/3",
+   "first_seen": "2026-12-03T02:30:41.854Z",
+   "baseline": false,
+   "removed_at": null,
+   "campaign": null,
+   "notified": {},
+   "type": null,
+   "column": null,
+   "cmd": null,
+   "reviewed": false
+  },
   {
    "set_id": "chijiko",
    "id": "1",
