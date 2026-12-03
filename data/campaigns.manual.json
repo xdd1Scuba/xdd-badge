@@ -329,7 +329,7 @@
         ],
         "layout": "auto",
         "show_cd": true,
-        "to_mode": "time",
+        "to_mode": "badge",
         "show_n1": false,
         "show_n2": false,
         "note1": "",
