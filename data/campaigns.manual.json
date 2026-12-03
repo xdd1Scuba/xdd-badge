@@ -1009,6 +1009,14 @@
     "column": "hide",
     "reviewed": true
   },
+  "jeff-pool/1": {
+    "game": "Marvel Rivals",
+    "note": "透過在 Marvel Rivals 二周年紀念活動訂閱或贈訂給分類為 Marvel Rivals 的實況主解鎖",
+    "note_extra": "This badge was earned by subscribing or gifting a sub to a streamer in the Marvel Rivals category during Marvel Rivals' 2nd Anniversary!",
+    "type": "sub",
+    "column": "left",
+    "reviewed": true
+  },
   "jordan-x-space-jam/1": {
     "start": "2026-11-13T20:25:00Z",
     "end": "2026-11-15T22:45:00Z",
