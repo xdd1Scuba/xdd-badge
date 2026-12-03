@@ -223,9 +223,11 @@
   },
   "aion-2/1": {
     "game": "Aion 2",
+    "start": "2026-12-04T08:00:00Z",
+    "end": "2026-12-19T07:58:00Z",
     "note": "訂閱或贈訂分類為 Aion 2 的實況主解鎖",
     "note_extra": "This badge was earned by subscribing or gifting a sub to a streamer in the Aion 2 category during the Season 2 launch!",
-    "column": "left",
+    "type": "sub",
     "reviewed": true
   },
   "alliance/1": {
@@ -619,10 +621,11 @@
   },
   "jeff-pool/1": {
     "game": "Marvel Rivals",
+    "start": "2026-12-04T07:00:00Z",
+    "end": "2026-12-05T07:00:00Z",
     "note": "透過在 Marvel Rivals 二周年紀念活動訂閱或贈訂給分類為 Marvel Rivals 的實況主解鎖",
     "note_extra": "This badge was earned by subscribing or gifting a sub to a streamer in the Marvel Rivals category during Marvel Rivals' 2nd Anniversary!",
     "type": "sub",
-    "column": "left",
     "reviewed": true
   },
   "jordan-x-space-jam/1": {
