@@ -21,7 +21,7 @@
     "widgets": [
       {
         "id": "th1dg0r",
-        "show": true,
+        "show": false,
         "title": "訂閱/贈訂",
         "title2": "SUB/GIFT",
         "to": "2026-12-03T03:33:00Z",
