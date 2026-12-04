@@ -243,7 +243,7 @@
           "y": 958,
           "w": 440,
           "h": 106,
-          "show": true
+          "show": false
         },
         "d911u7u": {
           "x": 1452,
@@ -264,14 +264,14 @@
           "y": 958,
           "w": 440,
           "h": 106,
-          "show": true
+          "show": false
         },
         "kplefco": {
           "x": 507,
           "y": 958,
           "w": 440,
           "h": 106,
-          "show": true
+          "show": false
         }
       }
     }
