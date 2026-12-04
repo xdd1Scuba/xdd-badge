@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Twitch 徽章圖鑑</title>
+<title>X_D_D__ 徽章圖鑑</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Twitch 全域聊天徽章資料庫：資料直接來自 Twitch 官方 API，自動更新，時間以你的當地時區顯示。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,12 +49,23 @@ button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 
-header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:14px;min-width:0}
-.mark{width:44px;height:44px;border-radius:10px;background:var(--accent);display:grid;place-items:center;flex:none}
-.mark svg{width:26px;height:26px}
-h1{font-family:var(--f-display);font-weight:400;font-size:clamp(26px,4vw,34px);line-height:1.15;margin:0}
-.sub{color:var(--muted);margin:2px 0 0;font-size:13px}
+header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+/* 左上：頭貼＋X_D_D__＋徽章圖鑑＋直播觀眾數（樣式同 Overlay），整塊點下去到 Twitch 頻道 */
+.brand{display:flex;align-items:center;gap:16px;min-width:0;color:inherit;text-decoration:none;border-radius:14px;padding:4px 10px 4px 4px;margin-left:-4px}
+.brand:hover .name{color:var(--accent)}
+.avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;background:var(--sunk);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--now)}
+.brand.off .avatar{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ended)}
+h1.name{font-family:var(--f-body);font-weight:700;font-size:clamp(26px,4vw,34px);letter-spacing:.03em;line-height:1.05;margin:0;transition:color .15s}
+.bsub{display:flex;align-items:center;gap:14px;margin-top:6px;white-space:nowrap}
+.bsub .bt{font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--soon)}
+.viewers{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;font-family:var(--f-mono)}
+.viewers i{width:9px;height:9px;border-radius:50%;background:var(--now);animation:rec 2.4s ease-in-out infinite}
+.viewers.off{color:var(--muted);font-family:var(--f-body)}.viewers.off i{background:var(--ended);animation:none}
+@keyframes rec{0%,100%{opacity:1}50%{opacity:.25}}
+.langsel{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 4px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--muted)}
+.langsel select{border:0;background:transparent;height:38px;padding:0 6px;color:var(--fg);cursor:pointer}
+.metarow{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-top:-8px}
+.sub{color:var(--muted);margin:0;font-size:13px}
 .sync{display:inline-flex;align-items:center;gap:6px}
 .sync i{width:7px;height:7px;border-radius:50%;background:var(--live);display:inline-block}
 .sync.stale i{background:var(--soon)}
@@ -75,7 +86,6 @@ h1{font-family:var(--f-display);font-weight:400;font-size:clamp(26px,4vw,34px);l
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
-.legend i{width:14px;height:10px;border-radius:3px;border:1px solid;display:inline-block}
 
 .tl-scroll{overflow-x:auto;overflow-y:hidden;border-radius:12px;border:1px solid var(--line);background:var(--surface);-webkit-overflow-scrolling:touch}
 .tl{position:relative;--dw:150px}
@@ -92,10 +102,8 @@ h1{font-family:var(--f-display);font-weight:400;font-size:clamp(26px,4vw,34px);l
 .tl-grid div:first-child{border-left:0}
 .tl-grid div.wkend{background:color-mix(in srgb,var(--sunk) 45%,transparent)}
 .lane{position:relative;height:56px}
-.bar{position:absolute;top:6px;height:44px;border-radius:9px;border:1px solid var(--bar-other-edge);background:var(--bar-other);
+.bar{position:absolute;top:6px;height:44px;border-radius:9px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background:var(--accent-soft);
   display:flex;align-items:center;gap:8px;padding:0 10px 0 6px;cursor:pointer;text-align:left;overflow:hidden;min-width:44px}
-.bar.watch{background:var(--bar-watch);border-color:var(--bar-watch-edge)}
-.bar.sub{background:var(--bar-sub);border-color:var(--bar-sub-edge)}
 .bar.ended{opacity:.5}
 .bar.cut-l{border-top-left-radius:0;border-bottom-left-radius:0;border-left-style:dashed}
 .bar.cut-r{border-top-right-radius:0;border-bottom-right-radius:0;border-right-style:dashed}
@@ -175,8 +183,17 @@ select{height:42px;border:1px solid var(--line);border-radius:10px;background:va
 .block p{margin:0;max-width:62ch;font-size:16px;line-height:1.65}
 .note-box{border:1px solid var(--soon);background:var(--soon-soft);border-radius:10px;padding:12px 14px}
 .note-box h4{color:var(--soon)!important}
-.note-box p{white-space:pre-wrap;overflow-wrap:anywhere}
-.note-box a{color:var(--accent)}
+/* 網站備註（Markdown） */
+.md{overflow-wrap:anywhere;font-size:16px;line-height:1.65}
+.md>*{margin:0 0 .6em}.md>*:last-child{margin-bottom:0}
+.md h3,.md h4,.md h5{margin:.8em 0 .3em;line-height:1.3;color:var(--fg)}.md h3{font-size:19px}.md h4{font-size:17px}.md h5{font-size:15px}
+.md ul,.md ol{padding-left:1.4em}.md li{margin:.15em 0}
+.md a{color:var(--accent)}
+.md code{font-family:var(--f-mono);font-size:.9em;background:color-mix(in srgb,var(--fg) 8%,transparent);padding:.05em .35em;border-radius:5px}
+.md pre{background:color-mix(in srgb,var(--fg) 8%,transparent);padding:10px 12px;border-radius:8px;overflow-x:auto}.md pre code{background:none;padding:0}
+.md blockquote{margin-left:0;padding-left:12px;border-left:3px solid color-mix(in srgb,var(--soon) 60%,transparent);color:var(--muted)}
+.md hr{border:0;border-top:1px solid color-mix(in srgb,var(--soon) 40%,transparent)}
+.md img{max-width:100%;height:auto;border-radius:8px;display:block}
 .timebox{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:16px;margin:0}
 .timebox dt{color:var(--muted)}.timebox dd{margin:0;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 .timebox .big{grid-column:1/-1;font-family:var(--f-mono);font-size:20px;font-weight:600;margin-top:6px}
@@ -195,49 +212,48 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 .state b{display:block;color:var(--fg);font-size:17px;margin-bottom:6px}
 footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
 footer a{color:var(--accent)}
-@media (max-width:560px){.tl{--dw:104px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:12px}.card .bimg{width:56px;height:56px}.stats{width:100%}.bar .lb{font-size:12px}}
+@media (max-width:560px){.avatar{width:52px;height:52px}.metarow{margin-top:0}.tl{--dw:104px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:12px}.card .bimg{width:56px;height:56px}.stats{width:100%}.bar .lb{font-size:12px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="brand">
-      <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-ink)" stroke-width="2" stroke-linejoin="round"><path d="M12 2l7 3v6c0 5-3 9-7 11-4-2-7-6-7-11V5z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg></div>
-      <div>
-        <h1>Twitch 徽章圖鑑</h1>
-        <p class="sub"><span class="sync" id="sync"><i></i><span id="syncTxt">讀取中…</span></span></p>
+    <a class="brand off" id="brand" href="https://www.twitch.tv/x_d_d__" target="_blank" rel="noopener" data-i18n-title="toChannel">
+      <img class="avatar" id="avatar" alt="X_D_D__" src="data:image/png;base64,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">
+      <div style="min-width:0">
+        <h1 class="name">X_D_D__</h1>
+        <div class="bsub"><span class="bt" data-i18n="brand">徽章圖鑑</span><span class="viewers off" id="viewers"><i></i><b id="vc">—</b></span></div>
       </div>
-    </div>
-    <div class="stats" aria-live="polite">
-      <div><b id="stTotal">–</b>全域徽章</div>
-      <div><b id="stLive">–</b>現在可取得</div>
-      <div><b id="stNew">–</b>近 30 天新增</div>
-    </div>
+    </a>
+    <label class="langsel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><select id="langSel" data-i18n-aria="lang"></select></label>
   </header>
+  <div class="metarow">
+    <p class="sub"><span class="sync" id="sync"><i></i><span id="syncTxt" data-i18n="loading">讀取中…</span></span></p>
+    <div class="stats" aria-live="polite">
+      <div><b id="stTotal">–</b><span data-i18n="stTotal">全域徽章</span></div>
+      <div><b id="stLive">–</b><span data-i18n="stLive">現在可取得</span></div>
+      <div><b id="stNew">–</b><span data-i18n="stNew">近 30 天新增</span></div>
+    </div>
+  </div>
 
   <nav class="tabs" role="tablist">
-    <button class="tab" role="tab" id="tabTl" data-view="timeline" aria-selected="true">時間軸</button>
-    <button class="tab" role="tab" id="tabAll" data-view="all" aria-selected="false">所有徽章</button>
+    <button class="tab" role="tab" id="tabTl" data-view="timeline" aria-selected="true" data-i18n="tabTl">時間軸</button>
+    <button class="tab" role="tab" id="tabAll" data-view="all" aria-selected="false" data-i18n="tabAll">所有徽章</button>
   </nav>
 
   <div id="stateBox" hidden></div>
 
   <section id="vTimeline">
     <div class="tl-bar">
-      <div class="tz">時間以你的時區顯示：<b id="tzName"></b></div>
+      <div class="tz"><span data-i18n="tz">時間以你的時區顯示：</span><b id="tzName"></b></div>
       <div class="btns">
-        <button class="btn" id="tlPrev" aria-label="往前 7 天">‹ 前一週</button>
-        <button class="btn primary" id="tlToday">今天</button>
-        <button class="btn" id="tlNext" aria-label="往後 7 天">下一週 ›</button>
+        <button class="btn" id="tlPrev" data-i18n="prev" data-i18n-aria="prevA">‹ 前一週</button>
+        <button class="btn primary" id="tlToday" data-i18n="today">今天</button>
+        <button class="btn" id="tlNext" data-i18n="next" data-i18n-aria="nextA">下一週 ›</button>
       </div>
     </div>
-    <div class="legend" style="margin-block:12px">
-      <span><i style="background:var(--bar-watch);border-color:var(--bar-watch-edge)"></i>觀看即可取得</span>
-      <span><i style="background:var(--bar-sub);border-color:var(--bar-sub-edge)"></i>需要訂閱</span>
-      <span><i style="background:var(--bar-other);border-color:var(--bar-other-edge)"></i>其他條件</span>
-      <span>滑鼠移到長條上看開始與結束時間，點擊看詳細</span>
-    </div>
+    <div class="legend" style="margin-block:12px"><span data-i18n="hint">滑鼠移到長條上看開始與結束時間，點擊看詳細</span></div>
     <div class="tl-scroll" id="tlScroll"><div class="tl" id="tl"></div></div>
   </section>
 
@@ -246,39 +262,40 @@ footer a{color:var(--accent)}
       <div class="row">
         <label class="search" for="q">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <input id="q" type="search" placeholder="搜尋徽章名稱、遊戲或 set_id" autocomplete="off">
+          <input id="q" type="search" placeholder="搜尋徽章名稱、遊戲或 set_id" data-i18n-ph="search" autocomplete="off">
         </label>
-        <select id="sort" aria-label="排序">
-          <option value="new">最新發現</option>
-          <option value="name">名稱 A–Z</option>
-          <option value="ending">即將結束優先</option>
+        <select id="sort" data-i18n-aria="sortA">
+          <option value="new" data-i18n="sNew">最新發現</option>
+          <option value="name" data-i18n="sName">名稱 A–Z</option>
+          <option value="ending" data-i18n="sEnd">即將結束優先</option>
         </select>
       </div>
       <div class="row" style="justify-content:space-between">
         <div class="chips" id="fTime" role="group" aria-label="篩選">
-          <button class="chip" data-v="all" aria-pressed="true">全部</button>
-          <button class="chip" data-v="live" aria-pressed="false">現在可取得</button>
-          <button class="chip" data-v="soon" aria-pressed="false">即將開始</button>
-          <button class="chip" data-v="new30" aria-pressed="false">近 30 天新增</button>
-          <button class="chip" data-v="ended" aria-pressed="false">活動已結束</button>
-          <button class="chip" data-v="gone" aria-pressed="false">已從 Twitch 移除</button>
+          <button class="chip" data-v="all" aria-pressed="true" data-i18n="fAll">全部</button>
+          <button class="chip" data-v="live" aria-pressed="false" data-i18n="fLive">現在可取得</button>
+          <button class="chip" data-v="soon" aria-pressed="false" data-i18n="fSoon">即將開始</button>
+          <button class="chip" data-v="new30" aria-pressed="false" data-i18n="fNew">近 30 天新增</button>
+          <button class="chip" data-v="ended" aria-pressed="false" data-i18n="fEnded">活動已結束</button>
+          <button class="chip" data-v="gone" aria-pressed="false" data-i18n="fGone">已從 Twitch 移除</button>
         </div>
         <span class="count" id="count"></span>
       </div>
     </div>
     <div class="grid" id="grid" style="margin-top:16px"></div>
-    <div class="more"><button class="btn" id="moreBtn" hidden>顯示更多</button></div>
+    <div class="more"><button class="btn" id="moreBtn" hidden data-i18n="more">顯示更多</button></div>
   </section>
 
-  <footer>徽章名稱、說明與圖片來自 Twitch 官方 API（Get Global Chat Badges），每分鐘檢查一次，出現新徽章時自動更新。活動時間來自 Twitch Drops，實際條件以 <a href="https://www.twitch.tv/drops/campaigns" target="_blank" rel="noopener">Twitch Drops 頁面</a>為準。本站與 Twitch 無關聯。</footer>
+  <footer id="foot"></footer>
 </div>
 
 <div class="scrim" id="scrim" hidden><aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="dTitle"></aside></div>
 <div class="tip" id="tip" hidden></div>
-<div class="toast" id="toast" hidden><span id="toastTxt"></span><button id="toastBtn">查看</button></div>
+<div class="toast" id="toast" hidden><span id="toastTxt"></span><button id="toastBtn" data-i18n="toastBtn">查看</button></div>
 
 <script>
 const DATA_URL="data/badges.json";
+const CHANNEL_API="https://badge-notifier.lwldoge.workers.dev/channel"; // Worker 的 /channel：直播狀態、觀眾數、頭貼（與 Overlay 相同）
 const POLL_MS=2*60*1000;
 const DAY=864e5;
 const TZ=Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC";
@@ -286,37 +303,238 @@ const TZ=Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC";
 let DB={badges:[],updated_at:null};
 let lastUpdated=null;
 
+/* ---------- 語言（右上角選單；記在瀏覽器，第一次依瀏覽器語言） ---------- */
+/* 介面翻譯（徽章名稱、官方說明、遊戲名稱、網站備註不翻譯）。{n} 之類是代入的數字或文字 */
+const LANGS=[["zh-Hant","繁體中文","zh-TW"],["zh-Hans","简体中文","zh-CN"],["en","English","en-US"],["ja","日本語","ja-JP"],["ko","한국어","ko-KR"],["es","Español","es-ES"]];
+const I18N={
+"zh-Hant":{title:"X_D_D__ 徽章圖鑑",desc:"Twitch 全域聊天徽章資料庫：資料直接來自 Twitch 官方 API，自動更新，時間以你的當地時區顯示。",
+  brand:"徽章圖鑑",offline:"離線",toChannel:"前往 X_D_D__ 的 Twitch 頻道",lang:"語言",
+  loading:"讀取中…",syncAgo:"每分鐘檢查 Twitch・最後一次有變動是 {ago}",syncOk:"已連線",syncFail:"無法讀取資料",
+  stTotal:"全域徽章",stLive:"現在可取得",stNew:"近 30 天新增",tabTl:"時間軸",tabAll:"所有徽章",
+  tz:"時間以你的時區顯示：",prev:"‹ 前一週",today:"今天",next:"下一週 ›",prevA:"往前 7 天",nextA:"往後 7 天",
+  hint:"滑鼠移到長條上看開始與結束時間，點擊看詳細",tlEmpty:"這段期間沒有限時徽章活動。用上方按鈕切換到其他週。",now:"現在",
+  search:"搜尋徽章名稱、遊戲或 set_id",sortA:"排序",sNew:"最新發現",sName:"名稱 A–Z",sEnd:"即將結束優先",
+  fAll:"全部",fLive:"現在可取得",fSoon:"即將開始",fNew:"近 30 天新增",fEnded:"活動已結束",fGone:"已從 Twitch 移除",
+  count:"{n} 個",more:"顯示更多",gridEmpty:"沒有符合條件的徽章。試著清除搜尋文字，或切回「全部」。",
+  foot:"徽章名稱、說明與圖片來自 Twitch 官方 API（Get Global Chat Badges），每分鐘檢查一次，出現新徽章時自動更新。活動時間來自 Twitch Drops，實際條件以 {link} 為準。本站與 Twitch 無關聯。",footLink:"Twitch Drops 頁面",
+  toastNew:"有 {n} 個新徽章：{list}",toastBtn:"查看",sep:"、",noData:"還沒有資料",noDataMsg:"找不到徽章資料，請稍後再重新整理。",
+  stGone:"已移除",stPerm:"無活動資料",stSoon:"即將開始",stEnded:"已結束",stLive2:"進行中",
+  reqSubs:"訂閱或贈送 {n} 份訂閱",reqMin:"觀看 {n} 分鐘",
+  start:"開始",end:"結束",period:"期間",tba:"未公布",remain:"剩餘 {d}",startsIn:"{d}後開始",endedMsg:"活動已結束",endTba:"結束時間未公布",tipNote:"有取得方式備註，點擊查看",
+  dd:"{d} 天 {h} 小時",dh:"{h} 小時 {m} 分",dm:"{m} 分",cdDay:"{d} 天 ",
+  close:"關閉",hasNote:"有備註",newB:"新徽章",inChat:"聊天室中的樣子",note:"取得方式備註",official:"官方說明",time:"活動時間（{tz}）",
+  cond:"條件",remainPre:"剩餘 ",untilPre:"距離開始 ",data:"資料",ver:"版本",firstSeen:"首次偵測",baseline:"建站前即存在",removed:"移除時間",
+  src:"活動資料",srcDrops:"Twitch Drops（自動）",srcManual:"手動整理",srcBoth:"Twitch Drops＋手動修正",link:"官方連結",
+  openDrop:"打開這個掉寶活動",openDrops:"打開 Twitch Drops",copy:"複製連結",copied:"已複製",newTag:"NEW"},
+"zh-Hans":{title:"X_D_D__ 徽章图鉴",desc:"Twitch 全局聊天徽章数据库：数据直接来自 Twitch 官方 API，自动更新，时间以你的当地时区显示。",
+  brand:"徽章图鉴",offline:"离线",toChannel:"前往 X_D_D__ 的 Twitch 频道",lang:"语言",
+  loading:"读取中…",syncAgo:"每分钟检查 Twitch・最后一次有变动是 {ago}",syncOk:"已连接",syncFail:"无法读取数据",
+  stTotal:"全局徽章",stLive:"现在可获得",stNew:"近 30 天新增",tabTl:"时间轴",tabAll:"所有徽章",
+  tz:"时间以你的时区显示：",prev:"‹ 上一周",today:"今天",next:"下一周 ›",prevA:"往前 7 天",nextA:"往后 7 天",
+  hint:"鼠标移到长条上查看开始与结束时间，点击查看详情",tlEmpty:"这段期间没有限时徽章活动。用上方按钮切换到其他周。",now:"现在",
+  search:"搜索徽章名称、游戏或 set_id",sortA:"排序",sNew:"最新发现",sName:"名称 A–Z",sEnd:"即将结束优先",
+  fAll:"全部",fLive:"现在可获得",fSoon:"即将开始",fNew:"近 30 天新增",fEnded:"活动已结束",fGone:"已从 Twitch 移除",
+  count:"{n} 个",more:"显示更多",gridEmpty:"没有符合条件的徽章。试着清除搜索文字，或切回「全部」。",
+  foot:"徽章名称、说明与图片来自 Twitch 官方 API（Get Global Chat Badges），每分钟检查一次，出现新徽章时自动更新。活动时间来自 Twitch Drops，实际条件以 {link} 为准。本站与 Twitch 无关联。",footLink:"Twitch Drops 页面",
+  toastNew:"有 {n} 个新徽章：{list}",toastBtn:"查看",sep:"、",noData:"还没有数据",noDataMsg:"找不到徽章数据，请稍后再刷新。",
+  stGone:"已移除",stPerm:"无活动数据",stSoon:"即将开始",stEnded:"已结束",stLive2:"进行中",
+  reqSubs:"订阅或赠送 {n} 份订阅",reqMin:"观看 {n} 分钟",
+  start:"开始",end:"结束",period:"期间",tba:"未公布",remain:"剩余 {d}",startsIn:"{d}后开始",endedMsg:"活动已结束",endTba:"结束时间未公布",tipNote:"有获取方式备注，点击查看",
+  dd:"{d} 天 {h} 小时",dh:"{h} 小时 {m} 分",dm:"{m} 分",cdDay:"{d} 天 ",
+  close:"关闭",hasNote:"有备注",newB:"新徽章",inChat:"聊天室中的样子",note:"获取方式备注",official:"官方说明",time:"活动时间（{tz}）",
+  cond:"条件",remainPre:"剩余 ",untilPre:"距离开始 ",data:"数据",ver:"版本",firstSeen:"首次检测",baseline:"建站前即存在",removed:"移除时间",
+  src:"活动数据",srcDrops:"Twitch Drops（自动）",srcManual:"手动整理",srcBoth:"Twitch Drops＋手动修正",link:"官方链接",
+  openDrop:"打开这个掉宝活动",openDrops:"打开 Twitch Drops",copy:"复制链接",copied:"已复制",newTag:"NEW"},
+"en":{title:"X_D_D__ Badge Index",desc:"Every Twitch global chat badge, straight from the official Twitch API, updated automatically and shown in your local time.",
+  brand:"Badge Index",offline:"Offline",toChannel:"Go to X_D_D__ on Twitch",lang:"Language",
+  loading:"Loading…",syncAgo:"Checks Twitch every minute · last change {ago}",syncOk:"Connected",syncFail:"Couldn't load data",
+  stTotal:"Global badges",stLive:"Available now",stNew:"New in 30 days",tabTl:"Timeline",tabAll:"All badges",
+  tz:"Times shown in your time zone: ",prev:"‹ Previous week",today:"Today",next:"Next week ›",prevA:"Back 7 days",nextA:"Forward 7 days",
+  hint:"Hover a bar for start and end times; click for details",tlEmpty:"No limited-time badge events in this period. Use the buttons above to switch weeks.",now:"Now",
+  search:"Search badge name, game or set_id",sortA:"Sort",sNew:"Newest found",sName:"Name A–Z",sEnd:"Ending soonest",
+  fAll:"All",fLive:"Available now",fSoon:"Upcoming",fNew:"New in 30 days",fEnded:"Event ended",fGone:"Removed from Twitch",
+  count:"{n} badges",more:"Show more",gridEmpty:"No badges match. Try clearing the search or switching back to “All”.",
+  foot:"Badge names, descriptions and images come from the official Twitch API (Get Global Chat Badges), checked every minute and updated automatically when new badges appear. Event times come from Twitch Drops; see the {link} for the actual requirements. This site is not affiliated with Twitch.",footLink:"Twitch Drops page",
+  toastNew:"{n} new badges: {list}",toastBtn:"View",sep:", ",noData:"No data yet",noDataMsg:"Couldn't find the badge data. Please refresh again later.",
+  stGone:"Removed",stPerm:"No event data",stSoon:"Upcoming",stEnded:"Ended",stLive2:"Live",
+  reqSubs:"Subscribe or gift {n} subs",reqMin:"Watch {n} minutes",
+  start:"Start",end:"End",period:"Duration",tba:"TBA",remain:"{d} left",startsIn:"Starts in {d}",endedMsg:"Event ended",endTba:"End time not announced",tipNote:"Has notes on how to get it — click to view",
+  dd:"{d}d {h}h",dh:"{h}h {m}m",dm:"{m}m",cdDay:"{d}d ",
+  close:"Close",hasNote:"Has notes",newB:"New badge",inChat:"How it looks in chat",note:"How to get it",official:"Official description",time:"Event time ({tz})",
+  cond:"Requirement",remainPre:"Ends in ",untilPre:"Starts in ",data:"Data",ver:"Version",firstSeen:"First detected",baseline:"Existed before this site",removed:"Removed",
+  src:"Event data",srcDrops:"Twitch Drops (automatic)",srcManual:"Added manually",srcBoth:"Twitch Drops + manual fixes",link:"Official link",
+  openDrop:"Open this Drops campaign",openDrops:"Open Twitch Drops",copy:"Copy link",copied:"Copied",newTag:"NEW"},
+"ja":{title:"X_D_D__ バッジ図鑑",desc:"Twitch のグローバルチャットバッジをすべて収録。公式 API から自動更新し、時刻はあなたのタイムゾーンで表示します。",
+  brand:"バッジ図鑑",offline:"オフライン",toChannel:"X_D_D__ の Twitch チャンネルへ",lang:"言語",
+  loading:"読み込み中…",syncAgo:"毎分 Twitch を確認・最終更新 {ago}",syncOk:"接続済み",syncFail:"データを読み込めません",
+  stTotal:"グローバルバッジ",stLive:"現在入手可能",stNew:"30 日以内に追加",tabTl:"タイムライン",tabAll:"すべてのバッジ",
+  tz:"時刻はあなたのタイムゾーンで表示：",prev:"‹ 前の週",today:"今日",next:"次の週 ›",prevA:"7 日前へ",nextA:"7 日後へ",
+  hint:"バーにマウスを合わせると開始・終了時刻、クリックで詳細",tlEmpty:"この期間の期間限定バッジはありません。上のボタンで週を切り替えてください。",now:"現在",
+  search:"バッジ名・ゲーム・set_id で検索",sortA:"並び替え",sNew:"新しい順",sName:"名前 A–Z",sEnd:"終了が近い順",
+  fAll:"すべて",fLive:"現在入手可能",fSoon:"まもなく開始",fNew:"30 日以内に追加",fEnded:"終了したイベント",fGone:"Twitch から削除",
+  count:"{n} 個",more:"もっと見る",gridEmpty:"条件に合うバッジがありません。検索を消すか「すべて」に戻してください。",
+  foot:"バッジ名・説明・画像は Twitch 公式 API（Get Global Chat Badges）から毎分取得し、新しいバッジが出ると自動更新します。イベント期間は Twitch Drops によるもので、実際の条件は {link} をご確認ください。当サイトは Twitch とは関係ありません。",footLink:"Twitch Drops ページ",
+  toastNew:"新しいバッジが {n} 個：{list}",toastBtn:"見る",sep:"、",noData:"データがありません",noDataMsg:"バッジデータが見つかりません。しばらくしてから再読み込みしてください。",
+  stGone:"削除済み",stPerm:"イベント情報なし",stSoon:"まもなく開始",stEnded:"終了",stLive2:"開催中",
+  reqSubs:"サブスク／ギフト {n} 件",reqMin:"{n} 分視聴",
+  start:"開始",end:"終了",period:"期間",tba:"未発表",remain:"残り {d}",startsIn:"{d}後に開始",endedMsg:"イベントは終了しました",endTba:"終了時刻は未発表",tipNote:"入手方法のメモあり・クリックで表示",
+  dd:"{d}日 {h}時間",dh:"{h}時間 {m}分",dm:"{m}分",cdDay:"{d}日 ",
+  close:"閉じる",hasNote:"メモあり",newB:"新バッジ",inChat:"チャットでの表示",note:"入手方法",official:"公式の説明",time:"イベント期間（{tz}）",
+  cond:"条件",remainPre:"残り ",untilPre:"開始まで ",data:"データ",ver:"バージョン",firstSeen:"初検出",baseline:"サイト開設前から存在",removed:"削除日時",
+  src:"イベント情報",srcDrops:"Twitch Drops（自動）",srcManual:"手動",srcBoth:"Twitch Drops＋手動修正",link:"公式リンク",
+  openDrop:"このドロップを開く",openDrops:"Twitch Drops を開く",copy:"リンクをコピー",copied:"コピーしました",newTag:"NEW"},
+"ko":{title:"X_D_D__ 배지 도감",desc:"Twitch 전체 채팅 배지 데이터베이스. 공식 API에서 자동으로 업데이트되며 시간은 현지 시간대로 표시됩니다.",
+  brand:"배지 도감",offline:"오프라인",toChannel:"X_D_D__ Twitch 채널로 이동",lang:"언어",
+  loading:"불러오는 중…",syncAgo:"매분 Twitch 확인 · 마지막 변경 {ago}",syncOk:"연결됨",syncFail:"데이터를 불러올 수 없음",
+  stTotal:"전체 배지",stLive:"지금 획득 가능",stNew:"최근 30일 추가",tabTl:"타임라인",tabAll:"모든 배지",
+  tz:"시간은 내 시간대로 표시: ",prev:"‹ 이전 주",today:"오늘",next:"다음 주 ›",prevA:"7일 전으로",nextA:"7일 후로",
+  hint:"막대에 마우스를 올리면 시작·종료 시간, 클릭하면 상세 정보",tlEmpty:"이 기간에는 기간 한정 배지 이벤트가 없습니다. 위 버튼으로 다른 주로 이동하세요.",now:"지금",
+  search:"배지 이름, 게임 또는 set_id 검색",sortA:"정렬",sNew:"최신 발견순",sName:"이름 A–Z",sEnd:"곧 종료순",
+  fAll:"전체",fLive:"지금 획득 가능",fSoon:"곧 시작",fNew:"최근 30일 추가",fEnded:"종료된 이벤트",fGone:"Twitch에서 삭제됨",
+  count:"{n}개",more:"더 보기",gridEmpty:"조건에 맞는 배지가 없습니다. 검색어를 지우거나 '전체'로 돌아가세요.",
+  foot:"배지 이름, 설명, 이미지는 Twitch 공식 API(Get Global Chat Badges)에서 매분 확인하며 새 배지가 나오면 자동으로 업데이트됩니다. 이벤트 기간은 Twitch Drops 기준이며 실제 조건은 {link}에서 확인하세요. 이 사이트는 Twitch와 관련이 없습니다.",footLink:"Twitch Drops 페이지",
+  toastNew:"새 배지 {n}개: {list}",toastBtn:"보기",sep:", ",noData:"아직 데이터가 없습니다",noDataMsg:"배지 데이터를 찾을 수 없습니다. 잠시 후 새로고침해 주세요.",
+  stGone:"삭제됨",stPerm:"이벤트 정보 없음",stSoon:"곧 시작",stEnded:"종료",stLive2:"진행 중",
+  reqSubs:"구독 또는 선물 구독 {n}개",reqMin:"{n}분 시청",
+  start:"시작",end:"종료",period:"기간",tba:"미발표",remain:"{d} 남음",startsIn:"{d} 후 시작",endedMsg:"이벤트 종료",endTba:"종료 시간 미발표",tipNote:"획득 방법 메모 있음 · 클릭해서 보기",
+  dd:"{d}일 {h}시간",dh:"{h}시간 {m}분",dm:"{m}분",cdDay:"{d}일 ",
+  close:"닫기",hasNote:"메모 있음",newB:"새 배지",inChat:"채팅에서 보이는 모습",note:"획득 방법",official:"공식 설명",time:"이벤트 기간 ({tz})",
+  cond:"조건",remainPre:"남은 시간 ",untilPre:"시작까지 ",data:"데이터",ver:"버전",firstSeen:"처음 감지",baseline:"사이트 개설 전부터 존재",removed:"삭제 시간",
+  src:"이벤트 정보",srcDrops:"Twitch Drops(자동)",srcManual:"수동 정리",srcBoth:"Twitch Drops + 수동 수정",link:"공식 링크",
+  openDrop:"이 드롭 캠페인 열기",openDrops:"Twitch Drops 열기",copy:"링크 복사",copied:"복사됨",newTag:"NEW"},
+"es":{title:"X_D_D__ Guía de insignias",desc:"Todas las insignias globales de chat de Twitch, directamente de la API oficial, actualizadas automáticamente y en tu hora local.",
+  brand:"Guía de insignias",offline:"Desconectado",toChannel:"Ir al canal de X_D_D__ en Twitch",lang:"Idioma",
+  loading:"Cargando…",syncAgo:"Revisa Twitch cada minuto · último cambio {ago}",syncOk:"Conectado",syncFail:"No se pudieron cargar los datos",
+  stTotal:"Insignias globales",stLive:"Disponibles ahora",stNew:"Nuevas en 30 días",tabTl:"Cronología",tabAll:"Todas las insignias",
+  tz:"Horas en tu zona horaria: ",prev:"‹ Semana anterior",today:"Hoy",next:"Semana siguiente ›",prevA:"7 días atrás",nextA:"7 días adelante",
+  hint:"Pasa el ratón por una barra para ver inicio y fin; haz clic para ver detalles",tlEmpty:"No hay eventos de insignias por tiempo limitado en este periodo. Usa los botones de arriba para cambiar de semana.",now:"Ahora",
+  search:"Buscar nombre, juego o set_id",sortA:"Ordenar",sNew:"Más recientes",sName:"Nombre A–Z",sEnd:"Terminan antes",
+  fAll:"Todas",fLive:"Disponibles ahora",fSoon:"Próximas",fNew:"Nuevas en 30 días",fEnded:"Evento terminado",fGone:"Eliminadas de Twitch",
+  count:"{n} insignias",more:"Mostrar más",gridEmpty:"Ninguna insignia coincide. Borra la búsqueda o vuelve a «Todas».",
+  foot:"Los nombres, descripciones e imágenes vienen de la API oficial de Twitch (Get Global Chat Badges), se revisan cada minuto y se actualizan solos cuando aparecen insignias nuevas. Las fechas de eventos vienen de Twitch Drops; consulta la {link} para los requisitos reales. Este sitio no está afiliado a Twitch.",footLink:"página de Twitch Drops",
+  toastNew:"{n} insignias nuevas: {list}",toastBtn:"Ver",sep:", ",noData:"Aún no hay datos",noDataMsg:"No se encontraron los datos de insignias. Vuelve a cargar más tarde.",
+  stGone:"Eliminada",stPerm:"Sin datos de evento",stSoon:"Próximamente",stEnded:"Terminado",stLive2:"En curso",
+  reqSubs:"Suscribirse o regalar {n} suscripciones",reqMin:"Ver {n} minutos",
+  start:"Inicio",end:"Fin",period:"Duración",tba:"Sin anunciar",remain:"Quedan {d}",startsIn:"Empieza en {d}",endedMsg:"Evento terminado",endTba:"Fin sin anunciar",tipNote:"Tiene notas sobre cómo conseguirla: haz clic para verlas",
+  dd:"{d} d {h} h",dh:"{h} h {m} min",dm:"{m} min",cdDay:"{d} d ",
+  close:"Cerrar",hasNote:"Con notas",newB:"Insignia nueva",inChat:"Así se ve en el chat",note:"Cómo conseguirla",official:"Descripción oficial",time:"Fechas del evento ({tz})",
+  cond:"Requisito",remainPre:"Termina en ",untilPre:"Empieza en ",data:"Datos",ver:"Versión",firstSeen:"Detectada por primera vez",baseline:"Ya existía antes de este sitio",removed:"Eliminada",
+  src:"Datos del evento",srcDrops:"Twitch Drops (automático)",srcManual:"Añadido a mano",srcBoth:"Twitch Drops + correcciones manuales",link:"Enlace oficial",
+  openDrop:"Abrir esta campaña de Drops",openDrops:"Abrir Twitch Drops",copy:"Copiar enlace",copied:"Copiado",newTag:"NUEVA"}
+};
+function pickLang(){
+  const q=new URLSearchParams(location.search).get("lang");
+  let saved=null;try{saved=localStorage.getItem("bdg-lang")}catch(_){}
+  const ok=v=>LANGS.some(x=>x[0]===v)?v:null;
+  if(ok(q))return q; if(ok(saved))return saved;
+  for(const n of navigator.languages||[navigator.language||""]){const l=String(n).toLowerCase();
+    if(l.startsWith("zh"))return /hans|cn|sg|my/.test(l)?"zh-Hans":"zh-Hant";
+    for(const c of ["en","ja","ko","es"])if(l.startsWith(c))return c}
+  return "zh-Hant";
+}
+let LANG=pickLang(), LOC="zh-TW";
+const T=(k,v={})=>String((I18N[LANG]&&I18N[LANG][k])??I18N["zh-Hant"][k]??k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??"");
+let fmtFull,fmtDate,fmtRel,wdFmt,mdFmt;
+function setLang(l){
+  LANG=l; LOC=(LANGS.find(x=>x[0]===l)||LANGS[0])[2];
+  try{localStorage.setItem("bdg-lang",l)}catch(_){}
+  document.documentElement.lang=l;
+  fmtFull=new Intl.DateTimeFormat(LOC,{year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false,timeZoneName:"short"});
+  fmtDate=new Intl.DateTimeFormat(LOC,{year:"numeric",month:"2-digit",day:"2-digit"});
+  fmtRel=new Intl.RelativeTimeFormat(LOC,{numeric:"auto"});
+  wdFmt=new Intl.DateTimeFormat(LOC,{weekday:"short"}); mdFmt=new Intl.DateTimeFormat(LOC,{month:"numeric",day:"numeric"});
+  document.title=T("title");
+  document.querySelector('meta[name="description"]').content=T("desc");
+  document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=T(el.dataset.i18n));
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>el.placeholder=T(el.dataset.i18nPh));
+  document.querySelectorAll("[data-i18n-aria]").forEach(el=>el.setAttribute("aria-label",T(el.dataset.i18nAria)));
+  document.querySelectorAll("[data-i18n-title]").forEach(el=>el.title=T(el.dataset.i18nTitle));
+  document.getElementById("foot").innerHTML=esc(T("foot")).replace("{link}",`<a href="https://www.twitch.tv/drops/campaigns" target="_blank" rel="noopener">${esc(T("footLink"))}</a>`);
+  document.getElementById("tzName").textContent=TZ+"（"+(new Intl.DateTimeFormat(LOC,{timeZoneName:"short"}).formatToParts(new Date()).find(p=>p.type==="timeZoneName")?.value||"")+"）";
+  document.getElementById("langSel").value=l;
+  setViewers(VIEWERS);
+  if(DB.badges.length){renderAll(); if(!scrim.hidden&&openKey)openDetail(openKey)}
+}
+const langSel=document.getElementById("langSel");
+langSel.innerHTML=LANGS.map(([v,n])=>`<option value="${v}">${n}</option>`).join("");
+langSel.addEventListener("change",e=>setLang(e.target.value));
+
 /* ---------- 工具 ---------- */
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const keyOf=b=>`${b.set_id}-v${b.id}`;
 const t=s=>s?Date.parse(s):null;
 const now=()=>Date.now();
-const fmtFull=new Intl.DateTimeFormat("zh-TW",{year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false,timeZoneName:"short"});
-const fmtDate=new Intl.DateTimeFormat("zh-TW",{year:"numeric",month:"2-digit",day:"2-digit"});
-const fmtRel=new Intl.RelativeTimeFormat("zh-TW",{numeric:"auto"});
 const full=s=>s?fmtFull.format(new Date(s)):"—";
 function ago(ms){const m=Math.round((ms-now())/6e4);if(Math.abs(m)<60)return fmtRel.format(m,"minute");const h=Math.round(m/60);if(Math.abs(h)<48)return fmtRel.format(h,"hour");return fmtRel.format(Math.round(h/24),"day")}
-function dur(ms){if(ms<=0)return "0 分";const d=Math.floor(ms/DAY),h=Math.floor(ms%DAY/36e5),m=Math.floor(ms%36e5/6e4);return d>0?`${d} 天 ${h} 小時`:h>0?`${h} 小時 ${m} 分`:`${m} 分`}
+function dur(ms){if(ms<=0)return T("dm",{m:0});const d=Math.floor(ms/DAY),h=Math.floor(ms%DAY/36e5),m=Math.floor(ms%36e5/6e4);return d>0?T("dd",{d,h}):h>0?T("dh",{h,m}):T("dm",{m})}
 function countdown(ms){if(ms<=0)return "0";const d=Math.floor(ms/DAY),h=Math.floor(ms%DAY/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);
-  return (d?`${d} 天 `:"")+`${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`}
+  return (d?T("cdDay",{d}):"")+`${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`}
 const initials=s=>String(s).replace(/[^A-Za-z0-9 ]/g,"").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"?";
 const fb=b=>`this.replaceWith(Object.assign(document.createElement('span'),{className:'mono-fb',textContent:'${initials(b.title)}'}))`;
 const pic=(b,cls="",size=4)=>`<span class="bimg ${cls}"><img src="${esc(b["image_url_"+size+"x"])}" alt="${esc(b.title)}" loading="lazy" onerror="${fb(b)}"></span>`;
 
 function status(b){
-  if(b.removed_at) return {k:"gone",t:"已移除"};
+  if(b.removed_at) return {k:"gone",t:T("stGone")};
   const c=b.campaign;
-  if(!c||!c.start) return {k:"perm",t:"無活動資料"};
+  if(!c||!c.start) return {k:"perm",t:T("stPerm")};
   const s=t(c.start),e=t(c.end),n=now();
-  if(n<s) return {k:"soon",t:"即將開始"};
-  if(e&&n>e) return {k:"ended",t:"已結束"};
-  return {k:"live",t:"進行中"};
+  if(n<s) return {k:"soon",t:T("stSoon")};
+  if(e&&n>e) return {k:"ended",t:T("stEnded")};
+  return {k:"live",t:T("stLive2")};
 }
-const pill=b=>{const s=status(b);return `<span class="pill st-${s.k}">${s.t}</span>`};
-const kind=b=>b.campaign?.subs?"sub":b.campaign?.minutes?"watch":"other";
-const req=c=>!c?"":c.subs?`訂閱或贈送 ${c.subs} 份訂閱`:c.minutes?`觀看 ${c.minutes} 分鐘`:"";
-const linkify=s=>esc(s).replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+const pill=b=>{const s=status(b);return `<span class="pill st-${s.k}">${esc(s.t)}</span>`};
+const req=c=>!c?"":c.subs?T("reqSubs",{n:c.subs}):c.minutes?T("reqMin",{n:c.minutes}):"";
 const isNew=b=>!b.baseline&&now()-t(b.first_seen)<30*DAY;
+/* 網站備註：只用控制台的「徽章圖鑑網備註」（site_note，Markdown），跟 Overlay 的備註分開 */
+const siteNote=c=>String(c?.site_note||"").trim();
+/* 簡易 Markdown（徽章圖鑑網的備註用；index.html 與 admin-v2.html 用同一份）
+   先把 HTML 全部跳脫再轉換，所以備註裡不能放任何 HTML 或程式碼，只會變成文字。
+   支援：# 標題（1–3 個 #）、**粗體**、*斜體*、~~刪除線~~、`程式碼`、[文字](網址)、![說明](圖片網址)、直接貼網址、
+   - 或 * 清單、1. 編號清單、> 引用、--- 分隔線、``` 程式碼區塊；空一行＝新段落，單純換行會保留 */
+function md(src){
+  const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const safe=u=>/^https?:\/\//i.test(u)?u:"#";
+  const inline=s=>{
+    const codes=[];
+    s=s.replace(/`([^`]+)`/g,(_,c)=>{codes.push(c);return "\u0000"+(codes.length-1)+"\u0000"});
+    s=s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,(_,a,u)=>`<img src="${safe(u)}" alt="${a}" loading="lazy">`)
+       .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(_,x,u)=>`<a href="${safe(u)}" target="_blank" rel="noopener">${x}</a>`)
+       .replace(/(^|[\s(（])(https?:\/\/[^\s<]+)/g,(_,p,u)=>`${p}<a href="${u}" target="_blank" rel="noopener">${u}</a>`)
+       .replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")
+       .replace(/(^|[^*])\*([^*\s][^*]*?)\*/g,"$1<em>$2</em>")
+       .replace(/~~(.+?)~~/g,"<del>$1</del>");
+    return s.replace(/\u0000(\d+)\u0000/g,(_,i)=>`<code>${codes[i]}</code>`);
+  };
+  const lines=e(src).replace(/\r/g,"").split("\n");
+  let out="",para=[],list=null,quote=[],code=null,m;
+  const fP=()=>{if(para.length){out+=`<p>${para.map(inline).join("<br>")}</p>`;para=[]}};
+  const fL=()=>{if(list){out+=`<${list.t}>${list.items.map(i=>`<li>${inline(i)}</li>`).join("")}</${list.t}>`;list=null}};
+  const fQ=()=>{if(quote.length){out+=`<blockquote>${quote.map(inline).join("<br>")}</blockquote>`;quote=[]}};
+  const all=()=>{fP();fL();fQ()};
+  for(const L of lines){
+    if(code!==null){if(/^```/.test(L)){out+=`<pre><code>${code.join("\n")}</code></pre>`;code=null}else code.push(L);continue}
+    if(/^```/.test(L)){all();code=[];continue}
+    if(!L.trim()){all();continue}
+    if((m=L.match(/^(#{1,3})\s+(.*)$/))){all();const n=m[1].length+2;out+=`<h${n}>${inline(m[2])}</h${n}>`;continue}
+    if(/^\s*(-{3,}|\*{3,})\s*$/.test(L)){all();out+="<hr>";continue}
+    if((m=L.match(/^&gt;\s?(.*)$/))){fP();fL();quote.push(m[1]);continue}
+    if((m=L.match(/^\s*[-*+]\s+(.*)$/))){fP();fQ();if(!list||list.t!=="ul"){fL();list={t:"ul",items:[]}}list.items.push(m[1]);continue}
+    if((m=L.match(/^\s*\d+[.)]\s+(.*)$/))){fP();fQ();if(!list||list.t!=="ol"){fL();list={t:"ol",items:[]}}list.items.push(m[1]);continue}
+    fL();fQ();para.push(L);
+  }
+  if(code!==null)out+=`<pre><code>${code.join("\n")}</code></pre>`;
+  all();return out;
+}
+
+/* ---------- 頻道狀態（頭貼、直播中、觀眾數） ---------- */
+let VIEWERS=null;
+function setViewers(n){VIEWERS=n;const off=n==null;
+  document.getElementById("brand").classList.toggle("off",off);
+  const v=document.getElementById("viewers");v.classList.toggle("off",off);
+  document.getElementById("vc").textContent=off?T("offline"):Number(n).toLocaleString(LOC)}
+async function loadChannel(){try{const r=await fetch(CHANNEL_API+"?t="+Date.now(),{cache:"no-store"}),j=await r.json();if(!j.ok)return;
+  setViewers(j.live?j.viewers:null);const a=document.getElementById("avatar");
+  if(j.avatar&&a.dataset.src!==j.avatar){const img=new Image();img.onload=()=>{a.src=j.avatar;a.dataset.src=j.avatar};img.src=j.avatar}}catch(_){}}
 
 /* ---------- 資料 ---------- */
 async function load(first){
@@ -328,18 +546,18 @@ async function load(first){
       const old=new Set(DB.badges.map(keyOf));
       const fresh=d.badges.filter(b=>!old.has(keyOf(b)));
       DB=d; renderAll();
-      if(fresh.length) showToast(`有 ${fresh.length} 個新徽章：${fresh.slice(0,3).map(b=>b.title).join("、")}${fresh.length>3?"…":""}`,keyOf(fresh[0]));
+      if(fresh.length) showToast(T("toastNew",{n:fresh.length,list:fresh.slice(0,3).map(b=>b.title).join(T("sep"))+(fresh.length>3?"…":"")}),keyOf(fresh[0]));
     }else if(first){DB=d; renderAll()}
     lastUpdated=d.updated_at; setSync(true);
   }catch(e){
-    if(first) showState("還沒有資料",`找不到 ${DATA_URL}。如果你剛建好網站，請到 GitHub 的 Actions 頁面手動執行一次「更新徽章資料」，約 1 分鐘後重新整理。`);
+    if(first) showState(T("noData"),T("noDataMsg"));
     setSync(false);
   }
 }
 function setSync(ok){
   const el=document.getElementById("sync"),tx=document.getElementById("syncTxt");
   el.classList.toggle("stale",!ok);
-  tx.textContent=DB.updated_at?`每分鐘檢查 Twitch・最後一次有變動是 ${ago(t(DB.updated_at))}`:(ok?"已連線":"無法讀取資料");
+  tx.textContent=DB.updated_at?T("syncAgo",{ago:ago(t(DB.updated_at))}):(ok?T("syncOk"):T("syncFail"));
 }
 function showState(title,msg){const s=document.getElementById("stateBox");s.hidden=false;s.className="state";s.innerHTML=`<b>${esc(title)}</b>${esc(msg)}`}
 let toastKey=null;
@@ -349,17 +567,16 @@ document.getElementById("toastBtn").onclick=()=>{document.getElementById("toast"
 function renderAll(){
   document.getElementById("stateBox").hidden=true;
   const B=DB.badges;
-  document.getElementById("stTotal").textContent=B.filter(b=>!b.removed_at).length.toLocaleString();
+  document.getElementById("stTotal").textContent=B.filter(b=>!b.removed_at).length.toLocaleString(LOC);
   document.getElementById("stLive").textContent=B.filter(b=>status(b).k==="live").length;
   document.getElementById("stNew").textContent=B.filter(isNew).length;
   renderTimeline(); renderGrid(); setSync(true);
 }
 
-/* ---------- 時間軸 ---------- */
+/* ---------- 時間軸（長條不再依取得方式分顏色） ---------- */
 let tlStart=startOfDay(now()-3*DAY); const TL_DAYS=21;
 function startOfDay(ms){const d=new Date(ms);d.setHours(0,0,0,0);return d.getTime()}
 function addDays(ms,n){const d=new Date(ms);d.setDate(d.getDate()+n);return d.getTime()}
-const wdFmt=new Intl.DateTimeFormat("zh-TW",{weekday:"short"}), mdFmt=new Intl.DateTimeFormat("zh-TW",{month:"numeric",day:"numeric"});
 function renderTimeline(){
   const tl=document.getElementById("tl"), dw=parseFloat(getComputedStyle(tl).getPropertyValue("--dw"))||150;
   const days=[...Array(TL_DAYS)].map((_,i)=>addDays(tlStart,i));
@@ -377,20 +594,20 @@ function renderTimeline(){
   const lanes=items.map(it=>({items:[it]}));
   const todayMs=startOfDay(now());
   const W=TL_DAYS*dw;
-  let html=`<div class="tl-days" style="width:${W}px">${days.map(d=>{const dt=new Date(d);return `<div class="tl-day${d===todayMs?" today":""}"><div class="wd">${wdFmt.format(dt)}</div><div class="dt">${mdFmt.format(dt)}</div></div>`}).join("")}</div>`;
+  let html=`<div class="tl-days" style="width:${W}px">${days.map(d=>{const dt=new Date(d);return `<div class="tl-day${d===todayMs?" today":""}"><div class="wd">${esc(wdFmt.format(dt))}</div><div class="dt">${esc(mdFmt.format(dt))}</div></div>`}).join("")}</div>`;
   html+=`<div class="tl-body" style="width:${W}px"><div class="tl-grid">${days.map(d=>{const w=new Date(d).getDay();return `<div class="${w===0||w===6?"wkend":""}"></div>`}).join("")}</div>`;
-  if(!lanes.length) html+=`<div class="tl-empty">這段期間沒有限時徽章活動。用上方按鈕切換到其他週。</div>`;
+  if(!lanes.length) html+=`<div class="tl-empty">${esc(T("tlEmpty"))}</div>`;
   for(const L of lanes){
     html+=`<div class="lane">`+L.items.map(({b,s,e})=>{
       const x1=s<tlStart?0:px(s), x2=e===null||e>=rangeEnd?W:px(e);
       const st=status(b).k;
-      const cls=["bar",kind(b),st==="ended"?"ended":"",s<tlStart?"cut-l":"",e!==null&&e>=rangeEnd?"cut-r":"",e===null?"open-end":""].join(" ");
-      return `<button class="${cls}" style="left:${x1}px;width:${Math.max(44,x2-x1)}px" data-k="${esc(keyOf(b))}" aria-label="${esc(b.title)}，${esc(full(b.campaign.start))} 到 ${esc(b.campaign.end?full(b.campaign.end):"未公布")}">
+      const cls=["bar",st==="ended"?"ended":"",s<tlStart?"cut-l":"",e!==null&&e>=rangeEnd?"cut-r":"",e===null?"open-end":""].join(" ");
+      return `<button class="${cls}" style="left:${x1}px;width:${Math.max(44,x2-x1)}px" data-k="${esc(keyOf(b))}" aria-label="${esc(b.title)}, ${esc(full(b.campaign.start))} – ${esc(b.campaign.end?full(b.campaign.end):T("tba"))}">
         <span class="ic"><img src="${esc(b.image_url_2x)}" alt="" onerror="${fb(b)}"></span><span class="lb">${esc(b.title)}</span></button>`;
     }).join("")+`</div>`;
   }
   const n=now();
-  if(n>=tlStart&&n<rangeEnd) html+=`<div class="now-line" style="left:${px(n)}px"><span>現在</span></div>`;
+  if(n>=tlStart&&n<rangeEnd) html+=`<div class="now-line" style="left:${px(n)}px"><span>${esc(T("now"))}</span></div>`;
   html+=`</div>`;
   tl.innerHTML=html;
 }
@@ -407,18 +624,18 @@ const tip=document.getElementById("tip");
 function showTip(el,x,y){
   const b=DB.badges.find(v=>keyOf(v)===el.dataset.k); if(!b) return;
   const c=b.campaign, st=status(b), s=t(c.start), e=c.end?t(c.end):null, n=now();
-  const rem=st.k==="live"&&e?`剩餘 ${dur(e-n)}`:st.k==="soon"?`${dur(s-n)}後開始`:st.k==="ended"?"活動已結束":"結束時間未公布";
-  tip.innerHTML=`<div class="t"><img src="${esc(b.image_url_2x)}" alt=""><div><b>${esc(b.title)}</b><small>${esc(c.game||"")}${req(c)?"・"+req(c):""}</small></div></div>
-    <dl><dt>開始</dt><dd>${esc(full(c.start))}</dd><dt>結束</dt><dd>${c.end?esc(full(c.end)):"未公布"}</dd><dt>期間</dt><dd>${e?dur(e-s):"—"}</dd></dl>
-    <div class="rem" style="color:var(--${st.k==="live"?"live":st.k==="soon"?"soon":"ended"})">${rem}</div>${(c.note||c.note_extra)?`<div style="margin-top:6px;opacity:.8">取得方式特殊，點擊看備註</div>`:""}`;
+  const rem=st.k==="live"&&e?T("remain",{d:dur(e-n)}):st.k==="soon"?T("startsIn",{d:dur(s-n)}):st.k==="ended"?T("endedMsg"):T("endTba");
+  tip.innerHTML=`<div class="t"><img src="${esc(b.image_url_2x)}" alt=""><div><b>${esc(b.title)}</b><small>${esc(c.game||"")}${req(c)?"・"+esc(req(c)):""}</small></div></div>
+    <dl><dt>${esc(T("start"))}</dt><dd>${esc(full(c.start))}</dd><dt>${esc(T("end"))}</dt><dd>${c.end?esc(full(c.end)):esc(T("tba"))}</dd><dt>${esc(T("period"))}</dt><dd>${e?esc(dur(e-s)):"—"}</dd></dl>
+    <div class="rem" style="color:var(--${st.k==="live"?"live":st.k==="soon"?"soon":"ended"})">${esc(rem)}</div>${siteNote(c)?`<div style="margin-top:6px;opacity:.8">${esc(T("tipNote"))}</div>`:""}`;
   tip.hidden=false; placeTip(x,y);
 }
 function placeTip(x,y){
   const r=tip.getBoundingClientRect(), pad=12;
-  let L=x+14, T=y+16;
+  let L=x+14, Tp=y+16;
   if(L+r.width>innerWidth-pad) L=x-r.width-14;
-  if(T+r.height>innerHeight-pad) T=y-r.height-16;
-  tip.style.left=Math.max(pad,L)+"px"; tip.style.top=Math.max(pad,T)+"px";
+  if(Tp+r.height>innerHeight-pad) Tp=y-r.height-16;
+  tip.style.left=Math.max(pad,L)+"px"; tip.style.top=Math.max(pad,Tp)+"px";
 }
 const tlEl=document.getElementById("tl");
 tlEl.addEventListener("pointermove",e=>{
@@ -449,14 +666,14 @@ function cmp(a,b){
 }
 function renderGrid(){
   const list=DB.badges.filter(match).sort(cmp);
-  document.getElementById("count").textContent=`${list.length.toLocaleString()} 個`;
+  document.getElementById("count").textContent=T("count",{n:list.length.toLocaleString(LOC)});
   const shown=list.slice(0,st.limit);
   document.getElementById("grid").innerHTML=shown.length?shown.map(b=>`
     <button class="card" data-k="${esc(keyOf(b))}">
       ${pic(b)}
       <div><div class="nm">${esc(b.title)}</div><div class="gm">${esc(b.campaign?.game||b.set_id)}</div></div>
-      <div class="foot">${status(b).k==="perm"?`<span class="tag">v${esc(b.id)}</span>`:pill(b)}<span class="date">${isNew(b)?`<span class="new">NEW </span>`:""}${b.baseline?"":fmtDate.format(new Date(b.first_seen))}</span></div>
-    </button>`).join(""):`<div class="empty">沒有符合條件的徽章。試著清除搜尋文字，或切回「全部」。</div>`;
+      <div class="foot">${status(b).k==="perm"?`<span class="tag">v${esc(b.id)}</span>`:pill(b)}<span class="date">${isNew(b)?`<span class="new">${esc(T("newTag"))} </span>`:""}${b.baseline?"":esc(fmtDate.format(new Date(b.first_seen)))}</span></div>
+    </button>`).join(""):`<div class="empty">${esc(T("gridEmpty"))}</div>`;
   document.getElementById("moreBtn").hidden=list.length<=st.limit;
 }
 document.getElementById("moreBtn").onclick=()=>{st.limit+=120;renderGrid()};
@@ -468,35 +685,36 @@ sortSel.addEventListener("change",e=>{st.sort=e.target.value;try{localStorage.se
 
 /* ---------- 詳細 ---------- */
 const scrim=document.getElementById("scrim"),panel=document.getElementById("panel");
-let lastFocus=null;
+let lastFocus=null, openKey=null;
 function openDetail(k){
   const b=DB.badges.find(v=>keyOf(v)===k); if(!b) return;
-  const c=b.campaign, s=status(b);
-  const big=s.k==="live"&&c?.end?`<div class="big" data-to="${esc(c.end)}" data-pre="剩餘 "></div>`:s.k==="soon"?`<div class="big" data-to="${esc(c.start)}" data-pre="距離開始 "></div>`:"";
-  const src={drops:"Twitch Drops（自動）",manual:"手動整理","drops+manual":"Twitch Drops＋手動修正"}[c?.source]||"";
+  openKey=k;
+  const c=b.campaign, s=status(b), note=siteNote(c);
+  const big=s.k==="live"&&c?.end?`<div class="big" data-to="${esc(c.end)}" data-pre="${esc(T("remainPre"))}"></div>`:s.k==="soon"?`<div class="big" data-to="${esc(c.start)}" data-pre="${esc(T("untilPre"))}"></div>`:"";
+  const src={drops:T("srcDrops"),manual:T("srcManual"),"drops+manual":T("srcBoth")}[c?.source]||"";
   panel.innerHTML=`
-    <button class="x" id="dClose" aria-label="關閉">×</button>
-    <div class="d-head">${pic(b)}<div><h3 id="dTitle">${esc(b.title)}</h3><div class="gm">${esc(c?.game||"")}${c?.game?"・":""}${esc(b.set_id)} v${esc(b.id)}</div><div class="d-pills">${pill(b)}${(c?.note||c?.note_extra)?`<span class="tag">有備註</span>`:""}${isNew(b)?`<span class="tag">新徽章</span>`:""}</div></div></div>
+    <button class="x" id="dClose" aria-label="${esc(T("close"))}">×</button>
+    <div class="d-head">${pic(b)}<div><h3 id="dTitle">${esc(b.title)}</h3><div class="gm">${esc(c?.game||"")}${c?.game?"・":""}${esc(b.set_id)} v${esc(b.id)}</div><div class="d-pills">${pill(b)}${note?`<span class="tag">${esc(T("hasNote"))}</span>`:""}${isNew(b)?`<span class="tag">${esc(T("newB"))}</span>`:""}</div></div></div>
     <div class="sizes">${[1,2,4].map((n,i)=>`<figure>${pic(b,"s"+(i+1),n)}<figcaption>${18*(i+1)}px</figcaption></figure>`).join("")}</div>
-    <div class="chatline"><span class="lbl">聊天室中的樣子</span><img src="${esc(b.image_url_1x)}" alt=""><span class="u">viewer</span>: GG</div>
-    ${(c?.note||c?.note_extra)?`<div class="block note-box"><h4>取得方式備註</h4><p>${linkify([c.note,c.note_extra].filter(Boolean).join("\n"))}</p></div>`:""}
-    <div class="block"><h4>官方說明</h4><p lang="en">${esc(b.description||"—")}</p></div>
-    ${c?.start?`<div class="block"><h4>活動時間（${esc(TZ)}）</h4><dl class="timebox"><dt>開始</dt><dd>${esc(full(c.start))}</dd><dt>結束</dt><dd>${c.end?esc(full(c.end)):"未公布"}</dd>${req(c)?`<dt>條件</dt><dd>${esc(req(c))}</dd>`:""}${big}</dl></div>`:""}
-    <div class="block"><h4>資料</h4><table class="raw"><tbody>
-      <tr><td>set_id</td><td>${esc(b.set_id)}</td></tr><tr><td>版本</td><td>${esc(b.id)}</td></tr>
-      <tr><td>首次偵測</td><td>${b.baseline?"建站前即存在":esc(full(b.first_seen))}</td></tr>
-      ${b.removed_at?`<tr><td>移除時間</td><td>${esc(full(b.removed_at))}</td></tr>`:""}
-      ${src?`<tr><td>活動資料</td><td>${esc(src)}</td></tr>`:""}
-      ${b.click_url?`<tr><td>官方連結</td><td><a href="${esc(b.click_url)}" target="_blank" rel="noopener">${esc(b.click_url)}</a></td></tr>`:""}
+    <div class="chatline"><span class="lbl">${esc(T("inChat"))}</span><img src="${esc(b.image_url_1x)}" alt=""><span class="u">viewer</span>: GG</div>
+    ${note?`<div class="block note-box"><h4>${esc(T("note"))}</h4><div class="md">${md(note)}</div></div>`:""}
+    <div class="block"><h4>${esc(T("official"))}</h4><p lang="en">${esc(b.description||"—")}</p></div>
+    ${c?.start?`<div class="block"><h4>${esc(T("time",{tz:TZ}))}</h4><dl class="timebox"><dt>${esc(T("start"))}</dt><dd>${esc(full(c.start))}</dd><dt>${esc(T("end"))}</dt><dd>${c.end?esc(full(c.end)):esc(T("tba"))}</dd>${req(c)?`<dt>${esc(T("cond"))}</dt><dd>${esc(req(c))}</dd>`:""}${big}</dl></div>`:""}
+    <div class="block"><h4>${esc(T("data"))}</h4><table class="raw"><tbody>
+      <tr><td>set_id</td><td>${esc(b.set_id)}</td></tr><tr><td>${esc(T("ver"))}</td><td>${esc(b.id)}</td></tr>
+      <tr><td>${esc(T("firstSeen"))}</td><td>${b.baseline?esc(T("baseline")):esc(full(b.first_seen))}</td></tr>
+      ${b.removed_at?`<tr><td>${esc(T("removed"))}</td><td>${esc(full(b.removed_at))}</td></tr>`:""}
+      ${src?`<tr><td>${esc(T("src"))}</td><td>${esc(src)}</td></tr>`:""}
+      ${b.click_url?`<tr><td>${esc(T("link"))}</td><td><a href="${esc(b.click_url)}" target="_blank" rel="noopener">${esc(b.click_url)}</a></td></tr>`:""}
     </tbody></table></div>
-    <div class="actions">${c?.drop_id?`<a class="btn" href="${c.drop_src==="campaigns"?`https://www.twitch.tv/drops/campaigns?dropID=${encodeURIComponent(c.drop_id)}`:`https://dashboard.twitch.tv/viewer-rewards/drops?id=${encodeURIComponent(c.drop_id)}`}" target="_blank" rel="noopener">打開這個掉寶活動</a>`:`<a class="btn" href="https://www.twitch.tv/drops/campaigns" target="_blank" rel="noopener">打開 Twitch Drops</a>`}<button class="btn primary" id="dCopy">複製連結</button><span class="toast-msg" id="dMsg" aria-live="polite"></span></div>`;
+    <div class="actions">${c?.drop_id?`<a class="btn" href="${c.drop_src==="campaigns"?`https://www.twitch.tv/drops/campaigns?dropID=${encodeURIComponent(c.drop_id)}`:`https://dashboard.twitch.tv/viewer-rewards/drops?id=${encodeURIComponent(c.drop_id)}`}" target="_blank" rel="noopener">${esc(T("openDrop"))}</a>`:`<a class="btn" href="https://www.twitch.tv/drops/campaigns" target="_blank" rel="noopener">${esc(T("openDrops"))}</a>`}<button class="btn primary" id="dCopy">${esc(T("copy"))}</button><span class="toast-msg" id="dMsg" aria-live="polite"></span></div>`;
   scrim.hidden=false; tip.hidden=true; document.body.style.overflow="hidden"; tick();
   document.getElementById("dClose").onclick=()=>closeDetail();
   document.getElementById("dCopy").onclick=()=>{const url=location.href.split("#")[0]+"#b-"+k,m=document.getElementById("dMsg"),f=()=>{m.textContent=url};
-    try{navigator.clipboard.writeText(url).then(()=>{m.textContent="已複製"},f)}catch(_){f()}};
+    try{navigator.clipboard.writeText(url).then(()=>{m.textContent=T("copied")},f)}catch(_){f()}};
   document.getElementById("dClose").focus();
 }
-function closeDetail(){scrim.hidden=true;document.body.style.overflow="";if(location.hash.startsWith("#b-"))history.replaceState(null,"",location.pathname+location.search+"#"+view);lastFocus?.focus?.()}
+function closeDetail(){scrim.hidden=true;openKey=null;document.body.style.overflow="";if(location.hash.startsWith("#b-"))history.replaceState(null,"",location.pathname+location.search+"#"+view);lastFocus?.focus?.()}
 document.addEventListener("click",e=>{const el=e.target.closest("[data-k]");if(el&&!e.target.closest(".panel")){lastFocus=el;location.hash="b-"+el.dataset.k;return}if(e.target===scrim)closeDetail()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!scrim.hidden)closeDetail()});
 
@@ -516,8 +734,9 @@ window.addEventListener("hashchange",route);
 function tick(){document.querySelectorAll("[data-to]").forEach(el=>{el.textContent=(el.dataset.pre||"")+countdown(t(el.dataset.to)-now())})}
 
 /* ---------- 啟動 ---------- */
-document.getElementById("tzName").textContent=TZ+"（"+(new Intl.DateTimeFormat("zh-TW",{timeZoneName:"short"}).formatToParts(new Date()).find(p=>p.type==="timeZoneName")?.value||"")+"）";
+setLang(LANG);
 (async()=>{await load(true);route();requestAnimationFrame(scrollToNow)})();
+loadChannel(); setInterval(loadChannel,60*1000);
 setInterval(tick,1000);
 setInterval(()=>load(false),POLL_MS);
 setInterval(()=>{if(DB.badges.length){renderTimeline();setSync(true)}},60*1000);
