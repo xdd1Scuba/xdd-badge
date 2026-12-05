@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-05T03:19:52.435Z",
+ "updated_at": "2026-12-05T07:35:59.966Z",
  "count": 634,
  "badges": [
   {
@@ -21,6 +21,8 @@
     "end": "2026-12-19T07:59:00Z",
     "note": "透過在 2026 Gran Turismo 世界賽決賽期間，訂閱或贈訂給分類為 Gran Turismo 7 的實況主解鎖",
     "note_extra": "This badge was earned by subscribing or gifting a sub to a streamer in the Gran Turismo 7 category during the 2026 Gran Turismo World Series Finals.",
+    "drop_id": "13a969f7-79ee-449a-af24-d2ce90778eec",
+    "drop_src": "dashboard",
     "source": "manual"
    },
    "notified": {},
