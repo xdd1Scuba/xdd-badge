@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-05T07:35:59.966Z",
+ "updated_at": "2026-12-05T16:10:56.857Z",
  "count": 634,
  "badges": [
   {
@@ -168,6 +168,9 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
+    "game": "several Capcom games",
+    "start": "2026-12-04T08:00:00Z",
+    "end": "2026-12-19T07:59:00Z",
     "note": "透過在 Winter Drops Fest 2026 期間，在特定的 Capcom 遊戲分類訂閱或贈訂給實況主來解鎖",
     "note_extra": "This badge was earned by subscribing or gifting a sub to a streamer in select Capcom categories during Winter Drops Fest 2026!",
     "source": "manual"
