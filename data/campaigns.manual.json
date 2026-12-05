@@ -459,6 +459,12 @@
     "column": "left",
     "reviewed": true
   },
+  "dnd-red-dragon/1": {
+    "note_extra": "This badge was earned by watching 30 minutes on the /dnd channel during D&D Dungeon Masters: Heroes of Baldur's Gate!",
+    "type": "free",
+    "column": "left",
+    "reviewed": true
+  },
   "doom-the-dark-ages/1": {
     "game": "DOOM: The Dark Ages",
     "start": "2026-11-16T17:00:00Z",
