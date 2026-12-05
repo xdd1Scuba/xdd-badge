@@ -475,6 +475,7 @@
   "dnd-red-dragon/1": {
     "note": "透過在 D&D Dungeon Masters: Heroes of Baldur's Gate 活動期間觀看頻道 /dnd 30分 鐘解鎖",
     "note_extra": "This badge was earned by watching 30 minutes on the /dnd channel during D&D Dungeon Masters: Heroes of Baldur's Gate!",
+    "cmd": "!D&D",
     "type": "free",
     "column": "left",
     "reviewed": true
