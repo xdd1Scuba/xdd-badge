@@ -383,6 +383,8 @@
     "reviewed": true
   },
   "brysko/1": {
+    "game": "Warframe",
+    "note": "透過訂閱或贈訂分類為 Warframe 的實況主解鎖",
     "note_extra": "This badge was earned by subscribing or gifting a sub to a Warframe streamer during the launch of Warframe: Tau.",
     "type": "sub",
     "column": "left",
