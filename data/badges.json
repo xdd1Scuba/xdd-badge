@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-05T00:05:55.428Z",
+ "updated_at": "2026-12-05T02:58:24.420Z",
  "count": 634,
  "badges": [
   {
@@ -15,12 +15,17 @@
    "first_seen": "2026-12-05T00:05:55.428Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "game": "Gran Turismo 7",
+    "start": "2026-12-05T08:00:00Z",
+    "end": "2026-12-19T07:59:00Z",
+    "source": "manual"
+   },
    "notified": {},
-   "type": null,
+   "type": "sub",
    "column": null,
    "cmd": null,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "set_id": "brysko",
