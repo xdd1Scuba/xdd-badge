@@ -453,6 +453,12 @@
     "cmd": "!GTAVI",
     "reviewed": true
   },
+  "dnd-mimic/1": {
+    "note_extra": "This badge was earned by subscribing or gifting a sub to a Dungeons & Dragons creator during the launch of D&D Dungeon Masters: Heroes of Baldur's Gate!",
+    "type": "sub",
+    "column": "left",
+    "reviewed": true
+  },
   "doom-the-dark-ages/1": {
     "game": "DOOM: The Dark Ages",
     "start": "2026-11-16T17:00:00Z",
