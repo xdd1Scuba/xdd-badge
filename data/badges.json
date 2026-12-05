@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-05T03:00:57.849Z",
+ "updated_at": "2026-12-05T03:01:59.259Z",
  "count": 634,
  "badges": [
   {
@@ -92,6 +92,7 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
+    "note": "透過在 D&D Dungeon Masters: Heroes of Baldur's Gate 活動期間觀看頻道 /dnd 30分 鐘解鎖",
     "note_extra": "This badge was earned by watching 30 minutes on the /dnd channel during D&D Dungeon Masters: Heroes of Baldur's Gate!",
     "source": "manual"
    },
