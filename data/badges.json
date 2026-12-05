@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-04T20:15:42.963Z",
+ "updated_at": "2026-12-05T00:04:59.182Z",
  "count": 633,
  "badges": [
   {
@@ -15,12 +15,15 @@
    "first_seen": "2026-12-04T20:15:42.963Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "note_extra": "This badge was earned by subscribing or gifting a sub to a Warframe streamer during the launch of Warframe: Tau.",
+    "source": "manual"
+   },
    "notified": {},
-   "type": null,
-   "column": null,
+   "type": "sub",
+   "column": "left",
    "cmd": null,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "set_id": "dnd-mimic",
