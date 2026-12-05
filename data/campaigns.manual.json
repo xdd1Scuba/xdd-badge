@@ -424,6 +424,7 @@
     "game": "Nioh 3",
     "note": "透過在仁王系列十周年紀念活動期間，訂閱或贈訂給分類為 Nioh 3 的實況主解鎖",
     "note_extra": "This badge was earned by subscribing or gifting a sub to a streamer in the Nioh 3 category during the 10th anniversary of the Nioh franchise!",
+    "cmd": "!CHI",
     "column": "left",
     "reviewed": true
   },
