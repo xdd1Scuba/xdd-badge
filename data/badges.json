@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-05T03:05:04.494Z",
+ "updated_at": "2026-12-05T03:05:30.360Z",
  "count": 634,
  "badges": [
   {
@@ -124,7 +124,7 @@
    "notified": {},
    "type": "free",
    "column": "left",
-   "cmd": null,
+   "cmd": "!XENO",
    "reviewed": true
   },
   {
