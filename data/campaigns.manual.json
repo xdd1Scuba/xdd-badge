@@ -1243,5 +1243,11 @@
     "type": "sub",
     "column": "sub",
     "reviewed": true
+  },
+  "xenoflora/1": {
+    "note_extra": "This badge was earned by watching 30 minutes of a Warframe streamer during the launch of Warframe: Tau.",
+    "type": "free",
+    "column": "left",
+    "reviewed": true
   }
 }
