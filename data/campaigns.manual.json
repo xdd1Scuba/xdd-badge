@@ -373,6 +373,12 @@
     "cmd": "!GTAVI",
     "reviewed": true
   },
+  "brysko/1": {
+    "note_extra": "This badge was earned by subscribing or gifting a sub to a Warframe streamer during the launch of Warframe: Tau.",
+    "type": "sub",
+    "column": "left",
+    "reviewed": true
+  },
   "castlevania-belmonts-curse/1": {
     "game": "Castlevania: Belmont's Curse",
     "start": "2026-10-15T04:00:00Z",
