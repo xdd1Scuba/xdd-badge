@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-05T03:01:59.259Z",
+ "updated_at": "2026-12-05T03:03:27.758Z",
  "count": 634,
  "badges": [
   {
@@ -26,7 +26,7 @@
    "notified": {},
    "type": "sub",
    "column": null,
-   "cmd": null,
+   "cmd": "!GTWS",
    "reviewed": true
   },
   {
