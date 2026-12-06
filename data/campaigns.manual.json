@@ -392,7 +392,6 @@
     "note": "透過訂閱或贈訂分類為 Warframe 的實況主解鎖",
     "note_extra": "This badge was earned by subscribing or gifting a sub to a Warframe streamer during the launch of Warframe: Tau.",
     "type": "sub",
-    "column": "left",
     "reviewed": true
   },
   "castlevania-belmonts-curse/1": {
@@ -474,7 +473,6 @@
     "note": "透過訂閱或贈訂分類為 Dungeons & Dragons 的實況主解鎖",
     "note_extra": "This badge was earned by subscribing or gifting a sub to a Dungeons & Dragons creator during the launch of D&D Dungeon Masters: Heroes of Baldur's Gate!",
     "type": "sub",
-    "column": "left",
     "reviewed": true
   },
   "dnd-red-dragon/1": {
