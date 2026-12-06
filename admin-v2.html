@@ -89,6 +89,9 @@ label.f,.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(-
 .seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
 .seg button{flex:1;height:38px;border:0;background:var(--surface);cursor:pointer;font-size:13px;border-left:1px solid var(--line);padding:0 6px}
 .seg button:first-child{border-left:0}
+.noteauto{margin-top:8px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;font-size:13px;line-height:1.55}
+.noteauto .en{color:var(--muted);margin-top:4px}.noteauto .hint{display:block;margin-top:6px}
+.noteauto button{margin-top:8px}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
 .hint{font-size:12px;color:var(--muted)}
 .err{font-size:13px;color:var(--warn);margin:0}
@@ -284,10 +287,17 @@ details.more summary{cursor:pointer;font-size:14px;font-weight:700}
             <input type="number" id="fNum" min="1" step="1" value="15" inputmode="numeric">
           </label>
           <div class="f full">
-            <label class="chk" for="fNoteOn"><input type="checkbox" id="fNoteOn"> 加上 Overlay 備註（中文／英文）</label>
+            Overlay 備註
+            <div class="seg" id="fNoteMode">
+              <button type="button" data-v="auto" aria-pressed="true">自動（官方說明）</button>
+              <button type="button" data-v="custom" aria-pressed="false">自訂</button>
+              <button type="button" data-v="off" aria-pressed="false">不顯示</button>
+            </div>
+            <input type="checkbox" id="fNoteOn" hidden>
+            <div class="noteauto" id="fNoteAuto"></div>
             <textarea id="fNote" rows="4" placeholder="備註（中文）：例如 需要先擁有 Pichu 徽章，在 Drops 面板裝備後，每天觀看 20 分鐘、累積 3 天即可進化。" hidden></textarea>
             <textarea id="fNote2" rows="2" placeholder="備註 2（英文）：例如 Equip the Pichu badge, then watch 20 min a day for 3 days." hidden></textarea>
-            <span class="hint" id="noteHint" hidden>Overlay 顯示中文時用「備註」、顯示英文時用「備註 2」；只填一個的話，兩種語言都顯示那一個。這兩段只給 Overlay 用，網站的備註請填下面的「徽章圖鑑網備註」。Overlay 上換行會排成一行，太長時用跑馬燈。</span>
+            <span class="hint" id="noteHint" hidden>自訂的備註會取代官方說明。Overlay 顯示中文時用「備註」、顯示英文時用「備註 2」；只填一個的話，兩種語言都顯示那一個。這兩段只給 Overlay 用，網站的備註請填下面的「徽章圖鑑網備註」。Overlay 上換行會排成一行，太長時用跑馬燈。</span>
           </div>
           <div class="f full">
             <label class="chk" for="fCmdOn"><input type="checkbox" id="fCmdOn"> 加上指令欄（Overlay 徽章卡片右上角）</label>
@@ -598,7 +608,7 @@ const K=b=>`${b.set_id}/${b.id}`;
 const $=id=>document.getElementById(id);
 const TZ=Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC";
 $("tz").textContent=TZ;
-const DESC_DEFAULT="Badge Info 控制台的存檔。key 是 set_id/版本，時間用 UTC。這裡的資料會覆蓋自動抓到的資料。type：sub＝訂閱／贈訂、free＝免費、other＝其他，沒有 type 時自動判斷。reviewed：已確認。column：Overlay 位置（left＝左欄、sub＝訂閱欄、free＝免費欄、hide＝不顯示），沒有 column 時依時間與類型自動。note_extra：備註 2（英文版 Overlay 顯示這段）。drop_id：Twitch 掉寶活動 ID。drop_src：活動放在哪一種頁面（dashboard＝實況主後台、campaigns＝觀眾掉寶頁）。cmd：Overlay 指令欄文字。tags：Game Overlay 的自訂標籤（逗號分隔）。_overlay：Overlay 外觀設定（widgets＝倒數 Widget，game＝Game Overlay 設定）。";
+const DESC_DEFAULT="Badge Info 控制台的存檔。key 是 set_id/版本，時間用 UTC。這裡的資料會覆蓋自動抓到的資料。type：sub＝訂閱／贈訂、free＝免費、other＝其他，沒有 type 時自動判斷。reviewed：已確認。column：Overlay 位置（left＝左欄、sub＝訂閱欄、free＝免費欄、hide＝不顯示），沒有 column 時依時間與類型自動。note_extra：備註 2（英文版 Overlay 顯示這段）。沒有 note／note_extra 時 Overlay 自動顯示官方說明（中文翻譯＋英文原文）；note_mode：off＝不顯示備註。drop_id：Twitch 掉寶活動 ID。drop_src：活動放在哪一種頁面（dashboard＝實況主後台、campaigns＝觀眾掉寶頁）。cmd：Overlay 指令欄文字。tags：Game Overlay 的自訂標籤（逗號分隔）。_overlay：Overlay 外觀設定（widgets＝倒數 Widget，game＝Game Overlay 設定）。";
 
 /* Overlay 預設值（與 overlay-v2.html 的 DEFAULTS 保持一致） */
 const OV_DEFAULTS={width:1920,height:1080,cols:[26,37,37],chat:"bottom",speed:[22,30,38],fontScale:1,cmdSize:28,lang:"cycle",langSeconds:15,langViz:true,transparent:false,
@@ -726,6 +736,21 @@ $("flt").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)re
 $("q").addEventListener("input",renderList);
 
 /* ---------- 編輯表單 ---------- */
+/* Overlay 備註三種模式：auto＝沒手動備註時用官方說明（中文翻譯＋英文原文）｜custom＝自己打（存 note／note_extra）｜off＝不顯示（存 note_mode:"off"）。
+   跟 overlay-v2／game-overlay 的 notesOf 一致 */
+let noteMode="auto";
+const officialNotes=b=>[String(b?.description_zh||"").trim(),String(b?.description||"").trim()];
+function notesOf(b,e){e=e||entryFor(b);if(e.note_mode==="off")return["",""];const n1=String(e.note||"").trim(),n2=String(e.note_extra||"").trim();return n1||n2?[n1,n2]:officialNotes(b)}
+function setNoteMode(v,fill){noteMode=v;document.querySelectorAll("#fNoteMode button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===v));
+  if(v==="custom"&&fill&&!$("fNote").value.trim()&&!$("fNote2").value.trim()){const[a,b]=officialNotes(cur);$("fNote").value=a;$("fNote2").value=b}
+  setNote(v==="custom");
+  const box=$("fNoteAuto");box.hidden=v==="custom";
+  if(v==="off"){box.innerHTML=`<span class="hint">這個徽章在 Overlay 上不顯示備註。</span>`;return}
+  if(v==="auto"){const[a,b]=officialNotes(cur);
+    box.innerHTML=(a?`<div>${esc(a)}</div>`:`<div class="hint">（中文翻譯還沒好，中文版 Overlay 先顯示英文）</div>`)+(b?`<div class="en">${esc(b)}</div>`:`<div class="hint">這個徽章沒有官方說明，Overlay 不會顯示備註。</div>`)
+      +`<span class="hint">自動使用官方說明：中文版 Overlay 顯示中文翻譯，英文版顯示原文。要修改請按「自訂」。</span><button type="button" class="btn ghost" id="fNoteEdit">帶入這段來修改</button>`}}
+$("fNoteMode").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setNoteMode(b.dataset.v,true)});
+$("fNoteAuto").addEventListener("click",e=>{if(e.target.id==="fNoteEdit"){setNoteMode("custom",true);$("fNote").focus()}});
 function setNote(on,text,text2){const cb=$("fNoteOn"),ta=$("fNote");cb.checked=on;if(text!==undefined)ta.value=text;if(text2!==undefined)$("fNote2").value=text2;ta.hidden=!on;$("fNote2").hidden=!on;$("noteHint").hidden=!on}
 document.addEventListener("change",e=>{if(e.target.id==="fNoteOn"){setNote(e.target.checked);if(e.target.checked)$("fNote").focus()}});
 /* 簡易 Markdown（徽章圖鑑網的備註用；index.html 與 admin-v2.html 用同一份）
@@ -772,7 +797,7 @@ function siteCount(){const n=$("fSite").value.length;$("fSiteN").textContent=n+"
 $("fSiteTab").addEventListener("click",e=>{const b=e.target.closest("button");if(b)siteTab(b.dataset.v)});
 $("fSite").addEventListener("input",siteCount);
 /* 方便起見：把 Overlay 的備註（中文＋英文）複製一份過來，之後兩邊各改各的 */
-$("fSiteCopy").onclick=()=>{const t=[$("fNote").value.trim(),$("fNote2").value.trim()].filter(Boolean).join("\n\n");if(!t)return;
+$("fSiteCopy").onclick=()=>{const t=(noteMode==="custom"?[$("fNote").value.trim(),$("fNote2").value.trim()]:noteMode==="auto"?officialNotes(cur):[]).filter(Boolean).join("\n\n");if(!t)return;
   const ta=$("fSite");ta.value=ta.value.trim()?ta.value.replace(/\s+$/,"")+"\n\n"+t:t;siteCount();siteTab("edit");ta.focus()};
 function setCmd(on,text){$("fCmdOn").checked=on;if(text!==undefined)$("fCmd").value=text;$("fCmd").hidden=!on;$("cmdHint").hidden=!on}
 document.addEventListener("change",e=>{if(e.target.id==="fCmdOn"){setCmd(e.target.checked);if(e.target.checked)$("fCmd").focus()}});
@@ -818,7 +843,7 @@ function pick(k){
   else if(e.minutes){$("fNum").value=e.minutes;setReq("minutes")}
   else {$("fNum").value=15;setReq("other")}
   setType(e.type||""); setCol(e.column||"");
-  setNote(!!(e.note||e.note_extra), e.note||"", e.note_extra||""); setCmd(!!e.cmd, e.cmd||"");
+  setNote(!!(e.note||e.note_extra), e.note||"", e.note_extra||""); setNoteMode(e.note_mode==="off"?"off":(e.note||e.note_extra)?"custom":"auto"); setCmd(!!e.cmd, e.cmd||"");
   $("fSite").value=e.site_note||""; siteTab("edit"); siteCount();
   fTags=new Set(String(e.tags||"").split(",").filter(Boolean)); fTagManual=!!e.tags_manual; fTagsRender();
   $("err").hidden=true; $("fMsg").textContent="";
@@ -862,7 +887,7 @@ function buildEntry(reviewed){
   const fail=m=>({err:m});
   const start=toISO($("fStart").value), end=toISO($("fEnd").value);
   const noteOn=$("fNoteOn").checked, note=$("fNote").value.trim(), note2=$("fNote2").value.trim();
-  if(noteOn&&!note&&!note2) return fail("已勾選備註，請輸入備註內容，或取消勾選。");
+  if(noteOn&&!note&&!note2) return fail("已選「自訂」備註，請輸入內容，或改回「自動」。");
   const cmdOn=$("fCmdOn").checked, cmd=$("fCmd").value.trim();
   if(cmdOn&&!cmd) return fail("已勾選指令欄，請輸入內容，或取消勾選。");
   if(end&&!start) return fail("有結束時間時，也要填開始時間。");
@@ -880,6 +905,7 @@ function buildEntry(reviewed){
   if(req==="minutes")o.minutes=n; if(req==="subs")o.subs=n;
   if(noteOn&&note)o.note=note;
   if(noteOn&&note2)o.note_extra=note2;
+  if(noteMode==="off")o.note_mode="off";
   if(cmdOn&&cmd)o.cmd=cmd;
   const sn=$("fSite").value.replace(/\s+$/,""); if(sn.trim())o.site_note=sn; // 網站備註（Markdown，跟 Overlay 的備註分開）
   const tg=(GM?.tags||[]).map(x=>x.k).filter(k=>fTags.has(k)&&(fTagManual||!isBuiltin(k))); // 依標籤順序存
@@ -1013,8 +1039,9 @@ function wgFill(){const w=WG[wgCur];if(!w)return;
   $("wToWrap").hidden=tm==="badge";
   $("wToHint").textContent=tm==="badge"?(be.start?`開始前倒數到開始（${fmt.format(new Date(be.start))}），開始後倒數到結束${be.end?`（${fmt.format(new Date(be.end))}）`:"（還沒有結束時間，開始後不顯示倒數）"}。`:"這個徽章還沒有活動時間，暫時不顯示倒數。")
     :"剩 1 天以上顯示「3 天 12:34:56」，不到 1 天只顯示「12:34:56」。";
-  $("wN1").placeholder=b?(be.note?"留空＝用徽章的備註："+be.note.slice(0,40):"徽章沒有中文備註，請在這裡輸入"):"例如：在 ELDEN RING 分類訂閱即可獲得";
-  $("wN2").placeholder=b?(be.note_extra?"留空＝用徽章的備註 2："+be.note_extra.slice(0,40):"徽章沒有英文備註，請在這裡輸入"):"e.g. Subscribe in the ELDEN RING category";
+  const bn=b?notesOf(b,be):["",""];
+  $("wN1").placeholder=b?(bn[0]?"留空＝用徽章的備註："+bn[0].slice(0,40):"徽章沒有中文備註，請在這裡輸入"):"例如：在 ELDEN RING 分類訂閱即可獲得";
+  $("wN2").placeholder=b?(bn[1]?"留空＝用徽章的備註 2："+bn[1].slice(0,40):"徽章沒有英文備註，請在這裡輸入"):"e.g. Subscribe in the ELDEN RING category";
   $("wNoteHint").textContent=b?"留空＝使用連結徽章的備註（徽章編輯裡填的），之後徽章備註改了這裡會自動跟著變。":"沒有連結徽章時，請直接輸入備註。";
 }
 function wgBadgeList(){const q=norm($("wBadgeQ").value);
@@ -1025,7 +1052,7 @@ $("wBadgeList").addEventListener("click",e=>{const x=e.target.closest("[data-bk]
   const b=BADGES.find(y=>K(y)===x.dataset.bk);if(!b)return;const be=entryFor(b);
   w.badge=K(b); if(!w.title||/^活動倒數/.test(w.title))w.title=b.title;
   if(!(w.images||[]).length)w.images=[b.image_url_4x];
-  if(!w.show_n1&&!w.show_n2){w.show_n1=!!be.note;w.show_n2=!!be.note_extra}
+  if(!w.show_n1&&!w.show_n2){const bn=notesOf(b,be);w.show_n1=!!bn[0];w.show_n2=!!bn[1]}
   $("wBadgeQ").value="";wgBadgeList();wgTabs();wgFill();wgDirty()});
 $("wBadgeCur").addEventListener("click",e=>{if(e.target.id!=="wBadgeOff"||!WG[wgCur])return;const w=WG[wgCur];w.badge="";if(w.to_mode==="badge")w.to_mode="time";wgFill();wgDirty()});
 $("wToMode").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled||!WG[wgCur])return;WG[wgCur].to_mode=b.dataset.v;wgFill();wgDirty()});
@@ -1187,7 +1214,7 @@ function renderPending(){
   $("pend").innerHTML=ks.length?ks.map(k=>{const v=pending[k];
     if(k==="_overlay") return `<div><span>Overlay 外觀／資訊 Widget／Game Overlay・${v===null?"還原預設":"已修改"}${v?.widgets?.length?`（${v.widgets.length} 個 Widget）`:""}</span><button data-del="${esc(k)}" aria-label="移除">✕</button></div>`;
     const b=BADGES.find(x=>K(x)===k);
-    const parts=v===null?["刪除"]:[v.type?TYPE_ZH[v.type]:"",v.game||"",v.start?fmt.format(new Date(v.start))+(v.end?" → "+fmt.format(new Date(v.end)):""):"",(v.note||v.note_extra)?"有備註":"",v.site_note?"網站備註":"",v.cmd?"指令 "+v.cmd:"",v.tags_manual?"標籤手動 "+(v.tags?v.tags.split(",").length:0)+" 個":v.tags?"自訂標籤 "+v.tags.split(",").length+" 個":"",v.drop_id?(v.drop_src==="campaigns"?"活動 ID（掉寶頁）":"活動 ID（後台）"):"",v.column?"位置："+COL_ZH[v.column]:"",v.reviewed?"已確認":""].filter(Boolean);
+    const parts=v===null?["刪除"]:[v.type?TYPE_ZH[v.type]:"",v.game||"",v.start?fmt.format(new Date(v.start))+(v.end?" → "+fmt.format(new Date(v.end)):""):"",(v.note||v.note_extra)?"有備註":"",v.note_mode==="off"?"不顯示備註":"",v.site_note?"網站備註":"",v.cmd?"指令 "+v.cmd:"",v.tags_manual?"標籤手動 "+(v.tags?v.tags.split(",").length:0)+" 個":v.tags?"自訂標籤 "+v.tags.split(",").length+" 個":"",v.drop_id?(v.drop_src==="campaigns"?"活動 ID（掉寶頁）":"活動 ID（後台）"):"",v.column?"位置："+COL_ZH[v.column]:"",v.reviewed?"已確認":""].filter(Boolean);
     return `<div><span>${esc(b?.title||k)}・${esc(parts.join("・")||"空白")}</span><button data-del="${esc(k)}" aria-label="移除">✕</button></div>`}).join("")
     :`<div><span style="color:var(--muted)">還沒有修改。</span></div>`;
   const out={}, m=merged();

@@ -322,11 +322,17 @@ function tagsOf(b,k,n){const m=MANUAL[keyOf(b)]||{},ty=typeOf(b),mine=String(m.t
   const has={soon:k==="soon",ending:k==="last",new:isNew(b,n),free:ty==="free",sub:ty==="sub",other:ty==="other"};
   return CFG.tags.filter(x=>x.on&&(m.tags_manual||!(x.k in has)?mine.includes(x.k):has[x.k]))}
 const ST_ZH={live:"剩餘",last:"剩餘",soon:"距離開始",tbd:"時間未公布"}, ST_EN={live:"Ends in",last:"Ends in",soon:"Starts in",tbd:"TBA"};
+/* Overlay 備註：手動填了就用手動的（備註＝中文、備註 2＝英文）；都沒填＝自動用官方說明（中文翻譯 description_zh＋英文原文）；
+   note_mode:"off"＝這個徽章不顯示備註。overlay-v2、game-overlay、admin-v2 的 notesOf 要一致 */
+function notesOf(b){const m=MANUAL[keyOf(b)]||{},c=b.campaign||{},L=v=>String(v??"").trim();
+  if(m.note_mode==="off")return["",""];
+  const n1=L(m.note??c.note),n2=L(m.note_extra??c.note_extra);
+  return n1||n2?[n1,n2]:[L(b.description_zh),L(b.description)]}
 function rowHTML(b,k,n){
   const c=b.campaign||{}, m=MANUAL[keyOf(b)]||{}, target=k==="soon"?c.start:c.end;
   const cd=k==="tbd"||!target?"":`<span class="flap" data-t="${esc(target)}"></span>`;
   const line=v=>String(v??"").replace(/\s*\n\s*/g,"　").trim();
-  const note=line(m.note??c.note), note2=line(m.note_extra??c.note_extra), cd2=cond(b);
+  const [n1,n2]=notesOf(b), note=line(n1), note2=line(n2), cd2=cond(b);
   const tg=tagsOf(b,k,n);
   // 卡片左邊的色條：即將結束 > 新徽章 > 即將開始
   const rc=k==="last"?tagColor("ending"):isNew(b,n)?tagColor("new"):k==="soon"?tagColor("soon"):"";
@@ -393,10 +399,10 @@ let WG_SIG="";
 const wgList=()=>WDEF.filter(w=>w&&w.id&&CFG.widgets[w.id]?.show).map(w=>({...w,...CFG.widgets[w.id]}));
 /* 資訊 Widget：每個部分都可選（標題 2、倒數、備註 1、備註 2、圖片），可以連結一個徽章（badge＝set_id/版本）。
    欄位：show_cd（預設顯示）、to_mode（time＝倒數到 to｜badge＝跟隨連結徽章：開始前倒數到開始，開始後倒數到結束）、
-   show_n1／show_n2（備註 1＝中文、備註 2＝英文；兩個都有時跟著中英切換）、note1／note2（留空＝用連結徽章的 note／note_extra）、show_img（預設顯示） */
+   show_n1／show_n2（備註 1＝中文、備註 2＝英文；兩個都有時跟著中英切換）、note1／note2（留空＝用連結徽章的備註，沒有就用官方說明，見 notesOf）、show_img（預設顯示） */
 const wgBadge=w=>w.badge&&DB?(DB.badges||[]).find(b=>keyOf(b)===w.badge)||null:null;
-function wgNotes(w){const b=wgBadge(w),m=(w.badge&&MANUAL[w.badge])||{},c=b?.campaign||{},L=v=>String(v??"").trim();
-  return [w.show_n1?L(w.note1)||L(m.note??c.note):"", w.show_n2?L(w.note2)||L(m.note_extra??c.note_extra):""]}
+function wgNotes(w){const b=wgBadge(w),nb=b?notesOf(b):["",""],L=v=>String(v??"").trim();
+  return [w.show_n1?L(w.note1)||nb[0]:"", w.show_n2?L(w.note2)||nb[1]:""]}
 function wgNoteHTML(w,man){const[a,b]=wgNotes(w);if(!a&&!b)return"";const x=a&&b?`<span class="zh">${esc(a)}</span><span class="en">${esc(b)}</span>`:esc(a||b);
   return man?`<div class="nt mq"><span>${x}</span></div>`:`<div class="nt">${x}</div>`}
 function wgTarget(w,n){if(w.show_cd===false)return null;

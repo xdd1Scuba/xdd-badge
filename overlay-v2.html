@@ -323,12 +323,18 @@ const L2=(zh,en)=>`<span class="zh">${zh}</span><span class="en">${en}</span>`;
 const mq=(cls,html)=>`<span class="mq ${cls}"><span>${html}</span></span>`;
 /* 新徽章：活動已開始、開始不到 3 天、還沒結束 */
 const isNew=(b,n)=>{const s=t(b.campaign?.start),e=t(b.campaign?.end);return !!s&&n>=s&&n-s<NEW_WINDOW&&(!e||n<e)};
+/* Overlay 備註：手動填了就用手動的（備註＝中文、備註 2＝英文）；都沒填＝自動用官方說明（中文翻譯 description_zh＋英文原文）；
+   note_mode:"off"＝這個徽章不顯示備註。overlay-v2、game-overlay、admin-v2 的 notesOf 要一致 */
+function notesOf(b){const m=MANUAL[keyOf(b)]||{},c=b.campaign||{},L=v=>String(v??"").trim();
+  if(m.note_mode==="off")return["",""];
+  const n1=L(m.note??c.note),n2=L(m.note_extra??c.note_extra);
+  return n1||n2?[n1,n2]:[L(b.description_zh),L(b.description)]}
 function rowHTML(b,k){
   const c=b.campaign||{}, m=MANUAL[keyOf(b)]||{}, target=k==="soon"?c.start:c.end, nw=isNew(b,now());
   const cd=k==="tbd"?"":`<span class="flap" data-t="${esc(target||"")}"></span>`;
   const cmd=m.cmd?mq("cmd",esc(m.cmd)):"";                       // 控制台勾選的指令欄（右上角）
   const line=v=>String(v??"").replace(/\s*\n\s*/g,"　").trim();
-  const note=line(m.note??c.note), note2=line(m.note_extra??c.note_extra); // 備註＝中文、備註 2＝英文；只填一個時兩種語言都用它
+  const [n1,n2]=notesOf(b), note=line(n1), note2=line(n2); // 備註＝中文、備註 2＝英文；只填一個時兩種語言都用它
   const cd2=cond(b);
   const cls=k==="live"?(nw?"new":""):k;
   return `<div class="row ${cls}">${icon(b)}<div class="bd">
@@ -387,7 +393,7 @@ function refresh(){
   const at=([b,k])=>k==="soon"?t(b.campaign.start):(t(b.campaign?.end)??Infinity);
   const sorter=(x,y)=>ORDER[x[1]]-ORDER[y[1]]||at(x)-at(y)||x[0].title.localeCompare(y[0].title);
   [L,SUB,FREE].forEach(A=>A.sort(sorter));
-  const s=JSON.stringify([L,SUB,FREE].map(A=>A.map(([b,k])=>{const c=b.campaign||{},m=MANUAL[keyOf(b)]||{};return keyOf(b)+c.start+c.end+(m.subs??c.subs)+(m.minutes??c.minutes)+(m.game??c.game)+(m.note??c.note)+(m.note_extra??c.note_extra)+m.cmd+k+isNew(b,n)})));
+  const s=JSON.stringify([L,SUB,FREE].map(A=>A.map(([b,k])=>{const c=b.campaign||{},m=MANUAL[keyOf(b)]||{};return keyOf(b)+c.start+c.end+(m.subs??c.subs)+(m.minutes??c.minutes)+(m.game??c.game)+notesOf(b).join("|")+m.cmd+k+isNew(b,n)})));
   if(s===sig) return; sig=s;
   document.getElementById("n1").textContent=L.length||"";
   document.getElementById("n2").textContent=SUB.length||"";
@@ -456,10 +462,10 @@ let WG_SIG="", WG_SEL=null;
 const wgList=()=>(CFG.widgets||[]).filter(w=>w&&w.id&&(PREVIEW||w.show!==false));
 /* 資訊 Widget：每個部分都可選（標題 2、倒數、備註 1、備註 2、圖片），可以連結一個徽章（badge＝set_id/版本）。
    欄位：show_cd（預設顯示）、to_mode（time＝倒數到 to｜badge＝跟隨連結徽章：開始前倒數到開始，開始後倒數到結束）、
-   show_n1／show_n2（備註 1＝中文、備註 2＝英文；兩個都有時跟著中英切換）、note1／note2（留空＝用連結徽章的 note／note_extra）、show_img（預設顯示） */
+   show_n1／show_n2（備註 1＝中文、備註 2＝英文；兩個都有時跟著中英切換）、note1／note2（留空＝用連結徽章的備註，沒有就用官方說明，見 notesOf）、show_img（預設顯示） */
 const wgBadge=w=>w.badge&&DB?(DB.badges||[]).find(b=>keyOf(b)===w.badge)||null:null;
-function wgNotes(w){const b=wgBadge(w),m=(w.badge&&MANUAL[w.badge])||{},c=b?.campaign||{},L=v=>String(v??"").trim();
-  return [w.show_n1?L(w.note1)||L(m.note??c.note):"", w.show_n2?L(w.note2)||L(m.note_extra??c.note_extra):""]}
+function wgNotes(w){const b=wgBadge(w),nb=b?notesOf(b):["",""],L=v=>String(v??"").trim();
+  return [w.show_n1?L(w.note1)||nb[0]:"", w.show_n2?L(w.note2)||nb[1]:""]}
 function wgNoteHTML(w){const[a,b]=wgNotes(w);if(!a&&!b)return"";return `<div class="nt">${a&&b?`<span class="zh">${esc(a)}</span><span class="en">${esc(b)}</span>`:esc(a||b)}</div>`}
 function wgTarget(w,n){if(w.show_cd===false)return null;
   if(w.to_mode==="badge"){const b=wgBadge(w);if(!b)return null;const m=MANUAL[w.badge]||{},c=b.campaign||{},s=t(m.start??c.start),e=t(m.end??c.end);return s&&n<s?s:(e||null)}
