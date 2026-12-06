@@ -183,6 +183,8 @@ select{height:42px;border:1px solid var(--line);border-radius:10px;background:va
 .chatline .u{color:#bf94ff;font-weight:700}
 .block h4{font-size:17px;color:var(--fg);margin:0 0 8px;font-weight:700}
 .block p{margin:0;max-width:62ch;font-size:16px;line-height:1.65}
+.block p.orig{margin-top:8px;font-size:14px;color:var(--muted,#9a98a6)}
+.block .mt{margin-top:6px;font-size:12px;color:var(--muted,#9a98a6);opacity:.75}
 .note-box{border:1px solid var(--soon);background:var(--soon-soft);border-radius:10px;padding:12px 14px}
 .note-box h4{color:var(--soon)!important}
 /* 網站備註（Markdown） */
@@ -324,7 +326,7 @@ const I18N={
   reqSubs:"訂閱或贈送 {n} 份訂閱",reqMin:"觀看 {n} 分鐘",
   start:"開始",end:"結束",period:"期間",tba:"未公布",remain:"剩餘 {d}",startsIn:"{d}後開始",endedMsg:"活動已結束",endTba:"結束時間未公布",tipNote:"有取得方式備註，點擊查看",
   dd:"{d} 天 {h} 小時",dh:"{h} 小時 {m} 分",dm:"{m} 分",cdDay:"{d} 天 ",
-  close:"關閉",hasNote:"有備註",newB:"新徽章",inChat:"聊天室中的樣子",note:"取得方式備註",official:"官方說明",time:"活動時間（{tz}）",
+  mt:"自動翻譯，內容以英文原文為準",close:"關閉",hasNote:"有備註",newB:"新徽章",inChat:"聊天室中的樣子",note:"取得方式備註",official:"官方說明",time:"活動時間（{tz}）",
   cond:"條件",remainPre:"剩餘 ",untilPre:"距離開始 ",data:"資料",ver:"版本",firstSeen:"首次偵測",baseline:"建站前即存在",removed:"移除時間",
   src:"活動資料",srcDrops:"Twitch Drops（自動）",srcManual:"手動整理",srcBoth:"Twitch Drops＋手動修正",srcBB:"BadgeBase.de（自動）",link:"官方連結",
   openDrop:"打開這個掉寶活動",openDrops:"打開 Twitch Drops",copy:"複製連結",copied:"已複製",newTag:"NEW"},
@@ -343,7 +345,7 @@ const I18N={
   reqSubs:"订阅或赠送 {n} 份订阅",reqMin:"观看 {n} 分钟",
   start:"开始",end:"结束",period:"期间",tba:"未公布",remain:"剩余 {d}",startsIn:"{d}后开始",endedMsg:"活动已结束",endTba:"结束时间未公布",tipNote:"有获取方式备注，点击查看",
   dd:"{d} 天 {h} 小时",dh:"{h} 小时 {m} 分",dm:"{m} 分",cdDay:"{d} 天 ",
-  close:"关闭",hasNote:"有备注",newB:"新徽章",inChat:"聊天室中的样子",note:"获取方式备注",official:"官方说明",time:"活动时间（{tz}）",
+  mt:"自动翻译，内容以英文原文为准",close:"关闭",hasNote:"有备注",newB:"新徽章",inChat:"聊天室中的样子",note:"获取方式备注",official:"官方说明",time:"活动时间（{tz}）",
   cond:"条件",remainPre:"剩余 ",untilPre:"距离开始 ",data:"数据",ver:"版本",firstSeen:"首次检测",baseline:"建站前即存在",removed:"移除时间",
   src:"活动数据",srcDrops:"Twitch Drops（自动）",srcManual:"手动整理",srcBoth:"Twitch Drops＋手动修正",srcBB:"BadgeBase.de（自动）",link:"官方链接",
   openDrop:"打开这个掉宝活动",openDrops:"打开 Twitch Drops",copy:"复制链接",copied:"已复制",newTag:"NEW"},
@@ -362,7 +364,7 @@ const I18N={
   reqSubs:"Subscribe or gift {n} subs",reqMin:"Watch {n} minutes",
   start:"Start",end:"End",period:"Duration",tba:"TBA",remain:"{d} left",startsIn:"Starts in {d}",endedMsg:"Event ended",endTba:"End time not announced",tipNote:"Has notes on how to get it — click to view",
   dd:"{d}d {h}h",dh:"{h}h {m}m",dm:"{m}m",cdDay:"{d}d ",
-  close:"Close",hasNote:"Has notes",newB:"New badge",inChat:"How it looks in chat",note:"How to get it",official:"Official description",time:"Event time ({tz})",
+  mt:"Machine translation; the English original is authoritative.",close:"Close",hasNote:"Has notes",newB:"New badge",inChat:"How it looks in chat",note:"How to get it",official:"Official description",time:"Event time ({tz})",
   cond:"Requirement",remainPre:"Ends in ",untilPre:"Starts in ",data:"Data",ver:"Version",firstSeen:"First detected",baseline:"Existed before this site",removed:"Removed",
   src:"Event data",srcDrops:"Twitch Drops (automatic)",srcManual:"Added manually",srcBoth:"Twitch Drops + manual fixes",srcBB:"BadgeBase.de (automatic)",link:"Official link",
   openDrop:"Open this Drops campaign",openDrops:"Open Twitch Drops",copy:"Copy link",copied:"Copied",newTag:"NEW"},
@@ -381,7 +383,7 @@ const I18N={
   reqSubs:"サブスク／ギフト {n} 件",reqMin:"{n} 分視聴",
   start:"開始",end:"終了",period:"期間",tba:"未発表",remain:"残り {d}",startsIn:"{d}後に開始",endedMsg:"イベントは終了しました",endTba:"終了時刻は未発表",tipNote:"入手方法のメモあり・クリックで表示",
   dd:"{d}日 {h}時間",dh:"{h}時間 {m}分",dm:"{m}分",cdDay:"{d}日 ",
-  close:"閉じる",hasNote:"メモあり",newB:"新バッジ",inChat:"チャットでの表示",note:"入手方法",official:"公式の説明",time:"イベント期間（{tz}）",
+  mt:"機械翻訳です。英語の原文が正式な内容です。",close:"閉じる",hasNote:"メモあり",newB:"新バッジ",inChat:"チャットでの表示",note:"入手方法",official:"公式の説明",time:"イベント期間（{tz}）",
   cond:"条件",remainPre:"残り ",untilPre:"開始まで ",data:"データ",ver:"バージョン",firstSeen:"初検出",baseline:"サイト開設前から存在",removed:"削除日時",
   src:"イベント情報",srcDrops:"Twitch Drops（自動）",srcManual:"手動",srcBoth:"Twitch Drops＋手動修正",srcBB:"BadgeBase.de（自動）",link:"公式リンク",
   openDrop:"このドロップを開く",openDrops:"Twitch Drops を開く",copy:"リンクをコピー",copied:"コピーしました",newTag:"NEW"},
@@ -400,7 +402,7 @@ const I18N={
   reqSubs:"구독 또는 선물 구독 {n}개",reqMin:"{n}분 시청",
   start:"시작",end:"종료",period:"기간",tba:"미발표",remain:"{d} 남음",startsIn:"{d} 후 시작",endedMsg:"이벤트 종료",endTba:"종료 시간 미발표",tipNote:"획득 방법 메모 있음 · 클릭해서 보기",
   dd:"{d}일 {h}시간",dh:"{h}시간 {m}분",dm:"{m}분",cdDay:"{d}일 ",
-  close:"닫기",hasNote:"메모 있음",newB:"새 배지",inChat:"채팅에서 보이는 모습",note:"획득 방법",official:"공식 설명",time:"이벤트 기간 ({tz})",
+  mt:"기계 번역입니다. 영어 원문이 기준입니다.",close:"닫기",hasNote:"메모 있음",newB:"새 배지",inChat:"채팅에서 보이는 모습",note:"획득 방법",official:"공식 설명",time:"이벤트 기간 ({tz})",
   cond:"조건",remainPre:"남은 시간 ",untilPre:"시작까지 ",data:"데이터",ver:"버전",firstSeen:"처음 감지",baseline:"사이트 개설 전부터 존재",removed:"삭제 시간",
   src:"이벤트 정보",srcDrops:"Twitch Drops(자동)",srcManual:"수동 정리",srcBoth:"Twitch Drops + 수동 수정",srcBB:"BadgeBase.de(자동)",link:"공식 링크",
   openDrop:"이 드롭 캠페인 열기",openDrops:"Twitch Drops 열기",copy:"링크 복사",copied:"복사됨",newTag:"NEW"},
@@ -419,7 +421,7 @@ const I18N={
   reqSubs:"Suscribirse o regalar {n} suscripciones",reqMin:"Ver {n} minutos",
   start:"Inicio",end:"Fin",period:"Duración",tba:"Sin anunciar",remain:"Quedan {d}",startsIn:"Empieza en {d}",endedMsg:"Evento terminado",endTba:"Fin sin anunciar",tipNote:"Tiene notas sobre cómo conseguirla: haz clic para verlas",
   dd:"{d} d {h} h",dh:"{h} h {m} min",dm:"{m} min",cdDay:"{d} d ",
-  close:"Cerrar",hasNote:"Con notas",newB:"Insignia nueva",inChat:"Así se ve en el chat",note:"Cómo conseguirla",official:"Descripción oficial",time:"Fechas del evento ({tz})",
+  mt:"Traducción automática; el original en inglés es el que vale.",close:"Cerrar",hasNote:"Con notas",newB:"Insignia nueva",inChat:"Así se ve en el chat",note:"Cómo conseguirla",official:"Descripción oficial",time:"Fechas del evento ({tz})",
   cond:"Requisito",remainPre:"Termina en ",untilPre:"Empieza en ",data:"Datos",ver:"Versión",firstSeen:"Detectada por primera vez",baseline:"Ya existía antes de este sitio",removed:"Eliminada",
   src:"Datos del evento",srcDrops:"Twitch Drops (automático)",srcManual:"Añadido a mano",srcBoth:"Twitch Drops + correcciones manuales",srcBB:"BadgeBase.de (automático)",link:"Enlace oficial",
   openDrop:"Abrir esta campaña de Drops",openDrops:"Abrir Twitch Drops",copy:"Copiar enlace",copied:"Copiado",newTag:"NUEVA"}
@@ -538,6 +540,14 @@ async function loadChannel(){try{const r=await fetch(CHANNEL_API+"?t="+Date.now(
   setViewers(j.live?j.viewers:null);const a=document.getElementById("avatar");
   if(j.avatar&&a.dataset.src!==j.avatar){const img=new Image();img.onload=()=>{a.src=j.avatar;a.dataset.src=j.avatar};img.src=j.avatar}}catch(_){}}
 
+/* ---------- 官方說明的中文翻譯（Worker /translations，Workers AI 自動翻譯；只在中文介面顯示） ---------- */
+const ZH_API=CHANNEL_API.replace(/\/channel$/,"/translations");
+let ZH={};
+const descZh=b=>/^zh/.test(LANG)&&b.description?ZH[String(b.description).trim()]||"":"";
+async function loadZh(){try{const r=await fetch(ZH_API),j=await r.json();if(!j.ok||!j.zh)return;
+  const changed=JSON.stringify(j.zh)!==JSON.stringify(ZH);ZH=j.zh;
+  if(changed&&openKey&&document.getElementById("dTitle"))openDetail(openKey)}catch(_){}}
+
 /* ---------- 資料 ---------- */
 async function load(first){
   try{
@@ -655,7 +665,7 @@ const st={q:"",f:"all",sort:"new",limit:120};
 try{st.sort=localStorage.getItem("bdg-sort")||"new"}catch(_){}
 function match(b){
   const q=st.q.trim().toLowerCase();
-  if(q&&![b.title,b.set_id,b.campaign?.game,b.description].some(x=>(x||"").toLowerCase().includes(q))) return false;
+  if(q&&![b.title,b.set_id,b.campaign?.game,b.description,ZH[String(b.description||"").trim()]].some(x=>(x||"").toLowerCase().includes(q))) return false;
   const s=status(b).k;
   switch(st.f){case "live":return s==="live";case "soon":return s==="soon";case "ended":return s==="ended";case "gone":return s==="gone";case "new30":return isNew(b)}
   return s!=="gone";
@@ -700,7 +710,7 @@ function openDetail(k){
     <div class="sizes">${[1,2,4].map((n,i)=>`<figure>${pic(b,"s"+(i+1),n)}<figcaption>${18*(i+1)}px</figcaption></figure>`).join("")}</div>
     <div class="chatline"><span class="lbl">${esc(T("inChat"))}</span><img src="${esc(b.image_url_1x)}" alt=""><span class="u">viewer</span>: GG</div>
     ${note?`<div class="block note-box"><h4>${esc(T("note"))}</h4><div class="md">${md(note)}</div></div>`:""}
-    <div class="block"><h4>${esc(T("official"))}</h4><p lang="en">${esc(b.description||"—")}</p></div>
+    <div class="block"><h4>${esc(T("official"))}</h4>${descZh(b)?`<p lang="zh-Hant">${esc(descZh(b))}</p><p class="orig" lang="en">${esc(b.description)}</p><div class="mt">${esc(T("mt"))}</div>`:`<p lang="en">${esc(b.description||"—")}</p>`}</div>
     ${c?.start?`<div class="block"><h4>${esc(T("time",{tz:TZ}))}</h4><dl class="timebox"><dt>${esc(T("start"))}</dt><dd>${esc(full(c.start))}</dd><dt>${esc(T("end"))}</dt><dd>${c.end?esc(full(c.end)):esc(T("tba"))}</dd>${req(c)?`<dt>${esc(T("cond"))}</dt><dd>${esc(req(c))}</dd>`:""}${big}</dl></div>`:""}
     <div class="block"><h4>${esc(T("data"))}</h4><table class="raw"><tbody>
       <tr><td>set_id</td><td>${esc(b.set_id)}</td></tr><tr><td>${esc(T("ver"))}</td><td>${esc(b.id)}</td></tr>
@@ -739,6 +749,7 @@ function tick(){document.querySelectorAll("[data-to]").forEach(el=>{el.textConte
 setLang(LANG);
 (async()=>{await load(true);route();requestAnimationFrame(scrollToNow)})();
 loadChannel(); setInterval(loadChannel,60*1000);
+loadZh(); setInterval(loadZh,10*60*1000);
 setInterval(tick,1000);
 setInterval(()=>load(false),POLL_MS);
 setInterval(()=>{if(DB.badges.length){renderTimeline();setSync(true)}},60*1000);
