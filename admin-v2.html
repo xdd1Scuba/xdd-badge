@@ -64,6 +64,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:0}
 .tags{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;flex:none;max-width:45%}
 .badge{font-size:11px;font-weight:700;padding:0 6px;border-radius:999px;line-height:20px;white-space:nowrap}
 .b-has{color:var(--ok);background:var(--ok-soft)}.b-auto{color:var(--warn);background:var(--warn-soft);border:1px dashed var(--warn)}
+/* 自動存檔：右下角提示（含復原）＋存檔狀態 */
+.toast2{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:12px;max-width:min(520px,calc(100vw - 36px));
+  background:var(--fg);color:var(--bg);border-radius:12px;padding:10px 12px 10px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:14px}
+.toast2 button{border:0;border-radius:8px;padding:6px 12px;background:var(--accent);color:var(--accent-ink);font-weight:700;cursor:pointer;white-space:nowrap}
+.savebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.savebar .dot{width:9px;height:9px;border-radius:50%;background:var(--ok)}.savebar.busy .dot{background:var(--warn)}.savebar.bad .dot{background:#e5484d}
+.savebar .msg{color:var(--fg)}.savebar.bad .msg{color:#e5484d}
+.hist{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--muted);max-height:160px;overflow:auto}
+.hist div{display:flex;gap:8px}.hist time{font-family:var(--f-mono);flex:none}
 .autohint{border:1px dashed var(--warn);background:var(--warn-soft);color:var(--fg);border-radius:10px;padding:8px 12px;font-size:13px}
 .autohint a{color:var(--accent)}.b-pend{color:var(--warn);background:var(--warn-soft)}.b-miss{color:var(--muted);background:var(--sunk)}
 .b-sub{color:var(--sub);background:var(--sub-soft)}.b-free{color:var(--free);background:var(--free-soft)}.b-other{color:var(--muted);background:var(--sunk);border:1px dashed var(--line)}
@@ -297,10 +306,13 @@ details.more summary{cursor:pointer;font-size:14px;font-weight:700}
         </div>
         <p class="err" id="err" hidden></p>
         <div class="row" style="margin-top:12px">
-          <button type="submit" class="btn primary" data-rev="1">確認無誤，加入待存檔</button>
-          <button type="submit" class="btn" data-rev="0">先存，之後再確認</button>
+          <button type="submit" class="btn primary" data-rev="1" id="fRevOn">✓ 確認無誤</button>
+          <button type="submit" class="btn" data-rev="0" id="fRevOff" hidden>改回未確認</button>
           <button type="button" class="btn ghost" id="fClear">清除手動資料</button>
           <span class="msg" id="fMsg" aria-live="polite"></span>
+        </div>
+        <p class="hint" style="margin:6px 0 0">改完會<b>自動儲存</b>（不用按任何按鈕）；按 <span class="mono">Ctrl+Z</span> 復原、<span class="mono">Ctrl+Y</span> 重做。「確認無誤」只是標記已檢查，並會跳到下一個待確認的徽章。</p>
+        <div style="display:none">
         </div>
       </form>
     </section>
@@ -376,7 +388,7 @@ details.more summary{cursor:pointer;font-size:14px;font-weight:700}
         </div>
       </div>
       <div class="row">
-        <button class="btn primary" id="wgSave">加入待存檔</button>
+        <button class="btn primary" id="wgSave" hidden>加入待存檔</button>
         <span class="msg" id="wgMsg" aria-live="polite"></span>
       </div>
     </section>
@@ -455,7 +467,7 @@ details.more summary{cursor:pointer;font-size:14px;font-weight:700}
         <label class="chk"><input type="checkbox" id="gTrans"> 透明背景（只留面板與外框）</label>
       </div>
       <div class="row">
-        <button class="btn primary" id="gmSave">加入待存檔</button>
+        <button class="btn primary" id="gmSave" hidden>加入待存檔</button>
         <button class="btn ghost" id="gmReset">還原預設</button>
         <span class="msg" id="gmMsg" aria-live="polite"></span>
       </div>
@@ -514,7 +526,7 @@ details.more summary{cursor:pointer;font-size:14px;font-weight:700}
         <label class="chk"><input type="checkbox" id="oTrans"> 透明背景（只留面板）</label>
       </div>
       <div class="row">
-        <button class="btn primary" id="ovSave">加入待存檔</button>
+        <button class="btn primary" id="ovSave" hidden>加入待存檔</button>
         <button class="btn ghost" id="ovReset">還原預設</button>
         <span class="msg" id="ovMsg" aria-live="polite"></span>
       </div>
@@ -527,14 +539,19 @@ details.more summary{cursor:pointer;font-size:14px;font-weight:700}
   </div>
 
   <section class="box">
-    <h2>待存檔 <small id="pendCnt"></small></h2>
-    <div class="pend" id="pend"></div>
+    <h2>存檔狀態 <small id="pendCnt"></small></h2>
+    <div class="savebar" id="saveBar"><i class="dot"></i><span class="msg" id="saveMsg" aria-live="polite">讀取中…</span></div>
+    <div class="pend" id="pend" style="margin-top:8px"></div>
+    <div class="toast2" id="toast2" hidden><span id="toast2Txt"></span><button type="button" id="toast2Btn">復原</button></div>
     <div class="row">
-      <button class="btn primary" id="save">儲存到網站</button>
-      <button class="btn ghost" id="reset">清空待存檔</button>
-      <span class="msg" id="saveMsg" aria-live="polite"></span>
+      <label class="chk"><input type="checkbox" id="autoOn"> 自動儲存到網站（改完約 5 秒後）</label>
+      <button class="btn primary" id="save">立即儲存</button>
+      <button class="btn ghost" id="undoBtn" type="button">↶ 復原</button>
+      <button class="btn ghost" id="redoBtn" type="button">↷ 重做</button>
+      <button class="btn ghost" id="reset">捨棄還沒存的修改</button>
     </div>
-    <p class="hint">按下後直接寫進 GitHub，約 1–2 分鐘後網站與 Overlay 自動更新。</p>
+    <p class="hint">修改會先記在這台電腦，再自動寫進 GitHub，約 1–2 分鐘後網站與 Overlay 更新。已經存到網站的修改也可以用 Ctrl+Z 復原（復原本身也會自動存檔）。</p>
+    <details class="more"><summary>最近的修改 <span class="hint" id="histN"></span></summary><div class="hist" id="hist"></div></details>
 
     <details class="more" id="setBox">
       <summary>存檔設定 <span class="hint" id="setState"></span></summary>
@@ -650,17 +667,17 @@ async function load(){
   const h=decodeURIComponent(location.hash.slice(1));
   if(h.startsWith("b=")){const k=h.slice(2),b=BADGES.find(x=>K(x)===k);if(b){setTab(inInbox(b)?"inbox":"all");pick(k)}}
 }
-function renderAll(){renderList();renderPending();leftFix();$("inboxN").textContent=BADGES.filter(inInbox).length||""}
+function renderAll(){renderList();renderPending();leftFix();kickSave();$("inboxN").textContent=BADGES.filter(inInbox).length||""}
 /* 手動固定在「左欄」、但現在已經有時間（自動或手動）、活動還沒結束的徽章：
    左欄固定是為了「沒有時間也先顯示」，有時間後改回自動，開始後才會移到訂閱欄／免費欄 */
 function leftFixList(){return BADGES.filter(b=>{const e=entryFor(b);return e.column==="left"&&e.start&&status(e)!=="ended"})}
 function leftFix(){const L=leftFixList();$("leftFix").hidden=!L.length;$("leftFix").style.display=L.length?"flex":"none";
   if(L.length)$("leftFixTxt").textContent=`有 ${L.length} 個徽章手動固定在「左欄」，但現在已經有時間了（${L.slice(0,4).map(b=>b.title).join("、")}${L.length>4?"…":""}）。改回「自動」後，活動開始就會移到訂閱欄或免費欄。`}
 $("leftFixBtn").onclick=()=>{const L=leftFixList();if(!L.length)return;
-  for(const b of L){const k=K(b),base=k in pending?pending[k]:BASE[k];const o={...(base||{})};delete o.column;
-    if(!Object.keys(o).length){if(BASE[k])pending[k]=null;else delete pending[k]}else pending[k]=o}
-  savePending();renderAll();pvSendManual();if(cur&&L.includes(cur))pick(K(cur));
-  $("leftFixTxt").textContent=`已把 ${L.length} 個徽章改回「自動」並加入待存檔，按下方「儲存到網站」才會生效。`;$("leftFix").hidden=false;$("leftFix").style.display="flex"};
+  formFlush();const items=[];
+  for(const b of L){const k=K(b),before=eff(k);const o={...(before||{})};delete o.column;const after=Object.keys(o).length?o:undefined;setEff(k,after);items.push({k,before,after})}
+  savePending();record(`${L.length} 個徽章改回自動位置`,items);afterChange(items.map(x=>x.k));
+  $("leftFixTxt").textContent=`已把 ${L.length} 個徽章改回「自動」，會自動儲存（Ctrl+Z 復原）。`;$("leftFix").hidden=false;$("leftFix").style.display="flex"};
 
 /* ---------- 分頁 ---------- */
 function setTab(v){tab=v;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===v));
@@ -781,8 +798,9 @@ function updateGuess(){if(!cur)return;fTagsRender();
   const g=autoType(cur,c);
   $("guess").textContent=type?"":`自動判斷目前是「${TYPE_ZH[g]}」${g==="other"?"，Overlay 的訂閱欄和免費欄都不會顯示":""}。依據：${c.subs?"條件是訂閱":c.minutes?"條件是觀看":"官方說明的文字"}。`}
 function pick(k){
+  formFlush();
   cur=BADGES.find(b=>K(b)===k); if(!cur) return;
-  const e=entryFor(cur);
+  const e=entryFor(cur); FREV=!!e.reviewed; revButtons();
   $("noSel").hidden=true; $("form").hidden=false;
   $("sel").innerHTML=`<img src="${esc(cur.image_url_4x)}" alt="" onerror="this.style.visibility='hidden'"><div><b>${esc(cur.title)}</b><span class="mono">${esc(k)}${cur.baseline?"":"・偵測於 "+esc(fmt.format(new Date(cur.first_seen)))}</span></div>`;
   $("desc").textContent=cur.description||"（沒有官方說明）";
@@ -837,10 +855,9 @@ $("fCol").addEventListener("click",e=>{const b=e.target.closest("button");if(b)s
 ["fStart","fEnd","fNum"].forEach(id=>$(id).addEventListener("input",updateColGuess));
 $("fNum").addEventListener("input",updateGuess);
 
-$("form").addEventListener("submit",e=>{
-  e.preventDefault(); if(!cur) return;
-  const reviewed=e.submitter?.dataset.rev==="1";
-  const err=$("err"), fail=m=>{err.textContent=m;err.hidden=false};
+/* 依表單內容組出這個徽章的手動資料（不寫入）；有錯時回傳 {err} */
+function buildEntry(reviewed){
+  const fail=m=>({err:m});
   const start=toISO($("fStart").value), end=toISO($("fEnd").value);
   const noteOn=$("fNoteOn").checked, note=$("fNote").value.trim(), note2=$("fNote2").value.trim();
   if(noteOn&&!note&&!note2) return fail("已勾選備註，請輸入備註內容，或取消勾選。");
@@ -850,7 +867,6 @@ $("form").addEventListener("submit",e=>{
   if(start&&end&&Date.parse(end)<=Date.parse(start)) return fail("結束時間要晚於開始時間。");
   const n=parseInt($("fNum").value,10);
   if(req!=="other"&&!(n>0)) return fail(req==="subs"?"請填需要的訂閱數，或把條件改成「其他／不確定」。":"請填觀看分鐘數，或把條件改成「其他／不確定」。");
-  err.hidden=true;
   // 欄位順序固定，方便在 GitHub 上比對差異
   const o={}; const g=$("fGame").value.trim();
   if(g)o.game=g;
@@ -869,18 +885,40 @@ $("form").addEventListener("submit",e=>{
   if(type)o.type=type;
   if(column)o.column=column;
   if(reviewed)o.reviewed=true;
-  const k=K(cur);
-  if(!Object.keys(o).length){ if(BASE[k])pending[k]=null; else delete pending[k]; }
-  else pending[k]=o;
-  savePending();
-  $("fMsg").textContent=`已加入：${cur.title}`;
-  renderAll(); pvSendManual();
-  // 在待確認分頁確認後，自動跳到下一個
+  return {o};
+}
+/* ---------- 自動存檔：表單一有修改就寫進待存檔，再自動存到網站；Ctrl+Z 復原 ---------- */
+let FREV=false, formTimer=null;
+function formSoon(ms=700){if(!cur)return;clearTimeout(formTimer);formTimer=setTimeout(formCommit,ms)}
+function formFlush(){if(formTimer){clearTimeout(formTimer);formCommit()}}
+function formCommit(){formTimer=null;if(!cur)return;
+  const r=buildEntry(FREV),err=$("err");
+  if(r.err){err.textContent=r.err+"（修正後會自動儲存）";err.hidden=false;return}
+  err.hidden=true;
+  const k=K(cur),before=eff(k),after=Object.keys(r.o).length?r.o:undefined;
+  if(same(before,after))return;
+  setEff(k,after);savePending();record(cur.title,[{k,before,after}]);
+  renderAll();pvSendManual();scheduleSave();
+  $("fMsg").textContent="已自動儲存（Ctrl+Z 復原）";
+}
+$("form").addEventListener("input",e=>{if(e.target.closest("#fSiteTab"))return;formSoon(e.target.matches("textarea,input[type=text],input[type=search],input[type=number]")?1000:500)});
+$("form").addEventListener("change",()=>formSoon(300));
+$("form").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.type==="submit"||b.id==="fClear"||b.closest("#fSiteTab"))return;formSoon(300)});
+/* 「確認無誤」＝標記已檢查（並跳到下一個待確認的徽章）；「改回未確認」＝取消標記 */
+$("form").addEventListener("submit",e=>{
+  e.preventDefault(); if(!cur) return;
+  const reviewed=e.submitter?.dataset.rev==="1", was=FREV;
+  clearTimeout(formTimer); FREV=reviewed; formCommit();
+  if(!$("err").hidden){FREV=was;return}
+  revButtons();
+  $("fMsg").textContent=reviewed?`已確認：${cur.title}（已自動儲存）`:`已改回未確認：${cur.title}`;
   if(tab==="inbox"&&reviewed){const next=BADGES.filter(inInbox).sort((a,b)=>b.first_seen.localeCompare(a.first_seen))[0];if(next)pick(K(next))}
 });
-$("fClear").onclick=()=>{if(!cur)return;const k=K(cur);
-  if(BASE[k])pending[k]=null; else delete pending[k]; savePending();
-  $("fMsg").textContent=BASE[k]?"已標記為刪除，存檔後生效":"已清除";pick(k);renderAll();pvSendManual()};
+function revButtons(){$("fRevOn").hidden=FREV;$("fRevOff").hidden=!FREV}
+$("fClear").onclick=()=>{if(!cur)return;const k=K(cur),before=eff(k);if(before===undefined){$("fMsg").textContent="這個徽章沒有手動資料";return}
+  if(!confirm(`清除「${cur.title}」的所有手動資料（類型、時間、備註、指令…）？\n之後可以用 Ctrl+Z 復原。`))return;
+  clearTimeout(formTimer);formTimer=null;setEff(k,undefined);savePending();record(`清除 ${cur.title}`,[{k,before,after:undefined}]);
+  afterChange([k]);$("fMsg").textContent="已清除（Ctrl+Z 復原）"};
 
 /* ---------- Overlay 外觀 ---------- */
 let OV=null;
@@ -907,7 +945,7 @@ function ovRead(){
   OV.width=Math.max(640,+$("oW").value||1920);OV.height=Math.max(360,+$("oH").value||1080);OV.chat=$("oChat").value;OV.fontScale=+$("oFs").value;OV.cmdSize=+$("oCmd").value;OV.lang=$("oLang").value;OV.langViz=$("oLangViz").checked;OV.langSeconds=+$("oLangSec").value;
   OV.speed=[1,2,3].map(i=>+$("oS"+i).value);
   document.querySelectorAll("#oColors input").forEach(x=>OV.colors[x.dataset.c]=x.value);
-  OV.transparent=$("oTrans").checked; ovOut(); pvSendCfg()}
+  OV.transparent=$("oTrans").checked; ovOut(); pvSendCfg(); ovAuto("Overlay 外觀")}
 $("ovView").addEventListener("input",e=>{if(e.target.closest("#ovView .box")&&e.target.matches("input,select"))ovRead()});
 $("ovPreset").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;const[w,h]=c.dataset.wh.split("x");$("oW").value=w;$("oH").value=h;ovRead()});
 /* 只存與預設不同的項目，檔案比較乾淨 */
@@ -920,7 +958,7 @@ function ovStage(){const d=ovCompose();
   if(Object.keys(d).length)pending._overlay=d; else if(BASE._overlay)pending._overlay=null; else delete pending._overlay;
   savePending();renderPending();ovOut()}
 $("ovSave").onclick=()=>{ovStage();$("ovMsg").textContent="已加入待存檔"};
-$("ovReset").onclick=()=>{OV=structuredClone(OV_DEFAULTS);ovFill();pvSendCfg();$("ovMsg").textContent="已還原，按「加入待存檔」才會保存"};
+$("ovReset").onclick=()=>{if(!confirm("把 Overlay 外觀還原成預設值？（之後可以用 Ctrl+Z 復原）"))return;OV=structuredClone(OV_DEFAULTS);ovFill();pvSendCfg();ovAuto("Overlay 外觀還原預設",0);$("ovMsg").textContent="已還原預設（Ctrl+Z 可以復原）"};
 
 /* 預覽：iframe 載入 overlay-v2.html?preview=1，用 postMessage 傳設定與待存檔的徽章資料 */
 const PV=[{f:"pvFrame",ph:"pvPh",ready:false,view:"overlay"},{f:"pvFrame2",ph:"pvPh2",ready:false,view:"widgets"},{f:"pvFrame3",ph:"pvPh3",ready:false,view:"game",page:GAME_PAGE}];
@@ -946,7 +984,7 @@ function wgSelSend(){const p=PV[1];if(p.ready)$(p.f).contentWindow.postMessage({
 let WG=[], wgCur=0, wgPvLang="";
 const wgNew=n=>({id:Math.random().toString(36).slice(2,9),show:true,title:"活動倒數"+(n>1?" "+n:""),title2:"",to:new Date(Date.now()+2*864e5).toISOString().replace(/\.\d{3}Z$/,"Z"),
   end_mode:"zero",end_text:"",images:[],layout:"auto",show_cd:true,to_mode:"time",show_n1:false,show_n2:false,note1:"",note2:"",show_img:true,badge:"",x:Math.round((OV?.width||1920)-560),y:Math.round((OV?.height||1080)-340),w:520,h:300,colors:null,clear:false});
-function wgDirty(){$("wgMsg").className="msg";$("wgMsg").textContent="有修改，按「加入待存檔」保存";pvSendCfg();gmWgList()}
+function wgDirty(){$("wgMsg").className="msg";$("wgMsg").textContent="已自動儲存（Ctrl+Z 復原）";pvSendCfg();gmWgList();ovAuto("資訊 Widget")}
 function wgTabs(){
   $("wgTabs").innerHTML=WG.map((w,i)=>`<div class="wtab" role="tab" aria-selected="${i===wgCur}" data-i="${i}" title="${esc(w.title||"")}"><span class="dot ${w.show!==false?"on":""}"></span><span class="nm">${esc(w.title||"未命名")}</span><span class="x" data-x="${i}" title="刪除這個 Widget">×</span></div>`).join("")
     +`<button type="button" class="addtab" id="wgAdd" title="新增資訊 Widget">＋</button>`;
@@ -1057,7 +1095,7 @@ function gmDiff(){const o={};if(!GM)return o;
   return o}
 const gmRect=k=>k?.startsWith("wg:")?GM.widgets[k.slice(3)]:GM.boxes[k];
 function gmKeys(){return Object.keys(GM_BOX_ZH).concat(WG.filter(w=>GM.widgets[w.id]?.show).map(w=>"wg:"+w.id))}
-function gmDirty(send=true){$("gmMsg").className="msg";$("gmMsg").textContent="有修改，按「加入待存檔」保存";if(send)pvSendCfg()}
+function gmDirty(send=true){$("gmMsg").className="msg";$("gmMsg").textContent="已自動儲存（Ctrl+Z 復原）";if(send)pvSendCfg();ovAuto("Game Overlay")}
 function gmSelSend(){const p=PV[2];if(p.ready)$(p.f).contentWindow.postMessage({type:"game-box-select",key:gmSel},"*")}
 /* 框：選擇要調整哪一個，顯示它的位置與大小 */
 function gmBoxes(){if(!GM)return;const ks=gmKeys();if(!ks.includes(gmSel))gmSel="game";
@@ -1137,7 +1175,7 @@ $("gmLayoutReset").onclick=()=>{GM.boxes=structuredClone(GM_DEFAULTS.boxes);GM.l
 $("gmPvLang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;gmPvLang=b.dataset.v;document.querySelectorAll("#gmPvLang button").forEach(x=>x.setAttribute("aria-pressed",x===b));pvSendCfg()});
 $("gmCopy").onclick=()=>{const u=$("gmUrl").textContent;try{navigator.clipboard.writeText(u).then(()=>{$("gmMsg").className="msg";$("gmMsg").textContent="已複製 OBS 網址"})}catch(_){}};
 $("gmSave").onclick=()=>{ovStage();$("gmMsg").className="msg";$("gmMsg").textContent="已加入待存檔，按下方「儲存到網站」才會上線"};
-$("gmReset").onclick=()=>{const w=GM.widgets;GM=structuredClone(GM_DEFAULTS);GM.widgets=w;gmFill();gmDirty();fTagsRender();$("gmMsg").textContent="已還原（資訊 Widget 的位置保留），按「加入待存檔」才會保存"};
+$("gmReset").onclick=()=>{if(!confirm("把 Game Overlay 還原成預設值？（資訊 Widget 的位置會保留，之後可以用 Ctrl+Z 復原）"))return;const w=GM.widgets;GM=structuredClone(GM_DEFAULTS);GM.widgets=w;gmFill();gmDirty();fTagsRender();$("gmMsg").textContent="已還原預設（Ctrl+Z 可以復原）"};
 function gmAll(){gmFill();pvSendCfg()}
 
 /* ---------- 待存檔 ---------- */
@@ -1156,10 +1194,10 @@ function renderPending(){
   for(const k of Object.keys(m).filter(k=>!k.startsWith("_")).sort()) out[k]=m[k];
   $("out").value=JSON.stringify(out,null,2)+"\n";
 }
-$("pend").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;delete pending[b.dataset.del];savePending();
-  if(b.dataset.del==="_overlay"){OV=ovCurrent();ovFill();pvSendCfg()}
-  renderAll();pvSendManual();if(cur)pick(K(cur))});
-$("reset").onclick=()=>{pending={};savePending();OV=ovCurrent();ovFill();pvSendCfg();renderAll();pvSendManual();if(cur)pick(K(cur));$("saveMsg").textContent="已清空"};
+$("pend").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;const k=b.dataset.del,before=eff(k);
+  delete pending[k];savePending();record("捨棄修改",[{k,before,after:eff(k)}]);afterChange([k])});
+$("reset").onclick=()=>{const ks=Object.keys(pending);if(!ks.length)return;if(!confirm(`捨棄 ${ks.length} 筆還沒存到網站的修改？（之後可以用 Ctrl+Z 復原）`))return;
+  formFlush();const items=ks.map(k=>({k,before:eff(k)}));pending={};items.forEach(x=>x.after=eff(x.k));savePending();record("捨棄還沒存的修改",items);afterChange(ks)};
 
 /* ---------- 儲存到網站（經由 Cloudflare Worker 寫進 GitHub） ---------- */
 const LS={worker:"badge-admin-worker",pass:"badge-admin-pass"};
@@ -1217,22 +1255,85 @@ $("sTest").onclick=async()=>{
   try{await callWorker("/auth");m.textContent="連線成功，密碼正確";setState();BASE=await loadBase("?t="+Date.now());renderAll()}
   catch(e){m.className="msg bad";m.textContent=e.message;setState()}
 };
-$("save").onclick=async()=>{
-  const m=$("saveMsg"), btn=$("save"), ks=Object.keys(pending);
-  m.className="msg";
-  if(!ks.length){m.textContent="沒有要儲存的修改";return}
-  const changes={...pending}; if(BASE["_說明"]!==DESC_DEFAULT) changes["_說明"]=DESC_DEFAULT;
+/* 存到網站：送出目前的待存檔；存檔期間又有新修改的，留在待存檔等下一次 */
+let saveTimer=null, saving=false, saveAgain=false, AUTO_ON=lsGet("badge-admin-autosave")!=="0";
+$("autoOn").checked=AUTO_ON;
+$("autoOn").onchange=e=>{AUTO_ON=e.target.checked;lsSet("badge-admin-autosave",AUTO_ON?"":"0");scheduleSave()};
+function saveState(t,kind=""){$("saveMsg").innerHTML=t;$("saveBar").className="savebar "+kind}
+function scheduleSave(delay=5000){
+  clearTimeout(saveTimer);saveTimer=null;const n=Object.keys(pending).length;
+  if(!n)return saving?null:saveState("所有修改都已存到網站");
+  if(!workerURL()||!PASS)return saveState(`有 ${n} 筆修改還沒存到網站：請先在下方「存檔設定」填 Worker 網址與密碼`,"bad");
+  if(!AUTO_ON)return saveState(`有 ${n} 筆修改還沒存到網站（自動儲存已關閉，請按「立即儲存」）`,"busy");
+  saveState(`有 ${n} 筆修改，${Math.round(delay/1000)} 秒後自動存到網站…`,"busy");
+  saveTimer=setTimeout(()=>doSave(true),delay);
+}
+async function doSave(auto){
+  clearTimeout(saveTimer);saveTimer=null;formFlush();
+  if(saving){saveAgain=true;return}
+  const ks=Object.keys(pending);
+  if(!ks.length){saveState("所有修改都已存到網站");return}
+  const sent=structuredClone(pending), changes={...sent}; if(BASE["_說明"]!==DESC_DEFAULT) changes["_說明"]=DESC_DEFAULT;
   const names=ks.map(k=>k==="_overlay"?"Overlay 設定":(BADGES.find(b=>K(b)===k)?.title||k));
   const summary=names.slice(0,3).join("、")+(names.length>3?` 等 ${names.length} 筆`:"");
-  btn.disabled=true; m.textContent="儲存中…";
+  saving=true;$("save").disabled=true;saveState(`儲存中：${esc(summary)}…`,"busy");
   try{
     const j=await callWorker("/save",{changes,summary});
-    BASE=j.manual; pending={}; savePending();
-    OV=ovCurrent(); ovFill(); renderAll(); pvSendManual(); if(cur)pick(K(cur));
-    m.innerHTML=`已儲存 ${ks.length} 筆，約 1–2 分鐘後網站與 Overlay 更新。${j.commit?`<a href="${esc(j.commit)}" target="_blank" rel="noopener">查看這次修改</a>`:""}`;
-  }catch(e){m.className="msg bad";m.textContent="儲存失敗："+e.message+"（修改還在待存檔，不會遺失）"}
-  finally{btn.disabled=false}
-};
+    BASE=j.manual;
+    for(const k of ks)if(same(pending[k],sent[k]))delete pending[k]; // 存檔期間又改過的留著
+    savePending();renderAll();pvSendManual();
+    const t=new Date().toLocaleTimeString("zh-TW",{hour:"2-digit",minute:"2-digit"});
+    saveState(`${t} 已存到網站：${esc(summary)}，約 1–2 分鐘後網站與 Overlay 更新。${j.commit?` <a href="${esc(j.commit)}" target="_blank" rel="noopener">查看</a>`:""}`);
+  }catch(e){
+    saveState(`儲存失敗：${esc(e.message)}。修改還留在這台電腦，${auto?"30 秒後自動重試":"請稍後再按「立即儲存」"}。`,"bad");
+    if(auto){clearTimeout(saveTimer);saveTimer=setTimeout(()=>doSave(true),30000)}
+  }finally{
+    saving=false;$("save").disabled=false;
+    if(Object.keys(pending).length&&(saveAgain||AUTO_ON)){saveAgain=false;scheduleSave(2000)}
+  }
+}
+$("save").onclick=()=>doSave(false);
+/* 畫面重畫時順便更新存檔狀態；上次沒存完的修改（還留在這台電腦）會接著存 */
+function kickSave(){try{if(!saving&&!saveTimer&&BADGES.length)scheduleSave(3000)}catch(_){}}
+/* 離開頁面前：還有沒存到網站的修改就立刻送出，並提醒 */
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&Object.keys(pending).length&&AUTO_ON&&workerURL()&&PASS)doSave(true)});
+addEventListener("beforeunload",e=>{formFlush();if(Object.keys(pending).length||saving){e.preventDefault();e.returnValue=""}});
+
+/* ---------- 復原／重做 ---------- */
+// 有排序的 JSON，用來比較兩份資料是否相同（欄位順序不同也算相同）
+const canon=v=>v===undefined?"∅":JSON.stringify(v,(k,x)=>x&&typeof x==="object"&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(y=>[y,x[y]])):x);
+const same=(a,b)=>canon(a)===canon(b);
+/* 目前生效的手動資料（待存檔＞已存檔）；undefined＝沒有 */
+function eff(k){if(k in pending)return pending[k]===null?undefined:pending[k];return BASE[k]}
+function setEff(k,v){if(v===undefined){if(BASE[k]!==undefined)pending[k]=null;else delete pending[k]}else if(same(v,BASE[k]))delete pending[k];else pending[k]=structuredClone(v)}
+const HIST=[],REDO=[];
+function record(label,items){items=items.filter(x=>!same(x.before,x.after));if(!items.length)return false;
+  HIST.push({label,items:structuredClone(items),t:Date.now()});if(HIST.length>100)HIST.shift();REDO.length=0;histRender();toast(`已修改：${label}`,"undo");return true}
+let QUIET=false;
+function afterChange(keys){QUIET=true;try{renderAll();pvSendManual();
+  if(keys.includes("_overlay")){OV=ovCurrent();ovFill();pvSendCfg()}
+  if(cur&&keys.includes(K(cur))){const k=K(cur);cur=null;pick(k)}}finally{QUIET=false}
+  scheduleSave()}
+function applyItems(items,which){for(const x of items)setEff(x.k,x[which]);savePending();afterChange(items.map(x=>x.k))}
+function undo(){formFlush();if(ovTimer){clearTimeout(ovTimer);ovFlush()}const h=HIST.pop();if(!h){toast("沒有可以復原的修改");return}
+  applyItems(h.items,"before");REDO.push(h);histRender();toast(`已復原：${h.label}`,"redo")}
+function redo(){const h=REDO.pop();if(!h){toast("沒有可以重做的修改");return}applyItems(h.items,"after");HIST.push(h);histRender();toast(`已重做：${h.label}`,"undo")}
+function histRender(){$("histN").textContent=HIST.length?`（${HIST.length}）`:"";$("undoBtn").disabled=!HIST.length;$("redoBtn").disabled=!REDO.length;
+  $("hist").innerHTML=HIST.slice(-15).reverse().map(h=>`<div><time>${new Date(h.t).toLocaleTimeString("zh-TW",{hour:"2-digit",minute:"2-digit",second:"2-digit"})}</time><span>${esc(h.label)}</span></div>`).join("")||"<div>還沒有修改</div>"}
+let toastT=null,toastMode="";
+function toast(msg,mode=""){toastMode=mode;$("toast2Txt").textContent=msg;$("toast2Btn").hidden=!mode;$("toast2Btn").textContent=mode==="redo"?"重做":"復原";
+  $("toast2").hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$("toast2").hidden=true,6000)}
+$("toast2Btn").onclick=()=>{toastMode==="redo"?redo():undo()};
+$("undoBtn").onclick=undo;$("redoBtn").onclick=redo;
+/* Ctrl+Z／Ctrl+Y：在文字框裡打字時交給瀏覽器（復原文字），其他時候復原整筆修改 */
+addEventListener("keydown",e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const k=e.key.toLowerCase();if(k!=="z"&&k!=="y")return;
+  const t=e.target,typing=t&&(t.isContentEditable||t.matches?.("textarea,input[type=text],input[type=search],input[type=number],input[type=password],input:not([type])"));
+  if(typing)return;e.preventDefault();(k==="y"||e.shiftKey)?redo():undo()});
+/* Overlay 外觀／資訊 Widget／Game Overlay：修改後自動寫進待存檔（拖曳、拉滑桿時等停下來才記一筆） */
+let ovTimer=null,ovLabel="";
+function ovAuto(label,ms=700){if(QUIET||!OV)return;ovLabel=label;clearTimeout(ovTimer);ovTimer=setTimeout(()=>{ovTimer=ovTimer||1;ovFlush()},ms)}
+function ovFlush(){if(!ovTimer)return;ovTimer=null;const before=eff("_overlay");ovStage();const after=eff("_overlay");if(record(ovLabel||"Overlay 設定",[{k:"_overlay",before,after}]))scheduleSave()}
+histRender();
 $("copy").onclick=()=>{
   const ta=$("out"),msg=$("copyMsg");
   const fallback=()=>{ta.focus();ta.select();msg.textContent="已選取，請按 Ctrl+C 複製"};
