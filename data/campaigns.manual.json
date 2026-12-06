@@ -330,7 +330,6 @@
     "game": "Apex Legends",
     "note": "觀看分類為 Apex Legends 的實況主 30 分鐘獲得",
     "note_extra": "This badge was earned by watching a streamer in the Apex Legends category for 30 minutes",
-    "column": "left",
     "reviewed": true
   },
   "beagoldfish/1": {
@@ -427,7 +426,6 @@
     "note": "透過在仁王系列十周年紀念活動期間，訂閱或贈訂給分類為 Nioh 3 的實況主解鎖",
     "note_extra": "This badge was earned by subscribing or gifting a sub to a streamer in the Nioh 3 category during the 10th anniversary of the Nioh franchise!",
     "cmd": "!CHI",
-    "column": "left",
     "reviewed": true
   },
   "clixmas/1": {
@@ -637,7 +635,6 @@
     "note": "透過觀看你的 2026 年 Twitch 回顧並觀看更多實況來獲得此徽章。傳奇！",
     "note_extra": "This badge was earned by viewing your 2026 Twitch Recap and watching even more streams. Legendary!",
     "type": "free",
-    "column": "left",
     "reviewed": true
   },
   "gold-stamp/1": {
@@ -850,71 +847,59 @@
   "pinata-breaker/1": {
     "note": "在本頻道中，對 1 個以上的發燒列車皮納塔打出最後一擊。",
     "note_extra": "Landed the final hit on 1 or more Hype Train Piñatas in this channel",
-    "column": "left",
     "reviewed": true
   },
   "pinata-breaker/10": {
     "note": "在本頻道中，對 10 個以上的發燒列車皮納塔打出最後一擊。",
     "note_extra": "Landed the final hit on 10 or more Hype Train Piñatas in this channel",
-    "column": "left",
     "reviewed": true
   },
   "pinata-breaker/100": {
     "note": "在本頻道中，對 100 個以上的發燒列車皮納塔打出最後一擊。",
     "note_extra": "Landed the final hit on 100 or more Hype Train Piñatas in this channel",
-    "column": "left",
     "reviewed": true
   },
   "pinata-breaker/25": {
     "note": "在本頻道中，對 25 個以上的發燒列車皮納塔打出最後一擊。",
     "note_extra": "Landed the final hit on 25 or more Hype Train Piñatas in this channel",
-    "column": "left",
     "reviewed": true
   },
   "pinata-breaker/5": {
     "note": "在本頻道中，對 5 個以上的發燒列車皮納塔打出最後一擊。",
     "note_extra": "Landed the final hit on 5 or more Hype Train Piñatas in this channel",
-    "column": "left",
     "reviewed": true
   },
   "pinata-breaker/50": {
     "note": "在本頻道中，對 50 個以上的發燒列車皮納塔打出最後一擊。",
     "note_extra": "Landed the final hit on 50 or more Hype Train Piñatas in this channel",
-    "column": "left",
     "reviewed": true
   },
   "pinata-mvp/1": {
     "note": "在本頻道中，於 1 個以上的發燒列車皮納塔活動中貢獻最多。",
     "note_extra": "Top contributor on 1 or more Hype Train Piñatas in this channel",
-    "column": "left",
     "reviewed": true
   },
   "pinata-mvp/10": {
     "note": "在本頻道中，於 10 個以上的發燒列車皮納塔活動中貢獻最多。",
     "note_extra": "Top contributor on 10 or more Hype Train Piñatas in this channel",
-    "column": "left",
     "reviewed": true
   },
   "pinata-mvp/100": {
     "note": "在本頻道中，於 100 個以上的發燒列車皮納塔活動中貢獻最多。",
     "note_extra": "Top contributor on 100 or more Hype Train Piñatas in this channel",
-    "column": "left",
     "reviewed": true
   },
   "pinata-mvp/25": {
-    "column": "left",
     "reviewed": true
   },
   "pinata-mvp/5": {
     "note": "在本頻道中，於 5 個以上的發燒列車皮納塔活動中貢獻最多。",
     "note_extra": "Top contributor on 5 or more Hype Train Piñatas in this channel",
-    "column": "left",
     "reviewed": true
   },
   "pinata-mvp/50": {
     "note": "在本頻道中，於 50 個以上的發燒列車皮納塔活動中貢獻最多。",
     "note_extra": "Top contributor on 50 or more Hype Train Piñatas in this channel",
-    "column": "left",
     "reviewed": true
   },
   "piplup/1": {
@@ -954,7 +939,6 @@
     "note": "透過觀看你的 2026 年 Twitch 回顧與實況來獲得此徽章。",
     "note_extra": "This badge was earned by viewing your 2026 Twitch Recap and watching streams.\n\nC",
     "type": "free",
-    "column": "left",
     "reviewed": true
   },
   "qsmp2/1": {
@@ -1058,7 +1042,6 @@
     "note": "透過查看你的 2026 年 Twitch 回顧來獲得此徽章。",
     "note_extra": "This badge was earned by checking out your 2026 Twitch Recap.",
     "type": "free",
-    "column": "left",
     "reviewed": true
   },
   "slowbro/1": {
