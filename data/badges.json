@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-06T09:59:59.470Z",
+ "updated_at": "2026-12-06T19:34:36.419Z",
  "count": 634,
  "badges": [
   {
@@ -94,9 +94,13 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
+    "start": "2026-12-10T02:30:00.000Z",
+    "end": "2026-12-31T05:30:00.000Z",
+    "source": "badgebase+manual",
+    "auto_title": "🆓 D&D Red Dragon",
+    "auto_url": "https://badgebase.de/b/28448518-dnd-red-dragon/",
     "note": "透過在 D&D Dungeon Masters: Heroes of Baldur's Gate 活動期間觀看頻道 /dnd 30分 鐘解鎖",
-    "note_extra": "This badge was earned by watching 30 minutes on the /dnd channel during D&D Dungeon Masters: Heroes of Baldur's Gate!",
-    "source": "manual"
+    "note_extra": "This badge was earned by watching 30 minutes on the /dnd channel during D&D Dungeon Masters: Heroes of Baldur's Gate!"
    },
    "notified": {},
    "type": "free",
@@ -363,9 +367,13 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
+    "start": "2026-12-10T18:00:00.000Z",
+    "end": "2027-03-01T22:59:59.000Z",
+    "source": "badgebase+manual",
+    "auto_title": "🆓 Empoleon",
+    "auto_url": "https://badgebase.de/b/28448499-empoleon/",
     "note": "透過進化 2026 Twitch Winter Drops Fest 寶可夢徽章活動中的徽章來獲得此徽章。",
-    "note_extra": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
-    "source": "manual"
+    "note_extra": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign."
    },
    "notified": {},
    "type": null,
@@ -386,7 +394,13 @@
    "first_seen": "2026-12-02T00:19:39.985Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "start": "2026-12-10T18:00:00.000Z",
+    "end": "2027-03-01T22:59:59.000Z",
+    "source": "badgebase",
+    "auto_title": "💰 Golduck",
+    "auto_url": "https://badgebase.de/b/28448500-golduck/"
+   },
    "notified": {},
    "type": null,
    "column": "left",
@@ -407,9 +421,13 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
+    "start": "2026-12-10T18:00:00.000Z",
+    "end": "2026-12-31T22:59:59.000Z",
+    "source": "badgebase+manual",
+    "auto_title": "💰 Munchlax",
+    "auto_url": "https://badgebase.de/b/28448501-munchlax/",
     "note": "於 2026 Twitch Winter Drops Fest 寶可夢徽章活動期間獲得此徽章。",
-    "note_extra": "This badge was earned during the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
-    "source": "manual"
+    "note_extra": "This badge was earned during the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign."
    },
    "notified": {},
    "type": null,
@@ -431,9 +449,13 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
+    "start": "2026-12-10T18:00:00.000Z",
+    "end": "2026-12-31T22:59:59.000Z",
+    "source": "badgebase+manual",
+    "auto_title": "🆓 Piplup",
+    "auto_url": "https://badgebase.de/b/28448502-piplup/",
     "note": "於 2026 Twitch Winter Drops Fest 寶可夢徽章活動期間獲得此徽章。",
-    "note_extra": "This badge was earned during the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
-    "source": "manual"
+    "note_extra": "This badge was earned during the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign."
    },
    "notified": {},
    "type": null,
@@ -455,9 +477,13 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
+    "start": "2026-12-10T18:00:00.000Z",
+    "end": "2027-03-01T22:59:59.000Z",
+    "source": "badgebase+manual",
+    "auto_title": "🆓 Prinplup",
+    "auto_url": "https://badgebase.de/b/28448503-prinplup/",
     "note": "透過進化 2026 Twitch Winter Drops Fest 寶可夢徽章活動中的徽章來獲得此徽章。",
-    "note_extra": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
-    "source": "manual"
+    "note_extra": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign."
    },
    "notified": {},
    "type": null,
@@ -479,9 +505,13 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
+    "start": "2026-12-10T18:00:00.000Z",
+    "end": "2026-12-31T22:59:59.000Z",
+    "source": "badgebase+manual",
+    "auto_title": "💰 Psyduck",
+    "auto_url": "https://badgebase.de/b/28448504-psyduck/",
     "note": "於 2026 Twitch Winter Drops Fest 寶可夢徽章活動期間獲得此徽章。",
-    "note_extra": "This badge was earned during the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
-    "source": "manual"
+    "note_extra": "This badge was earned during the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign."
    },
    "notified": {},
    "type": null,
@@ -503,9 +533,13 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
+    "start": "2026-12-10T18:00:00.000Z",
+    "end": "2027-03-01T22:59:59.000Z",
+    "source": "badgebase+manual",
+    "auto_title": "💰 Slowbro",
+    "auto_url": "https://badgebase.de/b/28448505-slowbro/",
     "note": "透過進化 2026 Twitch Winter Drops Fest 寶可夢徽章活動中的徽章來獲得此徽章。",
-    "note_extra": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
-    "source": "manual"
+    "note_extra": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign."
    },
    "notified": {},
    "type": null,
@@ -527,9 +561,13 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
+    "start": "2026-12-10T18:00:00.000Z",
+    "end": "2026-12-31T22:59:59.000Z",
+    "source": "badgebase+manual",
+    "auto_title": "💰 Slowpoke",
+    "auto_url": "https://badgebase.de/b/28448506-slowpoke/",
     "note": "於 2026 Twitch Winter Drops Fest 寶可夢徽章活動期間獲得此徽章。",
-    "note_extra": "This badge was earned during the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
-    "source": "manual"
+    "note_extra": "This badge was earned during the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign."
    },
    "notified": {},
    "type": null,
@@ -551,9 +589,13 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
+    "start": "2026-12-10T18:00:00.000Z",
+    "end": "2027-03-01T22:59:59.000Z",
+    "source": "badgebase+manual",
+    "auto_title": "💰 Snorlax",
+    "auto_url": "https://badgebase.de/b/28448507-snorlax/",
     "note": "透過進化 2026 Twitch Winter Drops Fest 寶可夢徽章活動中的徽章來獲得此徽章。",
-    "note_extra": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
-    "source": "manual"
+    "note_extra": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign."
    },
    "notified": {},
    "type": null,
@@ -1035,8 +1077,12 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
-    "game": "Escape from Tarkov",
-    "source": "manual"
+    "start": "2026-12-11T08:00:00.000Z",
+    "end": "2026-12-19T07:59:59.000Z",
+    "source": "badgebase+manual",
+    "auto_title": "🆓 Extraction_in",
+    "auto_url": "https://badgebase.de/b/28448479-extractionin/",
+    "game": "Escape from Tarkov"
    },
    "notified": {},
    "type": "free",
@@ -1058,8 +1104,12 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
-    "game": "Sea of Thieves",
-    "source": "manual"
+    "start": "2026-12-08T08:00:00.000Z",
+    "end": "2026-12-29T14:58:59.000Z",
+    "source": "badgebase+manual",
+    "auto_title": "💰 Festive Gift",
+    "auto_url": "https://badgebase.de/b/28448477-festive-gift/",
+    "game": "Sea of Thieves"
    },
    "notified": {},
    "type": null,
@@ -1081,8 +1131,12 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
-    "game": "Sea of Thieves",
-    "source": "manual"
+    "start": "2026-12-08T08:00:00.000Z",
+    "end": "2026-12-29T14:58:59.000Z",
+    "source": "badgebase+manual",
+    "auto_title": "💰 Festive Skull",
+    "auto_url": "https://badgebase.de/b/28448478-festive-skull/",
+    "game": "Sea of Thieves"
    },
    "notified": {},
    "type": null,
@@ -1104,10 +1158,14 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
+    "start": "2026-12-17T08:00:00.000Z",
+    "end": "2027-01-08T07:59:59.000Z",
+    "source": "badgebase+manual",
+    "auto_title": "💰 Rustmas 2026",
+    "auto_url": "https://badgebase.de/b/28448476-rustmas-2026/",
     "game": "Rust",
     "note": "透過訂閱或贈訂分類為 Rust 的實況主獲得",
-    "note_extra": "This badge was earned by subscribing or gifting a sub to a streamer in the Rust category during Rustmas 2026.",
-    "source": "manual"
+    "note_extra": "This badge was earned by subscribing or gifting a sub to a streamer in the Rust category during Rustmas 2026."
    },
    "notified": {},
    "type": "sub",
@@ -1129,8 +1187,12 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
-    "game": "RuneScape: Dragonwilds",
-    "source": "manual"
+    "start": "2026-12-08T08:00:00.000Z",
+    "end": "2026-12-29T14:58:59.000Z",
+    "source": "badgebase+manual",
+    "auto_title": "🆓 Dragonwilds Prayer Icon",
+    "auto_url": "https://badgebase.de/b/28448475-dragonwilds-prayer-icon/",
+    "game": "RuneScape: Dragonwilds"
    },
    "notified": {},
    "type": null,
@@ -1289,9 +1351,13 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
+    "start": "2026-12-14T08:00:00.000Z",
+    "end": "2026-12-22T07:59:59.000Z",
+    "source": "badgebase+manual",
+    "auto_title": "💰 Support a Streamer 2027",
+    "auto_url": "https://badgebase.de/b/28448470-support-a-streamer-2027/",
     "note": "透過訂閱或贈訂分類為 World of Tanks 的實況主獲得",
-    "note_extra": "This badge was earned by subscribing or gifting a sub to a streamer in the World of Tanks category during Holiday Ops 2027",
-    "source": "manual"
+    "note_extra": "This badge was earned by subscribing or gifting a sub to a streamer in the World of Tanks category during Holiday Ops 2027"
    },
    "notified": {},
    "type": null,
@@ -13413,5 +13479,538 @@
    "cmd": null,
    "reviewed": false
   }
- ]
+ ],
+ "badgebase": {
+  "fetched_at": "2026-12-06T19:34:38.075Z",
+  "events": [
+   {
+    "uid": "badge-28448476@badgebase.de",
+    "start": "2026-12-17T08:00:00.000Z",
+    "end": "2027-01-08T07:59:59.000Z",
+    "summary": "💰 Rustmas 2026",
+    "desc": "This badge was earned by subscribing or gifting a sub to a streamer in the Rust category during Rustmas 2026\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448476-rustmas-2026/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448476-rustmas-2026/"
+   },
+   {
+    "uid": "badge-28448470@badgebase.de",
+    "start": "2026-12-14T08:00:00.000Z",
+    "end": "2026-12-22T07:59:59.000Z",
+    "summary": "💰 Support a Streamer 2027",
+    "desc": "This badge was earned by subscribing or gifting a sub to a streamer in the World of Tanks category during Holiday Ops 2027\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448470-support-a-streamer-2027/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448470-support-a-streamer-2027/"
+   },
+   {
+    "uid": "badge-28448479@badgebase.de",
+    "start": "2026-12-11T08:00:00.000Z",
+    "end": "2026-12-19T07:59:59.000Z",
+    "summary": "🆓 Extraction_in",
+    "desc": "Hold the Point is in Escape from Tarkov! Watch EFT streamers fight off massive waves of Scavs on Woods while you earn in-game rewards just for tuning in!\nPlus, watch any streamer live in the EFT category for 15 min to unlock the exclusive \"Extraction_in\" chat badge!\n\nTags: free, games\n\nDetails, streamers & collectors: https://badgebase.de/b/28448479-extractionin/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448479-extractionin/"
+   },
+   {
+    "uid": "badge-28448499@badgebase.de",
+    "start": "2026-12-10T18:00:00.000Z",
+    "end": "2027-03-01T22:59:59.000Z",
+    "summary": "🆓 Empoleon",
+    "desc": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.\n\nTags: free, pokemon\n\nDetails, streamers & collectors: https://badgebase.de/b/28448499-empoleon/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448499-empoleon/"
+   },
+   {
+    "uid": "badge-28448500@badgebase.de",
+    "start": "2026-12-10T18:00:00.000Z",
+    "end": "2027-03-01T22:59:59.000Z",
+    "summary": "💰 Golduck",
+    "desc": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.\n\nTags: paid, pokemon\n\nDetails, streamers & collectors: https://badgebase.de/b/28448500-golduck/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448500-golduck/"
+   },
+   {
+    "uid": "badge-28448501@badgebase.de",
+    "start": "2026-12-10T18:00:00.000Z",
+    "end": "2026-12-31T22:59:59.000Z",
+    "summary": "💰 Munchlax",
+    "desc": "This badge was earned during the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.\n\nTags: paid, pokemon\n\nDetails, streamers & collectors: https://badgebase.de/b/28448501-munchlax/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448501-munchlax/"
+   },
+   {
+    "uid": "badge-28448502@badgebase.de",
+    "start": "2026-12-10T18:00:00.000Z",
+    "end": "2026-12-31T22:59:59.000Z",
+    "summary": "🆓 Piplup",
+    "desc": "This badge was earned during the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.\n\nTags: free, pokemon\n\nDetails, streamers & collectors: https://badgebase.de/b/28448502-piplup/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448502-piplup/"
+   },
+   {
+    "uid": "badge-28448503@badgebase.de",
+    "start": "2026-12-10T18:00:00.000Z",
+    "end": "2027-03-01T22:59:59.000Z",
+    "summary": "🆓 Prinplup",
+    "desc": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.\n\nTags: free, pokemon\n\nDetails, streamers & collectors: https://badgebase.de/b/28448503-prinplup/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448503-prinplup/"
+   },
+   {
+    "uid": "badge-28448504@badgebase.de",
+    "start": "2026-12-10T18:00:00.000Z",
+    "end": "2026-12-31T22:59:59.000Z",
+    "summary": "💰 Psyduck",
+    "desc": "This badge was earned during the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.\n\nTags: paid, pokemon\n\nDetails, streamers & collectors: https://badgebase.de/b/28448504-psyduck/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448504-psyduck/"
+   },
+   {
+    "uid": "badge-28448505@badgebase.de",
+    "start": "2026-12-10T18:00:00.000Z",
+    "end": "2027-03-01T22:59:59.000Z",
+    "summary": "💰 Slowbro",
+    "desc": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.\n\nTags: paid, pokemon\n\nDetails, streamers & collectors: https://badgebase.de/b/28448505-slowbro/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448505-slowbro/"
+   },
+   {
+    "uid": "badge-28448506@badgebase.de",
+    "start": "2026-12-10T18:00:00.000Z",
+    "end": "2026-12-31T22:59:59.000Z",
+    "summary": "💰 Slowpoke",
+    "desc": "This badge was earned during the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.\n\nTags: paid, pokemon\n\nDetails, streamers & collectors: https://badgebase.de/b/28448506-slowpoke/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448506-slowpoke/"
+   },
+   {
+    "uid": "badge-28448507@badgebase.de",
+    "start": "2026-12-10T18:00:00.000Z",
+    "end": "2027-03-01T22:59:59.000Z",
+    "summary": "💰 Snorlax",
+    "desc": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.\n\nTags: paid, pokemon\n\nDetails, streamers & collectors: https://badgebase.de/b/28448507-snorlax/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448507-snorlax/"
+   },
+   {
+    "uid": "badge-28448518@badgebase.de",
+    "start": "2026-12-10T02:30:00.000Z",
+    "end": "2026-12-31T05:30:00.000Z",
+    "summary": "🆓 D&D Red Dragon",
+    "desc": "This badge was earned by watching 30 minutes on the /dnd channel during D&D Dungeon Masters: Heroes of Baldur's Gate!\n\nTags: free\n\nDetails, streamers & collectors: https://badgebase.de/b/28448518-dnd-red-dragon/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448518-dnd-red-dragon/"
+   },
+   {
+    "uid": "badge-28448475@badgebase.de",
+    "start": "2026-12-08T08:00:00.000Z",
+    "end": "2026-12-29T14:58:59.000Z",
+    "summary": "🆓 Dragonwilds Prayer Icon",
+    "desc": "This badge was awarded to viewers who tuned in to an eligible RuneScape: Dragonwilds stream celebrating the launch of Luminance, including the Prayer Skill.\n\nTags: free, runescape\n\nDetails, streamers & collectors: https://badgebase.de/b/28448475-dragonwilds-prayer-icon/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448475-dragonwilds-prayer-icon/"
+   },
+   {
+    "uid": "badge-28448477@badgebase.de",
+    "start": "2026-12-08T08:00:00.000Z",
+    "end": "2026-12-29T14:58:59.000Z",
+    "summary": "💰 Festive Gift",
+    "desc": "This badge was earned by subscribing or gifting two subs to a streamer in the Sea of Thieves category during Festival of Giving.\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448477-festive-gift/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448477-festive-gift/"
+   },
+   {
+    "uid": "badge-28448478@badgebase.de",
+    "start": "2026-12-08T08:00:00.000Z",
+    "end": "2026-12-29T14:58:59.000Z",
+    "summary": "💰 Festive Skull",
+    "desc": "This badge was earned by subscribing or gifting three subs to a streamer in the Sea of Thieves category during Festival of Giving.\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448478-festive-skull/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448478-festive-skull/"
+   },
+   {
+    "uid": "badge-28448520@badgebase.de",
+    "start": "2026-12-05T08:00:00.000Z",
+    "end": "2026-12-19T07:59:59.000Z",
+    "summary": "💰 2026 GTWS Finals - Skyline",
+    "desc": "This badge was earned by subscribing or gifting a sub to a streamer in the Gran Turismo 7 category during the 2026 Gran Turismo World Series Finals.\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448520-2026-gtws-finals---skyline/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448520-2026-gtws-finals---skyline/"
+   },
+   {
+    "uid": "badge-28448511@badgebase.de",
+    "start": "2026-12-04T08:57:00.000Z",
+    "end": "2026-12-06T23:59:59.000Z",
+    "summary": "🆓 Fast53",
+    "desc": "This badge was earned by watching Ludwig's Fast53 event!\n\nTags: free\n\nDetails, streamers & collectors: https://badgebase.de/b/28448511-fast53/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448511-fast53/"
+   },
+   {
+    "uid": "badge-28448513@badgebase.de",
+    "start": "2026-12-04T08:00:00.000Z",
+    "end": "2026-12-19T07:58:59.000Z",
+    "summary": "💰 Aion 2",
+    "desc": "This badge was earned by subscribing or gifting a sub to a streamer in the Aion 2 category during the Season 2 launch!\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448513-aion-2/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448513-aion-2/"
+   },
+   {
+    "uid": "badge-28448514@badgebase.de",
+    "start": "2026-12-04T08:00:00.000Z",
+    "end": "2026-12-19T07:59:59.000Z",
+    "summary": "💰 Mega Man",
+    "desc": "This badge was earned by subscribing or gifting a sub to a streamer in select Capcom categories during Winter Drops Fest 2026!\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448514-mega-man/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448514-mega-man/"
+   },
+   {
+    "uid": "badge-28448508@badgebase.de",
+    "start": "2026-12-04T08:00:00.000Z",
+    "end": "2027-01-01T07:59:59.000Z",
+    "summary": "💰 St Trina",
+    "desc": "This badge was earned by subscribing or gifting a sub to a streamer in the ELDEN RING category.\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448508-st-trina/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448508-st-trina/"
+   },
+   {
+    "uid": "badge-28448510@badgebase.de",
+    "start": "2026-12-04T08:00:00.000Z",
+    "end": "2026-12-19T07:58:59.000Z",
+    "summary": "💰 Jeff-Pool",
+    "desc": "This badge was earned by subscribing or gifting a sub to a streamer in the Marvel Rivals category during Marvel Rivals' 2nd Anniversary!\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448510-jeff-pool/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448510-jeff-pool/"
+   },
+   {
+    "uid": "badge-28448509@badgebase.de",
+    "start": "2026-12-03T08:00:00.000Z",
+    "end": "2026-12-31T07:59:59.000Z",
+    "summary": "💰 ACE COMBAT 8 Tasha",
+    "desc": "This badge was earned by subscribing or gifting a sub to an ACE COMBAT streamer.\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448509-ace-combat-8-tasha/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448509-ace-combat-8-tasha/"
+   },
+   {
+    "uid": "badge-28448463@badgebase.de",
+    "start": "2026-12-02T11:00:00.000Z",
+    "end": "2026-12-17T23:59:59.000Z",
+    "summary": "🆓 RuneScape Quest Icon",
+    "desc": "This badge was earned by watching 60 minutes of any channel streaming in the RuneScape category.\n\nTags: free, runescape\n\nDetails, streamers & collectors: https://badgebase.de/b/28448463-runescape-quest-icon/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448463-runescape-quest-icon/"
+   },
+   {
+    "uid": "badge-28448480@badgebase.de",
+    "start": "2026-12-02T08:00:00.000Z",
+    "end": "2026-12-13T23:29:59.000Z",
+    "summary": "🆓 Clixmas",
+    "desc": "This badge was earned by watching Clix during Clixmas!\n\nTags: free\n\nDetails, streamers & collectors: https://badgebase.de/b/28448480-clixmas/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448480-clixmas/"
+   },
+   {
+    "uid": "badge-28448481@badgebase.de",
+    "start": "2026-12-02T08:00:00.000Z",
+    "end": "2026-12-13T23:29:59.000Z",
+    "summary": "💰 Santa Clix",
+    "desc": "This badge was earned by gifting 3 subs in Clix's channel during Clixmas.\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448481-santa-clix/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448481-santa-clix/"
+   },
+   {
+    "uid": "badge-28448469@badgebase.de",
+    "start": "2026-12-01T17:00:00.000Z",
+    "end": "2026-12-28T16:59:59.000Z",
+    "summary": "💰 Fallout 76: World Pets",
+    "desc": "This badge was earned by subscribing or gifting a sub to a Fallout 76 creator during the launch of Fallout 76 World Pets.\n\nTags: paid, games\n\nDetails, streamers & collectors: https://badgebase.de/b/28448469-fallout-76-world-pets/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448469-fallout-76-world-pets/"
+   },
+   {
+    "uid": "badge-28448471@badgebase.de",
+    "start": "2026-12-01T15:00:00.000Z",
+    "end": "2026-12-29T14:58:59.000Z",
+    "summary": "💰 Two Point Dino",
+    "desc": "This badge was earned by subscribing or gifting a sub to a streamer in the Two Point Museum category.\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448471-two-point-dino/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448471-two-point-dino/"
+   },
+   {
+    "uid": "badge-28448472@badgebase.de",
+    "start": "2026-12-01T15:00:00.000Z",
+    "end": "2026-12-29T14:58:59.000Z",
+    "summary": "🆓 Two Point Pet Rock",
+    "desc": "This badge was earned by watching a streamer in the Two Point Museum category for 30 minutes\n\nTags: free\n\nDetails, streamers & collectors: https://badgebase.de/b/28448472-two-point-pet-rock/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448472-two-point-pet-rock/"
+   },
+   {
+    "uid": "badge-28448473@badgebase.de",
+    "start": "2026-12-01T11:04:15.000Z",
+    "end": "2026-12-14T10:59:59.000Z",
+    "summary": "💰 Witcher Holidays Ciri",
+    "desc": "This badge was earned by subscribing or gifting a sub to a streamer in The Witcher 3: Wild Hunt Remastered category\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448473-witcher-holidays-ciri/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448473-witcher-holidays-ciri/"
+   },
+   {
+    "uid": "badge-28448474@badgebase.de",
+    "start": "2026-12-01T11:04:15.000Z",
+    "end": "2026-12-14T10:59:59.000Z",
+    "summary": "🆓 Witcher Holidays Geralt",
+    "desc": "This badge was earned by watching a streamer in The Witcher 3: Wild Hunt Remastered category for 30 minutes\n\nTags: free\n\nDetails, streamers & collectors: https://badgebase.de/b/28448474-witcher-holidays-geralt/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448474-witcher-holidays-geralt/"
+   },
+   {
+    "uid": "badge-28448466@badgebase.de",
+    "start": "2026-12-01T08:00:00.000Z",
+    "end": "2026-12-14T07:59:59.000Z",
+    "summary": "💰 Giving",
+    "desc": "This badge was earned by donating $5 or more during Twitch Together for Good 2026!\n\nTags: paid, charity, heart\n\nDetails, streamers & collectors: https://badgebase.de/b/28448466-giving/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448466-giving/"
+   },
+   {
+    "uid": "badge-28448467@badgebase.de",
+    "start": "2026-12-01T08:00:00.000Z",
+    "end": "2026-12-14T07:59:59.000Z",
+    "summary": "💰 Giving-er",
+    "desc": "This badge was earned by donating $50 or more during Twitch Together for Good 2026!\n\nTags: paid, charity, heart\n\nDetails, streamers & collectors: https://badgebase.de/b/28448467-givinger/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448467-givinger/"
+   },
+   {
+    "uid": "badge-28448468@badgebase.de",
+    "start": "2026-12-01T08:00:00.000Z",
+    "end": "2026-12-14T07:59:59.000Z",
+    "summary": "💰 Giving-est",
+    "desc": "This badge was earned by donating $100 or more during Twitch Together for Good 2026!\n\nTags: paid, charity, heart\n\nDetails, streamers & collectors: https://badgebase.de/b/28448468-givingest/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448468-givingest/"
+   },
+   {
+    "uid": "badge-28448465@badgebase.de",
+    "start": "2026-12-01T00:00:00.000Z",
+    "end": "2026-12-27T23:59:59.000Z",
+    "summary": "🆓 RuneScape Santa Hat",
+    "desc": "This badge was earned by watching 60 minutes of any channel streaming in the Old School RuneScape category during December 2026.\n\nTags: free, runescape\n\nDetails, streamers & collectors: https://badgebase.de/b/28448465-runescape-santa-hat/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448465-runescape-santa-hat/"
+   },
+   {
+    "uid": "badge-28448461@badgebase.de",
+    "start": "2026-11-18T13:06:33.000Z",
+    "end": "2026-11-30T23:59:59.000Z",
+    "summary": "🆓 RuneScape Bones",
+    "desc": "This badge was earned by watching 60 minutes of any channel streaming in the Old School RuneScape category.\n\nTags: free, runescape\n\nDetails, streamers & collectors: https://badgebase.de/b/28448461-runescape-bones/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448461-runescape-bones/"
+   },
+   {
+    "uid": "badge-28448462@badgebase.de",
+    "start": "2026-11-18T13:06:33.000Z",
+    "end": "2026-11-30T23:59:59.000Z",
+    "summary": "💰 RuneScape Gnome Plush",
+    "desc": "This badge was earned by subscribing or gifting a sub to any channel streaming in the Old School RuneScape category.\n\nTags: paid, runescape\n\nDetails, streamers & collectors: https://badgebase.de/b/28448462-runescape-gnome-plush/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448462-runescape-gnome-plush/"
+   },
+   {
+    "uid": "badge-28448451@badgebase.de",
+    "start": "2026-11-18T11:00:00.000Z",
+    "end": "2026-12-01T07:59:59.000Z",
+    "summary": "💰 Bleed Miami",
+    "desc": "This badge was earned by subbing to a GTAVI streamer during launch.\n\nTags: paid, games, gta-vi, heart\n\nDetails, streamers & collectors: https://badgebase.de/b/28448451-bleed-miami/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448451-bleed-miami/"
+   },
+   {
+    "uid": "badge-28448452@badgebase.de",
+    "start": "2026-11-18T11:00:00.000Z",
+    "end": "2026-12-01T07:59:59.000Z",
+    "summary": "🆓 Bronze Chain",
+    "desc": "This badge was earned for watching 2 days of GTAVI during launch week.\n\nTags: free, games, gta-vi\n\nDetails, streamers & collectors: https://badgebase.de/b/28448452-bronze-chain/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448452-bronze-chain/"
+   },
+   {
+    "uid": "badge-28448453@badgebase.de",
+    "start": "2026-11-18T11:00:00.000Z",
+    "end": "2026-12-01T07:59:59.000Z",
+    "summary": "🆓 Diamond Chain",
+    "desc": "This badge was earned for watching 5 days of GTAVI during launch week.\n\nTags: free, games, gta-vi\n\nDetails, streamers & collectors: https://badgebase.de/b/28448453-diamond-chain/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448453-diamond-chain/"
+   },
+   {
+    "uid": "badge-28448454@badgebase.de",
+    "start": "2026-11-18T11:00:00.000Z",
+    "end": "2026-12-01T07:59:59.000Z",
+    "summary": "🆓 Gold Chain",
+    "desc": "This badge was earned for watching 4 days of GTAVI during launch week.\n\nTags: free, games, gta-vi\n\nDetails, streamers & collectors: https://badgebase.de/b/28448454-gold-chain/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448454-gold-chain/"
+   },
+   {
+    "uid": "badge-28448455@badgebase.de",
+    "start": "2026-11-18T11:00:00.000Z",
+    "end": "2026-12-01T07:59:59.000Z",
+    "summary": "💰 Golden Iguana",
+    "desc": "This badge was earned by securing all the Emotes and Badges from the GTAVI launch.\n\nTags: paid, games, gta-vi\n\nDetails, streamers & collectors: https://badgebase.de/b/28448455-golden-iguana/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448455-golden-iguana/"
+   },
+   {
+    "uid": "badge-28448456@badgebase.de",
+    "start": "2026-11-18T11:00:00.000Z",
+    "end": "2026-12-01T07:59:59.000Z",
+    "summary": "🆓 Miami Chain",
+    "desc": "This badge was earned for watching 6 days of GTAVI during launch week.\n\nTags: free, games, gta-vi\n\nDetails, streamers & collectors: https://badgebase.de/b/28448456-miami-chain/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448456-miami-chain/"
+   },
+   {
+    "uid": "badge-28448457@badgebase.de",
+    "start": "2026-11-18T11:00:00.000Z",
+    "end": "2026-12-01T07:59:59.000Z",
+    "summary": "🆓 Purple Chain",
+    "desc": "This badge was earned for watching 1 day of GTAVI during launch week.\n\nTags: free, games, gta-vi\n\nDetails, streamers & collectors: https://badgebase.de/b/28448457-purple-chain/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448457-purple-chain/"
+   },
+   {
+    "uid": "badge-28448458@badgebase.de",
+    "start": "2026-11-18T11:00:00.000Z",
+    "end": "2026-12-01T07:59:59.000Z",
+    "summary": "💰 Scored Big",
+    "desc": "This badge was earned by subbing to a GTAVI streamer during launch.\n\nTags: paid, games, gta-vi\n\nDetails, streamers & collectors: https://badgebase.de/b/28448458-scored-big/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448458-scored-big/"
+   },
+   {
+    "uid": "badge-28448459@badgebase.de",
+    "start": "2026-11-18T11:00:00.000Z",
+    "end": "2026-12-01T07:59:59.000Z",
+    "summary": "🆓 Silver Chain",
+    "desc": "This badge was earned for watching 3 days of GTAVI during launch week.\n\nTags: free, games, gta-vi\n\nDetails, streamers & collectors: https://badgebase.de/b/28448459-silver-chain/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448459-silver-chain/"
+   },
+   {
+    "uid": "badge-28448460@badgebase.de",
+    "start": "2026-11-18T11:00:00.000Z",
+    "end": "2026-12-01T07:59:59.000Z",
+    "summary": "💰 Welcome 2 Miami",
+    "desc": "This badge was earned by subbing to a GTAVI streamer during launch.\n\nTags: paid, games, gta-vi\n\nDetails, streamers & collectors: https://badgebase.de/b/28448460-welcome-2-miami/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448460-welcome-2-miami/"
+   },
+   {
+    "uid": "badge-28448447@badgebase.de",
+    "start": "2026-11-16T17:00:00.000Z",
+    "end": "2026-12-11T16:59:59.000Z",
+    "summary": "💰 DOOM: The Dark Ages",
+    "desc": "This badge was earned by subscribing or gifting a sub to a streamer in the DOOM: The Dark Ages category during the launch of Slaughter Mode!\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448447-doom-the-dark-ages/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448447-doom-the-dark-ages/"
+   },
+   {
+    "uid": "badge-28448448@badgebase.de",
+    "start": "2026-11-14T18:00:00.000Z",
+    "end": "2026-12-12T17:59:59.000Z",
+    "summary": "💰 Gallica",
+    "desc": "This badge was earned by subscribing or gifting a sub to a streamer in the Metaphor: ReFantazio category during the Switch 2 launch!\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448448-gallica/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448448-gallica/"
+   },
+   {
+    "uid": "badge-28448443@badgebase.de",
+    "start": "2026-11-06T12:00:00.000Z",
+    "end": "2026-11-27T11:59:59.000Z",
+    "summary": "🆓 Clover",
+    "desc": "This badge was earned by watching a streamer in the Payday 3 category for 30 minutes\n\nTags: free, payday-3\n\nDetails, streamers & collectors: https://badgebase.de/b/28448443-clover/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448443-clover/"
+   },
+   {
+    "uid": "badge-28448444@badgebase.de",
+    "start": "2026-11-06T12:00:00.000Z",
+    "end": "2026-11-27T11:59:59.000Z",
+    "summary": "🆓 Joy",
+    "desc": "This badge was earned by watching a streamer in the Payday 3 category for 90 minutes\n\nTags: free, payday-3\n\nDetails, streamers & collectors: https://badgebase.de/b/28448444-joy/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448444-joy/"
+   },
+   {
+    "uid": "badge-28448445@badgebase.de",
+    "start": "2026-11-06T12:00:00.000Z",
+    "end": "2026-11-27T11:59:59.000Z",
+    "summary": "💰 KawaiiDozer",
+    "desc": "This badge was earned by subscribing or gifting a sub to a streamer in the Payday 3 category\n\nTags: paid, payday-3\n\nDetails, streamers & collectors: https://badgebase.de/b/28448445-kawaiidozer/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448445-kawaiidozer/"
+   },
+   {
+    "uid": "badge-28448446@badgebase.de",
+    "start": "2026-11-06T12:00:00.000Z",
+    "end": "2026-11-27T11:59:59.000Z",
+    "summary": "🆓 Pearl",
+    "desc": "This badge was earned by watching a streamer in the Payday 3 category for 60 minutes\n\nTags: free, payday-3\n\nDetails, streamers & collectors: https://badgebase.de/b/28448446-pearl/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448446-pearl/"
+   },
+   {
+    "uid": "badge-28448441@badgebase.de",
+    "start": "2026-11-04T16:00:00.000Z",
+    "end": "2026-12-01T07:58:59.000Z",
+    "summary": "💰 Alliance",
+    "desc": "FOR THE ALLIANCE! This badge was unlocked by subscribing or gifting a sub to a streamer during the launch of WoW: Forever.\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448441-alliance/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448441-alliance/"
+   },
+   {
+    "uid": "badge-28448442@badgebase.de",
+    "start": "2026-11-04T16:00:00.000Z",
+    "end": "2026-12-01T07:58:59.000Z",
+    "summary": "💰 Horde",
+    "desc": "FOR THE HORDE! This badge was unlocked by subscribing or gifting a sub to a streamer during the launch of WoW: Forever.\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448442-horde/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448442-horde/"
+   },
+   {
+    "uid": "badge-28448440@badgebase.de",
+    "start": "2026-11-02T07:00:00.000Z",
+    "end": "2026-11-30T06:59:59.000Z",
+    "summary": "💰 Warrior Jar Alexander",
+    "desc": "This badge was earned by subscribing or gifting a sub to a streamer in the ELDEN RING category.\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448440-warrior-jar-alexander/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448440-warrior-jar-alexander/"
+   },
+   {
+    "uid": "badge-28448407@badgebase.de",
+    "start": "2026-10-16T17:00:00.000Z",
+    "end": "2026-11-23T22:59:59.000Z",
+    "summary": "💰 Gastly",
+    "desc": "This badge was earned during Pokémon Night Out 2026.\n\nTags: paid, pokemon\n\nDetails, streamers & collectors: https://badgebase.de/b/28448407-gastly/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448407-gastly/"
+   },
+   {
+    "uid": "badge-28448408@badgebase.de",
+    "start": "2026-10-16T17:00:00.000Z",
+    "end": "2027-01-30T22:59:59.000Z",
+    "summary": "💰 Gengar",
+    "desc": "This badge was earned by evolving the Night Out 2026 Haunter badge.\n\nTags: paid, pokemon\n\nDetails, streamers & collectors: https://badgebase.de/b/28448408-gengar/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448408-gengar/"
+   },
+   {
+    "uid": "badge-28448409@badgebase.de",
+    "start": "2026-10-16T17:00:00.000Z",
+    "end": "2027-01-30T22:59:59.000Z",
+    "summary": "💰 Haunter",
+    "desc": "This badge was earned by evolving the Night Out 2026 Gastly badge.\n\nTags: paid, pokemon\n\nDetails, streamers & collectors: https://badgebase.de/b/28448409-haunter/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448409-haunter/"
+   },
+   {
+    "uid": "badge-28448410@badgebase.de",
+    "start": "2026-10-16T17:00:00.000Z",
+    "end": "2027-01-30T22:59:59.000Z",
+    "summary": "💰 Blastoise",
+    "desc": "This badge was earned by evolving a badge from the Pokémon First Partners Collection campaign.\n\nTags: paid, pokemon\n\nDetails, streamers & collectors: https://badgebase.de/b/28448410-blastoise/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448410-blastoise/"
+   },
+   {
+    "uid": "badge-28448411@badgebase.de",
+    "start": "2026-10-16T17:00:00.000Z",
+    "end": "2027-01-30T22:59:59.000Z",
+    "summary": "💰 Charizard",
+    "desc": "This badge was earned by evolving a badge from the Pokémon First Partners Collection campaign.\n\nTags: paid, pokemon\n\nDetails, streamers & collectors: https://badgebase.de/b/28448411-charizard/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448411-charizard/"
+   },
+   {
+    "uid": "badge-28448412@badgebase.de",
+    "start": "2026-10-16T17:00:00.000Z",
+    "end": "2027-01-30T22:59:59.000Z",
+    "summary": "💰 Charmeleon",
+    "desc": "This badge was earned by evolving a badge from the Pokémon First Partners Collection campaign.\n\nTags: paid, pokemon\n\nDetails, streamers & collectors: https://badgebase.de/b/28448412-charmeleon/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448412-charmeleon/"
+   },
+   {
+    "uid": "badge-28448413@badgebase.de",
+    "start": "2026-10-16T17:00:00.000Z",
+    "end": "2027-01-30T22:59:59.000Z",
+    "summary": "💰 Ivysaur",
+    "desc": "This badge was earned by evolving a badge from the Pokémon First Partners Collection campaign.\n\nTags: paid, pokemon\n\nDetails, streamers & collectors: https://badgebase.de/b/28448413-ivysaur/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448413-ivysaur/"
+   },
+   {
+    "uid": "badge-28448414@badgebase.de",
+    "start": "2026-10-16T17:00:00.000Z",
+    "end": "2027-01-30T22:59:59.000Z",
+    "summary": "🆓 Pikachu",
+    "desc": "This badge was earned by evolving a badge from the Pokémon First Partners Collection campaign.\n\nTags: free, pokemon\n\nDetails, streamers & collectors: https://badgebase.de/b/28448414-pikachu/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448414-pikachu/"
+   },
+   {
+    "uid": "badge-28448415@badgebase.de",
+    "start": "2026-10-16T17:00:00.000Z",
+    "end": "2027-01-30T22:59:59.000Z",
+    "summary": "💰 Venusaur",
+    "desc": "This badge was earned by evolving a badge from the Pokémon First Partners Collection campaign.\n\nTags: paid, pokemon\n\nDetails, streamers & collectors: https://badgebase.de/b/28448415-venusaur/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448415-venusaur/"
+   },
+   {
+    "uid": "badge-28448416@badgebase.de",
+    "start": "2026-10-16T17:00:00.000Z",
+    "end": "2027-01-30T22:59:59.000Z",
+    "summary": "💰 Wartortle",
+    "desc": "This badge was earned by evolving a badge from the Pokémon First Partners Collection campaign.\n\nTags: paid, pokemon\n\nDetails, streamers & collectors: https://badgebase.de/b/28448416-wartortle/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448416-wartortle/"
+   }
+  ]
+ }
 }
