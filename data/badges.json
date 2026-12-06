@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-06T19:45:56.383Z",
+ "updated_at": "2026-12-06T19:46:28.230Z",
  "count": 634,
  "badges": [
   {
@@ -154,7 +154,7 @@
    },
    "notified": {},
    "type": null,
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
