@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-06T19:34:36.419Z",
+ "updated_at": "2026-12-06T19:40:59.171Z",
  "count": 634,
  "badges": [
   {
@@ -395,15 +395,13 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
-    "start": "2026-12-10T18:00:00.000Z",
-    "end": "2027-03-01T22:59:59.000Z",
-    "source": "badgebase",
-    "auto_title": "💰 Golduck",
-    "auto_url": "https://badgebase.de/b/28448500-golduck/"
+    "start": "2026-12-10T18:00:00Z",
+    "end": "2027-03-01T22:59:00Z",
+    "source": "manual"
    },
    "notified": {},
    "type": null,
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
