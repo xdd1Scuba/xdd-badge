@@ -207,6 +207,8 @@ details.more summary{cursor:pointer;font-size:14px;font-weight:700}
         <button class="chip" data-v="unrev" aria-pressed="false">未確認</button>
         <button class="chip" data-v="rev" aria-pressed="false">已確認</button>
       </div>
+      <div class="autohint" id="leftFix" hidden style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+        <span id="leftFixTxt" style="flex:1;min-width:200px"></span><button class="btn" type="button" id="leftFixBtn">全部改回自動</button></div>
       <div class="list" id="list"><div class="empty">讀取徽章資料中…</div></div>
     </section>
 
@@ -648,7 +650,17 @@ async function load(){
   const h=decodeURIComponent(location.hash.slice(1));
   if(h.startsWith("b=")){const k=h.slice(2),b=BADGES.find(x=>K(x)===k);if(b){setTab(inInbox(b)?"inbox":"all");pick(k)}}
 }
-function renderAll(){renderList();renderPending();$("inboxN").textContent=BADGES.filter(inInbox).length||""}
+function renderAll(){renderList();renderPending();leftFix();$("inboxN").textContent=BADGES.filter(inInbox).length||""}
+/* 手動固定在「左欄」、但現在已經有時間（自動或手動）、活動還沒結束的徽章：
+   左欄固定是為了「沒有時間也先顯示」，有時間後改回自動，開始後才會移到訂閱欄／免費欄 */
+function leftFixList(){return BADGES.filter(b=>{const e=entryFor(b);return e.column==="left"&&e.start&&status(e)!=="ended"})}
+function leftFix(){const L=leftFixList();$("leftFix").hidden=!L.length;$("leftFix").style.display=L.length?"flex":"none";
+  if(L.length)$("leftFixTxt").textContent=`有 ${L.length} 個徽章手動固定在「左欄」，但現在已經有時間了（${L.slice(0,4).map(b=>b.title).join("、")}${L.length>4?"…":""}）。改回「自動」後，活動開始就會移到訂閱欄或免費欄。`}
+$("leftFixBtn").onclick=()=>{const L=leftFixList();if(!L.length)return;
+  for(const b of L){const k=K(b),base=k in pending?pending[k]:BASE[k];const o={...(base||{})};delete o.column;
+    if(!Object.keys(o).length){if(BASE[k])pending[k]=null;else delete pending[k]}else pending[k]=o}
+  savePending();renderAll();pvSendManual();if(cur&&L.includes(cur))pick(K(cur));
+  $("leftFixTxt").textContent=`已把 ${L.length} 個徽章改回「自動」並加入待存檔，按下方「儲存到網站」才會生效。`;$("leftFix").hidden=false;$("leftFix").style.display="flex"};
 
 /* ---------- 分頁 ---------- */
 function setTab(v){tab=v;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===v));
