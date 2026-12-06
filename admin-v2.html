@@ -1206,7 +1206,9 @@ const lsSet=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}c
 let PASS=lsGet(LS.pass);
 /* 沒打 https:// 時自動補上，否則瀏覽器會把它當成網站底下的路徑 */
 const fixURL=u=>{u=String(u||"").trim().replace(/\/+$/,"");return u&&!/^https?:\/\//i.test(u)?"https://"+u:u};
-const workerURL=()=>fixURL(lsGet(LS.worker));
+/* 在 xddbadge.com 打開控制台時，Worker 網址預設就填好（密碼還是要自己輸入一次） */
+const DEFAULT_WORKER=/(^|\.)xddbadge\.com$/i.test(location.hostname)?"https://badge-notifier.lwldoge.workers.dev":"";
+const workerURL=()=>fixURL(lsGet(LS.worker)||DEFAULT_WORKER);
 /* 設了 Worker 時，直接從 GitHub 讀最新的手動資料（沒有網站部署的延遲）；失敗就退回讀網站上的檔案 */
 /* 徽章資料：有設定 Worker 時，先透過 Worker 的 /site/ 直接讀 GitHub 上最新的 badges.json（不用等 GitHub Pages 部署），讀不到再用網站上的 */
 async function loadBadges(bust){
@@ -1221,7 +1223,7 @@ async function loadBase(bust){
   return m.ok?await m.json():{};
 }
 function setState(){const ok=workerURL()&&PASS;$("setState").textContent=ok?"・已設定":"・尚未設定";if(!ok)$("setBox").open=true}
-$("sWorker").value=lsGet(LS.worker); $("sPass").value=PASS; $("sRemember").checked=!!PASS||!lsGet(LS.worker);
+$("sWorker").value=lsGet(LS.worker)||DEFAULT_WORKER; $("sPass").value=PASS; $("sRemember").checked=!!PASS||!lsGet(LS.worker);
 setState();
 /* ---------- Drops 活動 ID ---------- */
 const UUID_RE=/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
