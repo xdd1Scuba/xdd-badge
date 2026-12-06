@@ -308,6 +308,22 @@ for (const old of prev.badges) {
   if (!liveKeys.has(key(old.set_id, old.id))) merged.push({ ...old, removed_at: old.removed_at || now });
 }
 
+// 官方說明的中文翻譯：Worker 用 Workers AI 翻好放在 /translations（{英文原文: 中文}），寫進 description_zh。
+// Overlay 的備註沒手動填時會用它（中文）＋官方原文（英文）。讀不到時保留上次的翻譯。
+const ZH_URL = process.env.TRANSLATIONS_URL || "https://badge-notifier.lwldoge.workers.dev/translations";
+let zhMap = null;
+try {
+  const r = await fetch(ZH_URL, { signal: AbortSignal.timeout(15000) });
+  const j = await r.json();
+  if (j.ok && j.zh && typeof j.zh === "object") zhMap = j.zh;
+} catch (e) { console.log(`讀不到說明翻譯（沿用上次的）：${e.message}`); }
+for (const b of merged) {
+  const old = prevMap.get(key(b.set_id, b.id));
+  const zh = zhMap?.[String(b.description || "").trim()] || (old?.description === b.description ? old?.description_zh : null);
+  if (zh) b.description_zh = zh; else delete b.description_zh;
+}
+if (zhMap) console.log(`說明翻譯：${merged.filter(b => b.description_zh).length} / ${merged.length} 個徽章有中文`);
+
 // 套用 Drops 活動時間（以獎勵名稱比對徽章標題）
 if (drops) {
   const used = new Set();
