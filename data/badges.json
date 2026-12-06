@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-06T19:57:36.689Z",
+ "updated_at": "2026-12-06T19:58:04.990Z",
  "count": 634,
  "badges": [
   {
@@ -235,7 +235,7 @@
    },
    "notified": {},
    "type": null,
-   "column": "left",
+   "column": null,
    "cmd": "!CHI",
    "reviewed": true
   },
@@ -623,7 +623,7 @@
    },
    "notified": {},
    "type": null,
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
@@ -647,7 +647,7 @@
    },
    "notified": {},
    "type": null,
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
@@ -671,7 +671,7 @@
    },
    "notified": {},
    "type": null,
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
@@ -695,7 +695,7 @@
    },
    "notified": {},
    "type": null,
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
@@ -719,7 +719,7 @@
    },
    "notified": {},
    "type": null,
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
@@ -743,7 +743,7 @@
    },
    "notified": {},
    "type": null,
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
@@ -767,7 +767,7 @@
    },
    "notified": {},
    "type": null,
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
@@ -791,7 +791,7 @@
    },
    "notified": {},
    "type": null,
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
@@ -815,7 +815,7 @@
    },
    "notified": {},
    "type": null,
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
@@ -835,7 +835,7 @@
    "campaign": null,
    "notified": {},
    "type": null,
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
@@ -859,7 +859,7 @@
    },
    "notified": {},
    "type": null,
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
@@ -883,7 +883,7 @@
    },
    "notified": {},
    "type": null,
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
@@ -907,7 +907,7 @@
    },
    "notified": {},
    "type": "free",
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
@@ -931,7 +931,7 @@
    },
    "notified": {},
    "type": "free",
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
@@ -955,7 +955,7 @@
    },
    "notified": {},
    "type": "free",
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
@@ -980,7 +980,7 @@
    },
    "notified": {},
    "type": null,
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
