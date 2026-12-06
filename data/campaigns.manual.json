@@ -669,7 +669,8 @@
     "reviewed": true
   },
   "golduck/1": {
-    "column": "left",
+    "start": "2026-12-10T18:00:00Z",
+    "end": "2027-03-01T22:59:00Z",
     "reviewed": true
   },
   "gray-zone-warfare-gold/1": {
