@@ -671,6 +671,8 @@
   "golduck/1": {
     "start": "2026-12-10T18:00:00Z",
     "end": "2027-03-01T22:59:00Z",
+    "note": "透過在 2026 Twitch Winter Drops Fest 寶可夢徽章活動期間進化徽章來獲得此徽章",
+    "note_extra": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
     "reviewed": true
   },
   "gray-zone-warfare-gold/1": {
