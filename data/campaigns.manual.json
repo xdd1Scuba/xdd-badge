@@ -482,7 +482,6 @@
     "note_extra": "This badge was earned by watching 30 minutes on the /dnd channel during D&D Dungeon Masters: Heroes of Baldur's Gate!",
     "cmd": "!D&D",
     "type": "free",
-    "column": "left",
     "reviewed": true
   },
   "doom-the-dark-ages/1": {
@@ -496,7 +495,6 @@
   },
   "dragonwilds-prayer-icon/1": {
     "game": "RuneScape: Dragonwilds",
-    "column": "left",
     "reviewed": true
   },
   "edgerunners-talia/1": {
@@ -513,7 +511,6 @@
   "extractionin/1": {
     "game": "Escape from Tarkov",
     "type": "free",
-    "column": "left",
     "reviewed": true
   },
   "fallout-76-world-pets/1": {
@@ -539,12 +536,10 @@
   },
   "festive-gift/1": {
     "game": "Sea of Thieves",
-    "column": "left",
     "reviewed": true
   },
   "festive-skull/1": {
     "game": "Sea of Thieves",
-    "column": "left",
     "reviewed": true
   },
   "final-fantasy-xiv-fan-festival-2026-jp---alpha-chat/1": {
@@ -789,7 +784,6 @@
     "note": "透過在 Winter Drops Fest 2026 期間，在特定的 Capcom 遊戲分類訂閱或贈訂給實況主來解鎖",
     "note_extra": "This badge was earned by subscribing or gifting a sub to a streamer in select Capcom categories during Winter Drops Fest 2026!",
     "cmd": "!MEGA",
-    "column": "left",
     "reviewed": true
   },
   "merlies/1": {
@@ -828,7 +822,6 @@
   "munchlax/1": {
     "note": "於 2026 Twitch Winter Drops Fest 寶可夢徽章活動期間獲得此徽章。",
     "note_extra": "This badge was earned during the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
-    "column": "left",
     "reviewed": true
   },
   "pearl/1": {
@@ -930,7 +923,6 @@
   "piplup/1": {
     "note": "於 2026 Twitch Winter Drops Fest 寶可夢徽章活動期間獲得此徽章。",
     "note_extra": "This badge was earned during the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
-    "column": "left",
     "reviewed": true
   },
   "predator-icon/1": {
@@ -943,13 +935,11 @@
   "prinplup/1": {
     "note": "透過進化 2026 Twitch Winter Drops Fest 寶可夢徽章活動中的徽章來獲得此徽章。",
     "note_extra": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
-    "column": "left",
     "reviewed": true
   },
   "psyduck/1": {
     "note": "於 2026 Twitch Winter Drops Fest 寶可夢徽章活動期間獲得此徽章。",
     "note_extra": "This badge was earned during the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
-    "column": "left",
     "reviewed": true
   },
   "purple-chain/1": {
@@ -1077,19 +1067,16 @@
   "slowbro/1": {
     "note": "透過進化 2026 Twitch Winter Drops Fest 寶可夢徽章活動中的徽章來獲得此徽章。",
     "note_extra": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
-    "column": "left",
     "reviewed": true
   },
   "slowpoke/1": {
     "note": "於 2026 Twitch Winter Drops Fest 寶可夢徽章活動期間獲得此徽章。",
     "note_extra": "This badge was earned during the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
-    "column": "left",
     "reviewed": true
   },
   "snorlax/1": {
     "note": "透過進化 2026 Twitch Winter Drops Fest 寶可夢徽章活動中的徽章來獲得此徽章。",
     "note_extra": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
-    "column": "left",
     "reviewed": true
   },
   "st-trina/1": {
@@ -1118,7 +1105,6 @@
   "support-a-streamer-2027/1": {
     "note": "透過訂閱或贈訂分類為 World of Tanks 的實況主獲得",
     "note_extra": "This badge was earned by subscribing or gifting a sub to a streamer in the World of Tanks category during Holiday Ops 2027",
-    "column": "left",
     "reviewed": true
   },
   "the-mox/1": {
