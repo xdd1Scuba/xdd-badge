@@ -63,7 +63,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:0}
 .item .s{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;gap:6px;flex-wrap:wrap}
 .tags{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;flex:none;max-width:45%}
 .badge{font-size:11px;font-weight:700;padding:0 6px;border-radius:999px;line-height:20px;white-space:nowrap}
-.b-has{color:var(--ok);background:var(--ok-soft)}.b-pend{color:var(--warn);background:var(--warn-soft)}.b-miss{color:var(--muted);background:var(--sunk)}
+.b-has{color:var(--ok);background:var(--ok-soft)}.b-auto{color:var(--warn);background:var(--warn-soft);border:1px dashed var(--warn)}
+.autohint{border:1px dashed var(--warn);background:var(--warn-soft);color:var(--fg);border-radius:10px;padding:8px 12px;font-size:13px}
+.autohint a{color:var(--accent)}.b-pend{color:var(--warn);background:var(--warn-soft)}.b-miss{color:var(--muted);background:var(--sunk)}
 .b-sub{color:var(--sub);background:var(--sub-soft)}.b-free{color:var(--free);background:var(--free-soft)}.b-other{color:var(--muted);background:var(--sunk);border:1px dashed var(--line)}
 .empty{padding:28px 12px;text-align:center;color:var(--muted);font-size:14px}
 .sel{display:flex;gap:12px;align-items:center}
@@ -251,6 +253,7 @@ details.more summary{cursor:pointer;font-size:14px;font-weight:700}
             <input type="datetime-local" id="fEnd">
             <span class="hint">還沒公布可以留空</span>
           </label>
+          <div class="f full autohint" id="autoHint" hidden></div>
           <label class="f full" for="fDrop">Drops 活動 ID
             <input type="text" id="fDrop" placeholder="例如 882ccb61-0d4c-4fe6-a5c5-3156e8a033ab（貼整個網址也可以，會自動判斷是哪一種頁面）" autocomplete="off" spellcheck="false">
             <span class="seg" id="fDropSrc" style="margin-top:6px">
@@ -609,8 +612,14 @@ const fmt=new Intl.DateTimeFormat("zh-TW",{month:"numeric",day:"numeric",hour:"2
 
 function merged(){const o={...BASE};for(const[k,v]of Object.entries(pending)){if(v===null)delete o[k];else o[k]=v}return o}
 /* 這個徽章目前的資料：待存檔 > 已存檔 > 自動抓到的活動 */
-function entryFor(b){const k=K(b);if(k in pending)return pending[k]||{};if(BASE[k])return BASE[k];
-  if(b.campaign){const {source,...c}=b.campaign;return c}return {}}
+/* 手動資料（待存檔＞已存檔）優先；手動沒有時間時，帶入 BadgeBase.de 自動抓到的時間，並標記 auto */
+let AUTO_T=null;
+function autoOf(b){const c=b.campaign;return c&&String(c.source||"").startsWith("badgebase")&&c.start?c:null}
+function entryFor(b){const k=K(b),a=autoOf(b);let e;
+  if(k in pending)e=pending[k]||{};else if(BASE[k])e=BASE[k];
+  else if(b.campaign){const {source,auto_title,auto_url,...c}=b.campaign;e=c}else e={};
+  if(a&&!e.start)return {...e,start:a.start,...(a.end?{end:a.end}:{}),auto:true};
+  return a&&e.start===a.start&&!(k in pending)&&!BASE[k]?.start?{...e,auto:true}:e}
 const isRev=b=>!!entryFor(b).reviewed;
 /* 還拿得到的徽章：尚未開始或進行中。沒有時間的只算新偵測到的（建站前就有的舊徽章大多是永久或早已結束） */
 const obtainable=b=>{const st=status(entryFor(b));return st==="live"||st==="soon"||(st==="none"&&!b.baseline)};
@@ -657,7 +666,8 @@ function tagsFor(b){
   if(k in pending) out.push(`<span class="badge b-pend">待存檔</span>`);
   const ty=e.type||autoType(b,e);
   out.push(`<span class="badge b-${ty}">${TYPE_ZH[ty]}${e.type?"":"?"}</span>`);
-  if(e.start) out.push(`<span class="badge b-has">${esc(fmt.format(new Date(e.start)))}</span>`);
+  if(e.start&&e.auto) out.push(`<span class="badge b-auto" title="BadgeBase.de 自動抓的時間，還沒檢查">自動 ${esc(fmt.format(new Date(e.start)))}</span>`);
+  else if(e.start) out.push(`<span class="badge b-has">${esc(fmt.format(new Date(e.start)))}</span>`);
   else out.push(`<span class="badge b-miss">缺時間</span>`);
   if(e.column) out.push(`<span class="badge b-pend">${COL_ZH[e.column]}</span>`);
   if(e.reviewed) out.push(`<span class="badge b-has">✓</span>`);
@@ -767,6 +777,10 @@ function pick(k){
   $("fGame").value=e.game||"";
   $("fStart").value=toLocalInput(e.start);
   $("fEnd").value=toLocalInput(e.end);
+  // BadgeBase.de 自動時間：顯示來源；沒有改時間、也沒按「確認無誤」時，存檔不會把它變成手動時間（之後 BadgeBase 改時間會跟著更新）
+  const au=e.auto?autoOf(cur):null; AUTO_T=au?{start:toISO(toLocalInput(au.start)),end:au.end?toISO(toLocalInput(au.end)):null}:null;
+  $("autoHint").hidden=!au;
+  if(au)$("autoHint").innerHTML=`⚡ 這個時間是從 <b>BadgeBase.de</b> 行事曆自動抓的${au.auto_title?`（活動：${esc(au.auto_title)}${au.auto_url?`・<a href="${esc(au.auto_url)}" target="_blank" rel="noopener">開啟</a>`:""}）`:""}，還沒檢查。BadgeBase 改時間會自動跟著更新；按「確認無誤」或改了時間再存檔，就會變成你的手動時間。`;
   $("fDrop").value=e.drop_id||""; setDropSrc(e.drop_src==="campaigns"?"campaigns":"dashboard");
   if(e.subs){$("fNum").value=e.subs;setReq("subs")}
   else if(e.minutes){$("fNum").value=e.minutes;setReq("minutes")}
@@ -828,7 +842,9 @@ $("form").addEventListener("submit",e=>{
   // 欄位順序固定，方便在 GitHub 上比對差異
   const o={}; const g=$("fGame").value.trim();
   if(g)o.game=g;
-  if(start)o.start=start; if(end)o.end=end;
+  // 自動時間沒被改、也不是「確認無誤」→ 不存進手動資料，讓它繼續跟著 BadgeBase 更新
+  const keepAuto=AUTO_T&&!reviewed&&start===AUTO_T.start&&(end||null)===(AUTO_T.end||null);
+  if(!keepAuto){if(start)o.start=start; if(end)o.end=end;}
   const did=dropId($("fDrop").value); if($("fDrop").value.trim()&&!did) return fail("Drops 活動 ID 的格式不對，應該像 882ccb61-0d4c-4fe6-a5c5-3156e8a033ab。");
   if(did){o.drop_id=did;o.drop_src=dropSrc}
   if(req==="minutes")o.minutes=n; if(req==="subs")o.subs=n;
