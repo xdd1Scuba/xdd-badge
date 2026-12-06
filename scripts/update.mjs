@@ -21,6 +21,73 @@ const key = (setId, v) => `${setId}/${v}`;
 const norm = s => String(s || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]/g, "");
 const readJSON = async (p, fallback) => (existsSync(p) ? JSON.parse(await readFile(p, "utf8")) : fallback);
 
+// ---- BadgeBase.de 公開行事曆（iCal）：自動補上 Twitch 徽章 API 沒有的活動時間 ----
+// 只讀 BadgeBase 公開給大家訂閱的 https://badgebase.de/ical/ical.ics（跟 Google 日曆訂閱一樣），最多每 30 分鐘讀一次，
+// 讀到的活動暫存在 badges.json 的 "badgebase" 欄位。只補「沒有手動時間、也沒有 Drops 時間」的徽章，
+// 配對到的時間標記 source: "badgebase"，控制台會顯示「自動時間（BadgeBase）」，在控制台存檔確認後就變成手動時間。
+const BB_URL = "https://badgebase.de/ical/ical.ics";
+const BB_EVERY = 30 * 60 * 1000;
+function icsUnfold(text) { return String(text).replace(/\r\n/g, "\n").replace(/\n[ \t]/g, ""); }
+const icsText = v => String(v ?? "").replace(/\\n/gi, "\n").replace(/\\([,;\\])/g, "$1").trim();
+function tzOffset(ms, tz) { // 這個時區在某個時間點比 UTC 快多少毫秒
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" })
+    .formatToParts(new Date(ms)).map(x => [x.type, x.value]));
+  return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second) - ms;
+}
+function icsDate(params, v) { // 20261208T170000Z｜TZID=Europe/Berlin:20261208T180000｜VALUE=DATE:20261208
+  const m = String(v || "").match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?$/);
+  if (!m) return null;
+  const [, y, mo, d, h = "00", mi = "00", s = "00", z] = m;
+  const local = Date.UTC(+y, +mo - 1, +d, +h, +mi, +s);
+  const tz = (params.match(/TZID=([^;:]+)/) || [])[1];
+  if (z || !tz) return new Date(local).toISOString();
+  try { let utc = local - tzOffset(local, tz); utc = local - tzOffset(utc, tz); return new Date(utc).toISOString(); } catch { return new Date(local).toISOString(); }
+}
+function parseICS(text) {
+  const out = [];
+  for (const block of icsUnfold(text).split("BEGIN:VEVENT").slice(1)) {
+    const body = block.split("END:VEVENT")[0], ev = {};
+    for (const line of body.split("\n")) {
+      const m = line.match(/^([A-Z-]+)((?:;[^:]*)?):(.*)$/); if (!m) continue;
+      const [, name, params, value] = m;
+      if (name === "DTSTART") ev.start = icsDate(params, value);
+      else if (name === "DTEND") ev.end = icsDate(params, value);
+      else if (name === "SUMMARY") ev.summary = icsText(value);
+      else if (name === "DESCRIPTION") ev.desc = icsText(value).slice(0, 1500);
+      else if (name === "URL") ev.url = value.trim();
+      else if (name === "UID") ev.uid = value.trim();
+    }
+    if (ev.start && ev.summary) out.push(ev);
+  }
+  return out;
+}
+async function loadBadgeBase(prevCache) {
+  const fresh = prevCache?.fetched_at && Date.now() - Date.parse(prevCache.fetched_at) < BB_EVERY;
+  if (fresh) return prevCache;
+  try {
+    const r = await fetch(BB_URL, { headers: { "User-Agent": "xdd-badge/1.0 (+https://github.com/xdd1Scuba/xdd-badge)", Accept: "text/calendar" } });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const cutoff = Date.now() - 14 * 864e5; // 只留還沒結束、或兩週內結束的活動
+    const events = parseICS(await r.text()).filter(e => !e.end || Date.parse(e.end) > cutoff);
+    console.log(`BadgeBase 行事曆：${events.length} 個活動（例：${events.slice(0, 3).map(e => `「${e.summary}」${e.url ? " " + e.url : ""}`).join("、")}）`);
+    return { fetched_at: new Date().toISOString(), events };
+  } catch (e) {
+    console.log(`BadgeBase 行事曆讀取失敗（沿用上次的資料）：${e.message}`);
+    return prevCache || null;
+  }
+}
+const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+// 這個活動提到這個徽章了嗎？set_id 出現在網址或文字裡，或徽章標題以完整字詞出現在活動標題／說明裡
+function bbScore(ev, b) {
+  const sum = (ev.summary || "").toLowerCase(), all = `${sum}\n${ev.desc || ""}\n${ev.url || ""}`.toLowerCase();
+  const title = (b.title || "").toLowerCase().trim(), sid = b.set_id.toLowerCase();
+  if (norm(ev.summary) === norm(b.title)) return 4;
+  if (new RegExp(`(^|[^a-z0-9-])${escRe(sid)}([^a-z0-9-]|$)`).test(all) && sid.length >= 4) return 3;
+  if (title.length >= 4 && new RegExp(`(^|[^a-z0-9])${escRe(title)}([^a-z0-9]|$)`).test(sum)) return 2;
+  if (title.length >= 8 && new RegExp(`(^|[^a-z0-9])${escRe(title)}([^a-z0-9]|$)`).test(all)) return 1;
+  return 0;
+}
+
 async function appToken() {
   const r = await fetch("https://id.twitch.tv/oauth2/token", {
     method: "POST",
@@ -259,6 +326,29 @@ if (drops) {
   }
   console.log(`  已配對 ${used.size} 個徽章的活動時間`);
 }
+// 套用 BadgeBase.de 行事曆的時間（每次重新配對；手動或 Drops 已有時間的不動）
+const bbCache = await loadBadgeBase(prev.badgebase);
+for (const b of merged) if (String(b.campaign?.source || "").startsWith("badgebase")) b.campaign = null;
+if (bbCache?.events?.length) {
+  const recent = Date.now() - 180 * 864e5; // 只處理半年內偵測到的新徽章
+  const near = ev => Math.abs(Date.parse(ev.start) - Date.now());
+  let n = 0;
+  for (const b of merged) {
+    if (b.removed_at || b.baseline || Date.parse(b.first_seen) < recent) continue;
+    if (manual[key(b.set_id, b.id)]?.start) continue;               // 手動填過時間 → 以手動為準
+    if (b.campaign?.start && b.campaign.source !== "manual") continue; // Drops 等其他來源已有時間
+    let best = null, bs = 0;
+    for (const ev of bbCache.events) {
+      const sc = bbScore(ev, b);
+      if (sc > bs || (sc && sc === bs && near(ev) < near(best))) { best = ev; bs = sc; }
+    }
+    if (!best) continue;
+    b.campaign = { start: best.start, ...(best.end ? { end: best.end } : {}), source: "badgebase", auto_title: best.summary, ...(best.url ? { auto_url: best.url } : {}) };
+    n++;
+  }
+  console.log(`  BadgeBase 補上 ${n} 個徽章的活動時間`);
+}
+
 // 手動資料最優先：data/campaigns.manual.json 以 "set_id/版本" 為 key（"_" 開頭的 key 是說明與 Overlay 設定，不是徽章）
 // type（sub／free／other）、column（Overlay 位置）、cmd（Overlay 指令欄）與 reviewed（已確認）是徽章本身的屬性，放在徽章上，不混進 campaign
 const CAMPAIGN_FIELDS = ["game", "start", "end", "minutes", "subs", "note", "note_extra", "site_note", "drop_id", "drop_src"]; // site_note：徽章圖鑑網的備註（Markdown，跟 Overlay 的 note／note_extra 分開）
@@ -272,7 +362,8 @@ for (const b of merged) {
   b.cmd = m?.cmd || null; // Overlay 指令欄文字
   b.reviewed = !!m?.reviewed;
   const camp = Object.fromEntries(CAMPAIGN_FIELDS.filter(f => m?.[f] != null && m[f] !== "").map(f => [f, m[f]]));
-  if (Object.keys(camp).length) b.campaign = { ...(b.campaign || {}), ...camp, source: b.campaign?.source === "drops" ? "drops+manual" : "manual" };
+  const src = b.campaign?.source;
+  if (Object.keys(camp).length) b.campaign = { ...(b.campaign || {}), ...camp, source: src === "drops" ? "drops+manual" : src === "badgebase" ? "badgebase+manual" : "manual" };
 }
 
 merged.sort((a, b) => (b.first_seen.localeCompare(a.first_seen)) || a.set_id.localeCompare(b.set_id) || Number(a.id) - Number(b.id));
@@ -292,9 +383,11 @@ if (firstRun) {
   if (startedNow.length && (await notifyDiscord(startedNow, "live"))) startedNow.forEach(markLive);
 }
 
-const out = { updated_at: now, count: merged.length, badges: merged };
-const before = JSON.stringify({ ...prev, updated_at: null });
-const after = JSON.stringify({ ...out, updated_at: null });
+const out = { updated_at: now, count: merged.length, badges: merged, ...(bbCache ? { badgebase: bbCache } : {}) };
+// 比對時不看更新時間與行事曆的抓取時間，內容真的有變才存檔
+const strip = o => JSON.stringify({ ...o, updated_at: null, badgebase: o.badgebase ? { ...o.badgebase, fetched_at: null } : null });
+const before = strip(prev);
+const after = strip(out);
 if (before === after) {
   console.log(`沒有變化（共 ${merged.length} 個徽章）`);
 } else {
