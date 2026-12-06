@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-06T19:43:20.300Z",
+ "updated_at": "2026-12-06T19:45:56.383Z",
  "count": 634,
  "badges": [
   {
@@ -104,7 +104,7 @@
    },
    "notified": {},
    "type": "free",
-   "column": "left",
+   "column": null,
    "cmd": "!D&D",
    "reviewed": true
   },
@@ -181,7 +181,7 @@
    },
    "notified": {},
    "type": null,
-   "column": "left",
+   "column": null,
    "cmd": "!MEGA",
    "reviewed": true
   },
@@ -431,7 +431,7 @@
    },
    "notified": {},
    "type": null,
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
@@ -459,7 +459,7 @@
    },
    "notified": {},
    "type": null,
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
@@ -487,7 +487,7 @@
    },
    "notified": {},
    "type": null,
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
@@ -515,7 +515,7 @@
    },
    "notified": {},
    "type": null,
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
@@ -543,7 +543,7 @@
    },
    "notified": {},
    "type": null,
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
@@ -571,7 +571,7 @@
    },
    "notified": {},
    "type": null,
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
@@ -599,7 +599,7 @@
    },
    "notified": {},
    "type": null,
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
@@ -1086,7 +1086,7 @@
    },
    "notified": {},
    "type": "free",
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
@@ -1113,7 +1113,7 @@
    },
    "notified": {},
    "type": null,
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
@@ -1140,7 +1140,7 @@
    },
    "notified": {},
    "type": null,
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
@@ -1196,7 +1196,7 @@
    },
    "notified": {},
    "type": null,
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
@@ -1361,7 +1361,7 @@
    },
    "notified": {},
    "type": null,
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
