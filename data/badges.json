@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-06T19:46:28.230Z",
+ "updated_at": "2026-12-06T19:57:36.689Z",
  "count": 634,
  "badges": [
   {
@@ -52,7 +52,7 @@
    },
    "notified": {},
    "type": "sub",
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
@@ -76,7 +76,7 @@
    },
    "notified": {},
    "type": "sub",
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
@@ -129,7 +129,7 @@
    },
    "notified": {},
    "type": "free",
-   "column": "left",
+   "column": null,
    "cmd": "!XENO",
    "reviewed": true
   },
