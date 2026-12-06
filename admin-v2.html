@@ -569,6 +569,8 @@ details.more summary{cursor:pointer;font-size:14px;font-weight:700}
         <span class="msg" id="sMsg" aria-live="polite"></span>
       </div>
       <p class="hint">設定只存在這個瀏覽器。在公用電腦上請取消「記住密碼」。</p>
+      <div class="row" style="margin-top:6px"><button class="btn" type="button" id="sNotify">發測試通知到 Discord</button><span class="msg" id="nMsg" aria-live="polite"></span></div>
+      <p class="hint" style="margin:0">用最新偵測到的徽章，照正式格式發「新徽章」與「活動開始」各一則，只會送到 Worker 的 <span class="mono">DISCORD_TEST_WEBHOOK_URL</span>（測試頻道），不會送到正式頻道。</p>
     </details>
 
     <details class="more">
@@ -1295,6 +1297,9 @@ async function doSave(auto){
   }
 }
 $("save").onclick=()=>doSave(false);
+$("sNotify").onclick=async()=>{const m=$("nMsg");m.className="msg";m.textContent="發送中…";$("sNotify").disabled=true;
+  try{const j=await callWorker("/test-notify");m.textContent=`已送出（${j.badge}）${j.translated?"":"；Worker 沒有綁 Workers AI，只有英文"}，到測試頻道看看`}
+  catch(e){m.className="msg bad";m.textContent=e.message}finally{$("sNotify").disabled=false}};
 /* 畫面重畫時順便更新存檔狀態；上次沒存完的修改（還留在這台電腦）會接著存 */
 function kickSave(){try{if(!saving&&!saveTimer&&BADGES.length)scheduleSave(3000)}catch(_){}}
 /* 離開頁面前：還有沒存到網站的修改就立刻送出，並提醒 */
