@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07T18:12:13.505Z",
+ "updated_at": "2026-12-07T18:12:39.877Z",
  "count": 637,
  "badges": [
   {
@@ -1087,8 +1087,7 @@
    "campaign": {
     "game": "Apex Legends",
     "start": "2026-12-08T18:00:00Z",
-    "note": "觀看分類為 Apex Legends 的實況主 30 分鐘獲得",
-    "note_extra": "This badge was earned by watching a streamer in the Apex Legends category for 30 minutes",
+    "end": "2026-12-19T05:59:00Z",
     "source": "manual"
    },
    "notified": {},
