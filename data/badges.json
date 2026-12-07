@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-06T22:55:41.993Z",
+ "updated_at": "2026-12-07T04:03:49.927Z",
  "count": 634,
  "badges": [
   {
@@ -2262,6 +2262,7 @@
    "removed_at": null,
    "campaign": null,
    "notified": {},
+   "description_zh": "此徽章是在遊戲發佈期間，在 007 First Light 分類的實況主頻道中訂閱或贈訂而獲得的！",
    "type": null,
    "column": null,
    "cmd": null,
@@ -2282,6 +2283,7 @@
    "removed_at": null,
    "campaign": null,
    "notified": {},
+   "description_zh": "慶祝擔任Twitch員工10周年！",
    "type": null,
    "column": null,
    "cmd": null,
@@ -2302,6 +2304,7 @@
    "removed_at": null,
    "campaign": null,
    "notified": {},
+   "description_zh": "慶祝擔任Twitch員工15周年！",
    "type": null,
    "column": null,
    "cmd": null,
@@ -2322,6 +2325,7 @@
    "removed_at": null,
    "campaign": null,
    "notified": {},
+   "description_zh": "1979年革命",
    "type": null,
    "column": null,
    "cmd": null,
@@ -2342,6 +2346,7 @@
    "removed_at": null,
    "campaign": null,
    "notified": {},
+   "description_zh": "此徽章是通過觀看 2026 年 BAFTA 遊戲大獎頒獎典禮獲得的！",
    "type": null,
    "column": null,
    "cmd": null,
@@ -14081,7 +14086,7 @@
   }
  ],
  "badgebase": {
-  "fetched_at": "2026-12-06T22:55:43.726Z",
+  "fetched_at": "2026-12-07T04:03:51.587Z",
   "events": [
    {
     "uid": "badge-28448476@badgebase.de",
