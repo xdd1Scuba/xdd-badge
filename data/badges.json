@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07T04:03:49.927Z",
+ "updated_at": "2026-12-07T12:02:26.704Z",
  "count": 634,
  "badges": [
   {
@@ -1232,12 +1232,10 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
-    "start": "2026-12-08T08:00:00.000Z",
-    "end": "2026-12-29T14:58:59.000Z",
-    "source": "badgebase+manual",
-    "auto_title": "🆓 Dragonwilds Prayer Icon",
-    "auto_url": "https://badgebase.de/b/28448475-dragonwilds-prayer-icon/",
-    "game": "RuneScape: Dragonwilds"
+    "game": "RuneScape: Dragonwilds",
+    "start": "2026-12-08T12:00:00Z",
+    "end": "2026-12-19T23:59:00Z",
+    "source": "manual"
    },
    "notified": {},
    "description_zh": "此徽章授予觀看符合資格的RuneScape: Dragonwilds實況的觀眾，該實況慶祝Luminance的上線，包含祈禱技能。",
@@ -14086,7 +14084,7 @@
   }
  ],
  "badgebase": {
-  "fetched_at": "2026-12-07T04:03:51.587Z",
+  "fetched_at": "2026-12-07T12:02:28.334Z",
   "events": [
    {
     "uid": "badge-28448476@badgebase.de",
