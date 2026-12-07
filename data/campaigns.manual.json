@@ -1103,7 +1103,8 @@
   },
   "the-cube/1": {
     "start": "2026-12-11T00:30:00Z",
-    "end": "2026-12-11T04:00:00Z"
+    "end": "2026-12-11T04:00:00Z",
+    "reviewed": true
   },
   "the-mox/1": {
     "game": "Cyberpunk 2077",
