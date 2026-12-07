@@ -1,7 +1,28 @@
 {
- "updated_at": "2026-12-07T16:49:10.650Z",
- "count": 636,
+ "updated_at": "2026-12-07T18:00:44.487Z",
+ "count": 637,
  "badges": [
+  {
+   "set_id": "the-cube",
+   "id": "1",
+   "title": "The CUBE",
+   "description": "This badge was earned by watching The Game Awards 2026!",
+   "click_action": null,
+   "click_url": null,
+   "image_url_1x": "https://static-cdn.jtvnw.net/badges/v1/3e58ff41-b1e5-4019-b87d-10ddf220b9b1/1",
+   "image_url_2x": "https://static-cdn.jtvnw.net/badges/v1/3e58ff41-b1e5-4019-b87d-10ddf220b9b1/2",
+   "image_url_4x": "https://static-cdn.jtvnw.net/badges/v1/3e58ff41-b1e5-4019-b87d-10ddf220b9b1/3",
+   "first_seen": "2026-12-07T18:00:44.487Z",
+   "baseline": false,
+   "removed_at": null,
+   "campaign": null,
+   "notified": {},
+   "description_zh": "此徽章是通過觀看The Game Awards 2026獲得的！",
+   "type": null,
+   "column": null,
+   "cmd": null,
+   "reviewed": false
+  },
   {
    "set_id": "arc-duck",
    "id": "1",
@@ -14136,7 +14157,7 @@
   }
  ],
  "badgebase": {
-  "fetched_at": "2026-12-07T16:47:57.773Z",
+  "fetched_at": "2026-12-07T18:00:46.619Z",
   "events": [
    {
     "uid": "badge-28448476@badgebase.de",
