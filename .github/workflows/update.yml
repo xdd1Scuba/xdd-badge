@@ -14,16 +14,18 @@ permissions:
   id-token: write
   deployments: read   # 改動：讀取 github-pages 的部署紀錄，用來找出卡住的部署
 
-concurrency:
-  group: update-badges
-  cancel-in-progress: false
-
+# 改動（2026-12-07）：抓資料＋存檔 和 部署 GitHub Pages 拆成兩個工作。
+# 網站、控制台、OBS 現在都由 Cloudflare Worker 直接讀 GitHub main，只要 badges.json 存進 main 就會更新；
+# Pages 部署卡住時不會再擋住下一輪抓資料（之前一個卡住的工作會讓後面的全部排隊）。
 jobs:
   update:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
+    timeout-minutes: 10   # 改動：最多跑 10 分鐘，卡住就自動結束，不會擋住下一輪
+    concurrency:
+      group: update-badges
+      cancel-in-progress: false
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -68,20 +70,34 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
+  # 部署到 GitHub Pages（舊網址 xdd1scuba.github.io 用；主網站 xddbadge.com 不靠這個）
+  pages:
+    needs: update
+    if: needs.update.outputs.changed == 'true' || github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: true   # 新的部署來了就取消還在等的舊部署
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
       - name: 準備網站檔案
-        if: steps.commit.outputs.changed == 'true' || github.event_name != 'schedule'
         run: |
           mkdir -p _site/data
           cp *.html _site/
           cp data/badges.json data/campaigns.manual.json _site/data/
 
       - uses: actions/upload-pages-artifact@v3
-        if: steps.commit.outputs.changed == 'true' || github.event_name != 'schedule'
         with:
           path: _site
 
       - id: deploy
-        if: steps.commit.outputs.changed == 'true' || github.event_name != 'schedule'
         continue-on-error: true   # 改動：失敗時先處理卡住的部署，再試一次
         uses: actions/deploy-pages@v4
 
