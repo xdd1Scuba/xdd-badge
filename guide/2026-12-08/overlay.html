@@ -6,8 +6,8 @@
 <!--
   OBS 瀏覽器來源：https://xddbadge.com/guide/2026-12-08/overlay.html
   寬 640、高 360（1920×1080 畫面的 1/3）。背景透明。
-  輪播：中文 10 秒 → 英文 10 秒 → 隱藏 20 秒（以時鐘對齊，重新整理也不會亂掉）。
-  網址參數（選用）：?zh=10&en=10&off=20 改秒數；?only=zh 或 ?only=en 固定一種語言不隱藏（排版用）。
+  輪播：中文 10 秒 ⇄ 英文 10 秒，一直顯示（以時鐘對齊，重新整理也不會亂掉）。
+  網址參數（選用）：?zh=10&en=10 改秒數；?off=20 每輪之後隱藏幾秒（預設 0＝不隱藏）；?only=zh 或 ?only=en 固定一種語言不隱藏（排版用）。
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@700;900&display=swap">
@@ -74,9 +74,9 @@ for(const L of ["zh","en"]){const x=TX[L];
     <div class="col" style="--c:var(--sub)"><div class="ch">${x.s}<i>${SUB.length}</i></div>${SUB.map(b=>item(b,x.sr(b))).join("")}</div>
   </div>
   <div class="ft"><span>${x.ft}</span><span>${x.site}</span></div>`}
-// 輪播：中文 → 英文 → 隱藏，依時鐘對齊
-const P=new URLSearchParams(location.search),num=(k,d)=>Math.max(0,+P.get(k)||d);
-const ZH=num("zh",10),EN=num("en",10),OFF=num("off",20),ONLY=P.get("only"),CYCLE=(ZH+EN+OFF)*1000;
+// 輪播：中文 → 英文（→ 隱藏 off 秒），依時鐘對齊
+const P=new URLSearchParams(location.search),num=(k,d)=>P.has(k)&&Number.isFinite(+P.get(k))?Math.max(0,+P.get(k)):d;
+const ZH=num("zh",10)||10,EN=num("en",10)||10,OFF=num("off",0),ONLY=P.get("only"),CYCLE=(ZH+EN+OFF)*1000;
 function tick(){let show=ONLY==="zh"||ONLY==="en"?ONLY:null;
   if(!show){const t=Date.now()%CYCLE;show=t<ZH*1000?"zh":t<(ZH+EN)*1000?"en":null}
   for(const L of ["zh","en"])document.getElementById(L).classList.toggle("on",L===show)}
