@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07T18:12:39.877Z",
+ "updated_at": "2026-12-07T18:13:02.712Z",
  "count": 637,
  "badges": [
   {
@@ -1119,7 +1119,7 @@
    "notified": {},
    "description_zh": "此徽章是通過在Apex Legends 分類中訂閱或贈訂實況主而獲得的",
    "type": null,
-   "column": "left",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
