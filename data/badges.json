@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07T18:00:44.487Z",
+ "updated_at": "2026-12-07T18:03:41.737Z",
  "count": 637,
  "badges": [
   {
@@ -15,13 +15,17 @@
    "first_seen": "2026-12-07T18:00:44.487Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "start": "2026-12-11T00:30:00Z",
+    "end": "2026-12-11T04:00:00Z",
+    "source": "manual"
+   },
    "notified": {},
    "description_zh": "此徽章是通過觀看The Game Awards 2026獲得的！",
    "type": null,
    "column": null,
    "cmd": null,
-   "reviewed": false
+   "reviewed": true
   },
   {
    "set_id": "arc-duck",
