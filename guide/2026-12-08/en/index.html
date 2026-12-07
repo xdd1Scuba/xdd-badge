@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Twitch Badges – Dec 8, 2026 | X_D_D__ Badge Index</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0f17;--panel:#121826;--card:#161d2b;--line:#252e42;--tile:#1f2738;--tileb:#2c3650;--fg:#eef1f7;--muted:#9ba5ba;--gold:#f2b84b;--free:#34d399;--sub:#a78bfa;--soon:#4ea1ff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+body{font-family:'Noto Sans TC','Noto Sans CJK TC',system-ui,sans-serif;color:var(--fg);padding:20px 16px 48px}
+a{color:inherit;text-decoration:none}
+.page{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+.top .links{display:flex;gap:8px}.top .brand{color:var(--muted)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;font-weight:700}
+.top a{color:var(--gold);border:1px solid #3a3320;border-radius:999px;padding:8px 16px}
+.top a:hover{background:rgba(242,184,75,.12)}
+.tiles{display:inline-flex;align-items:center;gap:3px;vertical-align:middle}
+.t{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:38px;padding:0 4px;background:var(--tile);border:1px solid var(--tileb);border-radius:6px;color:var(--gold);font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+.sep{font-style:normal;color:var(--gold);font-size:22px;font-weight:900;padding:0 2px}
+header{display:flex;flex-direction:column;gap:26px;padding:32px 36px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.hrow{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.kicker{font-size:14px;font-weight:700;letter-spacing:.22em;color:var(--gold)}
+h1{margin:8px 0 10px;font-size:clamp(34px,6vw,56px);font-weight:900;line-height:1.1}
+.lead{margin:0;font-size:18px;font-weight:500;color:var(--muted)}
+.stats{display:flex;gap:22px}
+.stat{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--muted)}
+.stat .t{height:44px;min-width:30px;font-size:28px}
+.games{display:flex;flex-wrap:wrap;gap:10px;padding-top:22px;border-top:1px solid var(--line)}
+.games span{padding:6px 14px;border-radius:999px;background:#1a2133;border:1px solid var(--line);font-size:15px;font-weight:700}
+.games .tz{margin-left:auto;background:rgba(242,184,75,.12);border-color:transparent;color:var(--gold);font-size:13px;letter-spacing:.06em}
+section{display:flex;flex-direction:column;gap:18px}
+.sh{display:flex;align-items:center;gap:14px}
+.sh .bar{width:5px;height:26px;border-radius:3px;background:var(--c)}
+.sh h2{margin:0;font-size:26px;font-weight:900}
+.sh .en{font-size:15px;font-weight:700;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.sh .line{flex:1;height:1px;background:var(--line)}
+.sh .n{font-size:22px;font-weight:900;color:var(--c)}
+.desc{margin:0;padding-left:19px;font-size:17px;line-height:1.6;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.card{display:flex;gap:20px;align-items:center;padding:22px 24px;background:var(--card);border:1px solid var(--line);border-radius:14px;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--c);transform:translateY(-2px)}
+.card.free{--c:var(--free)}.card.sub{--c:var(--sub)}
+.art{flex:none;width:112px;height:112px;border-radius:12px;background:#1d2536;display:flex;align-items:center;justify-content:center}
+.art img{width:90px;height:90px;object-fit:contain}
+.info{display:flex;flex-direction:column;gap:6px;min-width:0}
+.game{align-self:flex-start;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);font-size:13px;font-weight:700;letter-spacing:.04em}
+.name{font-size:23px;font-weight:900;line-height:1.2}
+.req{font-size:18px;font-weight:700;display:flex;align-items:center;gap:8px;margin-top:4px}
+.req .t{height:32px;min-width:22px;font-size:19px}
+.how{font-size:14px;color:var(--muted);line-height:1.5}
+.when{font-size:14px;font-weight:700;color:var(--gold)}
+.when em{font-style:normal;display:inline-block;min-width:38px;margin-right:6px;padding:1px 6px;border-radius:5px;background:rgba(242,184,75,.14);font-size:12px;text-align:center}
+.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+.mini{display:flex;align-items:center;gap:14px;padding:12px 16px;background:var(--panel);border:1px dashed #2f6db0;border-radius:12px}
+.mini:hover{border-color:var(--soon)}
+.mini img{flex:none;width:52px;height:52px;object-fit:contain}
+.mini div{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.mname{font-size:17px;font-weight:900}
+.mhow{font-size:14px;color:var(--muted)}
+.mday{flex:none;text-align:right;line-height:1.4;white-space:nowrap;font-size:15px;font-weight:900;color:var(--soon);padding:4px 10px;border-radius:8px;background:rgba(78,161,255,.12)}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer a{color:var(--gold)}
+@media (max-width:600px){header{padding:24px 20px}.grid,.minis,</style>
+</head>
+<body>
+<div class="page">
+<nav class="top"><span class="brand">X_D_D__ Badge Index · Guide</span><span class="links"><a href="../">繁體中文</a><a href="https://xddbadge.com/">← Badge Index</a></span></nav>
+<header>
+  <div class="hrow">
+    <div><span class="kicker">TWITCH · NEW BADGES · DEC 8, 2026</span><h1>New Badges Today · Dec 8</h1><p class="lead">7 global badges starting today — here's how to get each one</p></div>
+    <div class="stats"><div class="stat"><span class="tiles"><b class="t">0</b><b class="t">7</b></span><span>Starting</span></div><div class="stat"><span class="tiles"><b class="t">0</b><b class="t">3</b></span><span>Watch</span></div><div class="stat"><span class="tiles"><b class="t">0</b><b class="t">4</b></span><span>Sub</span></div></div>
+  </div>
+  <div class="games"><span>ARC Raiders</span><span>Apex Legends</span><span>RuneScape: Dragonwilds</span><span>Sea of Thieves</span><span class="tz">Times in UTC and PST (UTC−8)</span></div>
+</header>
+<section style="--c:var(--free)">
+  <div class="sh"><span class="bar"></span><h2>Watch to Unlock</h2><span class="en">Free</span><span class="line"></span><span class="n">3</span></div>
+  <p class="desc">Watch any streamer in the listed category for the required time. No purchase needed.</p>
+  <div class="grid"><a class="card free" href="https://xddbadge.com/#b-arc-logo-v1"><div class="art"><img src="https://static-cdn.jtvnw.net/badges/v1/27ebe6aa-19bd-4d53-bf1e-3e3f12d50f3e/3" alt="ARC Logo" loading="lazy"></div>
+  <div class="info"><span class="game">ARC Raiders</span><span class="name">ARC Logo</span><span class="req">Watch <span class="tiles"><b class="t">3</b><b class="t">0</b></span> min</span><span class="how">Watch any streamer in the ARC Raiders category</span><span class="when"><em>UTC</em>Tue Dec 8, 11:00 → Tue Jan 5, 10:59</span><span class="when"><em>PST</em>Tue Dec 8, 03:00 → Tue Jan 5, 02:59</span></div></a><a class="card free" href="https://xddbadge.com/#b-apex-sigil-v1"><div class="art"><img src="https://static-cdn.jtvnw.net/badges/v1/990f5027-ad94-473b-88d9-7c9dd74b8edd/3" alt="Apex Sigil" loading="lazy"></div>
+  <div class="info"><span class="game">Apex Legends</span><span class="name">Apex Sigil</span><span class="req">Watch <span class="tiles"><b class="t">3</b><b class="t">0</b></span> min</span><span class="how">Watch any streamer in the Apex Legends category</span><span class="when"><em>UTC</em>Tue Dec 8, 18:00 → Sat Dec 19, 05:59</span><span class="when"><em>PST</em>Tue Dec 8, 10:00 → Fri Dec 18, 21:59</span></div></a><a class="card free" href="https://xddbadge.com/#b-dragonwilds-prayer-icon-v1"><div class="art"><img src="https://static-cdn.jtvnw.net/badges/v1/ab888886-d15d-47d5-925a-69255dbc9fb4/3" alt="Dragonwilds Prayer Icon" loading="lazy"></div>
+  <div class="info"><span class="game">RuneScape: Dragonwilds</span><span class="name">Dragonwilds Prayer Icon</span><span class="req">Watch <span class="tiles"><b class="t">6</b><b class="t">0</b></span> min</span><span class="how">Watch an eligible RuneScape: Dragonwilds stream</span><span class="when"><em>UTC</em>Tue Dec 8, 12:00 → Sat Dec 19, 23:59</span><span class="when"><em>PST</em>Tue Dec 8, 04:00 → Sat Dec 19, 15:59</span></div></a></div>
+</section>
+<section style="--c:var(--sub)">
+  <div class="sh"><span class="bar"></span><h2>Subscribe or Gift</h2><span class="en">Paid</span><span class="line"></span><span class="n">4</span></div>
+  <p class="desc">Subscribe or gift subs to a live streamer in the listed category. Subs add up.</p>
+  <div class="grid"><a class="card sub" href="https://xddbadge.com/#b-arc-duck-v1"><div class="art"><img src="https://static-cdn.jtvnw.net/badges/v1/b8bfa57c-71ca-42d8-bad9-67f43285fb93/3" alt="ARC Duck" loading="lazy"></div>
+  <div class="info"><span class="game">ARC Raiders</span><span class="name">ARC Duck</span><span class="req"><span class="tiles"><b class="t">1</b></span> sub</span><span class="how">Subscribe or gift a sub to a streamer in the ARC Raiders category</span><span class="when"><em>UTC</em>Tue Dec 8, 11:00 → Tue Jan 5, 10:59</span><span class="when"><em>PST</em>Tue Dec 8, 03:00 → Tue Jan 5, 02:59</span></div></a><a class="card sub" href="https://xddbadge.com/#b-predator-icon-v1"><div class="art"><img src="https://static-cdn.jtvnw.net/badges/v1/e9ef330a-86fc-40fc-b171-a0773acb8f6c/3" alt="Predator Icon" loading="lazy"></div>
+  <div class="info"><span class="game">Apex Legends</span><span class="name">Predator Icon</span><span class="req"><span class="tiles"><b class="t">1</b></span> sub</span><span class="how">Subscribe or gift a sub to a streamer in the Apex Legends category</span><span class="when"><em>UTC</em>Tue Dec 8, 18:00 → Sat Dec 19, 05:59</span><span class="when"><em>PST</em>Tue Dec 8, 10:00 → Fri Dec 18, 21:59</span></div></a><a class="card sub" href="https://xddbadge.com/#b-festive-gift-v1"><div class="art"><img src="https://static-cdn.jtvnw.net/badges/v1/5b63e522-4e0b-4051-bf00-fdeaa7681d0c/3" alt="Festive Gift" loading="lazy"></div>
+  <div class="info"><span class="game">Sea of Thieves</span><span class="name">Festive Gift</span><span class="req"><span class="tiles"><b class="t">2</b></span> subs</span><span class="how">Subscribe or gift 2 subs in the Sea of Thieves category during the Festival of Giving</span><span class="when"><em>UTC</em>Tue Dec 8, 08:00 → Tue Dec 29, 14:58</span><span class="when"><em>PST</em>Tue Dec 8, 00:00 → Tue Dec 29, 06:58</span></div></a><a class="card sub" href="https://xddbadge.com/#b-festive-skull-v1"><div class="art"><img src="https://static-cdn.jtvnw.net/badges/v1/65dd8be5-ce43-4edb-b51e-6b2e4894746b/3" alt="Festive Skull" loading="lazy"></div>
+  <div class="info"><span class="game">Sea of Thieves</span><span class="name">Festive Skull</span><span class="req"><span class="tiles"><b class="t">3</b></span> subs</span><span class="how">Subscribe or gift 3 subs in the Sea of Thieves category during the Festival of Giving</span><span class="when"><em>UTC</em>Tue Dec 8, 08:00 → Tue Dec 29, 14:58</span><span class="when"><em>PST</em>Tue Dec 8, 00:00 → Tue Dec 29, 06:58</span></div></a></div>
+</section>
+<section style="--c:var(--soon)">
+  <div class="sh"><span class="bar"></span><h2>Coming Up</h2><span class="en">Soon</span><span class="line"></span><span class="n">4</span></div>
+  <p class="desc">Not started yet — save the date.</p>
+  <div class="minis"><a class="mini" href="https://xddbadge.com/#b-xenoflora-v1"><img src="https://static-cdn.jtvnw.net/badges/v1/e3e12ac0-d534-4f72-ac3c-b97bf10e075e/3" alt="" loading="lazy"><div><span class="mname">Xenoflora</span><span class="mhow">Warframe · watch 30 min</span></div><span class="mday">Dec 9</span></a><a class="mini" href="https://xddbadge.com/#b-brysko-v1"><img src="https://static-cdn.jtvnw.net/badges/v1/9d82910c-9391-42b5-b60b-de4f243e1c48/3" alt="" loading="lazy"><div><span class="mname">Brysko</span><span class="mhow">Warframe · 1 sub</span></div><span class="mday">Dec 9</span></a><a class="mini" href="https://xddbadge.com/#b-dnd-mimic-v1"><img src="https://static-cdn.jtvnw.net/badges/v1/f98071e7-39cd-40d0-9379-38af48edcb3b/3" alt="" loading="lazy"><div><span class="mname">D&D Mimic</span><span class="mhow">Dungeons & Dragons · 1 sub</span></div><span class="mday">Dec 9</span></a><a class="mini" href="https://xddbadge.com/#b-dnd-red-dragon-v1"><img src="https://static-cdn.jtvnw.net/badges/v1/8efc70c8-63d7-440a-924a-a0dd8324a0e0/3" alt="" loading="lazy"><div><span class="mname">D&D Red Dragon</span><span class="mhow">/dnd Wednesday DM stream · watch 30 min</span></div><span class="mday">Dec 10 02:30 UTC<br>Dec 9 18:30 PST</span></a></div>
+</section>
+<footer><span>Sources: Twitch API, Twitch Blog – Winter Drops Fest (Dec 4, 2026), BadgeBase.de</span><span>Latest info for every badge: <a href="https://xddbadge.com/">xddbadge.com</a></span></footer>
+</div>
+</body>
+</html>
