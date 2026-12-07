@@ -302,7 +302,7 @@ if(P.get("viewers")!=null) setViewers(P.get("viewers")); else { setViewers(null)
 /* ---------- 徽章 ---------- */
 function autoType(b){const c=b.campaign||{},d=b.description||""; // 與 overlay-v2.html、控制台相同
   if(c.subs)return "sub"; if(c.minutes)return "free";
-  if(/subscrib|gift|subbed/i.test(d))return "sub"; if(/purchas|ticket/i.test(d))return "other"; return "free"}
+  if(/subscrib|gift|\bsub(bed|bing|s)?\b/i.test(d))return "sub"; if(/purchas|ticket/i.test(d))return "other"; return "free"}
 let MANUAL={};
 const keyOf=b=>b.set_id+"/"+b.id;
 const typeOf=b=>MANUAL[keyOf(b)]?.type||autoType(b);

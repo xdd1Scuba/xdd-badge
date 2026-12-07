@@ -618,7 +618,7 @@ const COLOR_ZH={bg:"背景",panel:"面板",text:"文字",accent:"強調（倒數
 /* 類型自動判斷（與 overlay-v2.html 的 autoType 保持一致） */
 function autoType(b,c){c=c||{};const d=b.description||"";
   if(c.subs)return "sub"; if(c.minutes)return "free";
-  if(/subscrib|gift|subbed/i.test(d))return "sub";
+  if(/subscrib|gift|\bsub(bed|bing|s)?\b/i.test(d))return "sub";
   if(/purchas|ticket/i.test(d))return "other";
   return "free"}
 const TYPE_ZH={sub:"訂閱／贈訂",free:"免費",other:"其他"};

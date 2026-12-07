@@ -305,7 +305,7 @@ else { setViewers(null); loadChannel(); setInterval(loadChannel,60*1000); }
    sub＝訂閱／贈訂欄，free＝免費欄，other＝兩欄都不放（例如買票才有的徽章） */
 function autoType(b){const c=b.campaign||{},d=b.description||"";
   if(c.subs)return "sub"; if(c.minutes)return "free";
-  if(/subscrib|gift|subbed/i.test(d))return "sub";
+  if(/subscrib|gift|\bsub(bed|bing|s)?\b/i.test(d))return "sub";
   if(/purchas|ticket/i.test(d))return "other";
   return "free"}
 let MANUAL={};

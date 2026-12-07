@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>X_D_D__ 徽章圖鑑</title>
 <script>/* 舊網址（GitHub Pages）自動轉到新網域，保留語言參數與 #b-徽章 連結 */if(/\.github\.io$/i.test(location.hostname))location.replace("https://xddbadge.com/"+location.search+location.hash);</script>
+<script>/* 主題：預設深色，觀眾切換後記在 localStorage bdg-theme（dark／light）；在畫面出現前就套上，避免閃白 */try{document.documentElement.dataset.theme=localStorage.getItem("bdg-theme")==="light"?"light":"dark"}catch(_){document.documentElement.dataset.theme="dark"}</script>
 <link rel="canonical" href="https://xddbadge.com/">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Twitch 全域聊天徽章資料庫：資料直接來自 Twitch 官方 API，自動更新，時間以你的當地時區顯示。">
@@ -74,6 +75,14 @@ h1.name{font-family:var(--f-body);font-weight:700;font-size:clamp(26px,4vw,34px)
 @keyframes rec{0%,100%{opacity:1}50%{opacity:.25}}
 .langsel{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 4px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--muted)}
 .langsel select{border:0;background:transparent;height:38px;padding:0 6px;color:var(--fg);cursor:pointer}
+/* 下拉選單的選項用網站自己的底色與字色（避免深色模式下出現白底淺字） */
+.langsel select option{background:var(--surface);color:var(--fg)}
+:root[data-theme="light"]{color-scheme:light}
+.topr{display:flex;align-items:center;gap:8px}
+.themebtn{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--muted);cursor:pointer;padding:0}
+.themebtn:hover{color:var(--fg);border-color:var(--accent)}
+.themebtn .sun{display:none}:root[data-theme="dark"] .themebtn .sun{display:block}:root[data-theme="dark"] .themebtn .moon{display:none}
+:root[data-theme="light"] .bar.out .tg{color:#8a6400;background:rgba(255,190,0,.18);border-color:rgba(160,110,0,.55)}
 .metarow{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-top:-8px}
 .sub{color:var(--muted);margin:0;font-size:13px}
 .sync{display:inline-flex;align-items:center;gap:6px}
@@ -133,10 +142,30 @@ h1.name{font-family:var(--f-body);font-weight:700;font-size:clamp(26px,4vw,34px)
 .bar .rem{position:sticky;right:4px;margin-left:auto;flex:none;font-size:12px;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;white-space:nowrap;background:rgba(0,0,0,.3)}
 .bar.soon .rem{background:color-mix(in srgb,var(--sb) 25%,transparent)}
 .bar.ended .rem{background:transparent;color:var(--muted)}
+/* 類型標籤（訂閱／免費）與篩選列 */
+.bar .ty{flex:none;font-size:11px;line-height:1;padding:.3em .6em;border-radius:999px;white-space:nowrap;font-weight:700;letter-spacing:.04em;
+  color:var(--tc);background:rgba(10,6,24,.45);border:1px solid color-mix(in srgb,var(--tc) 65%,transparent)}
+.bar .ty.sub{--tc:#d6c2ff}.bar .ty.free{--tc:#5be3a8}
+.bar.soon .ty,.bar.ended .ty,.bar.out .ty{background:color-mix(in srgb,var(--tc) 14%,transparent)}
+.bar.soon .ty.sub,.bar.ended .ty.sub,.bar.out .ty.sub{--tc:#b18cff}
+:root[data-theme="light"] .bar.soon .ty.sub,:root[data-theme="light"] .bar.out .ty.sub{--tc:#7434e6}
+:root[data-theme="light"] .bar.soon .ty.free,:root[data-theme="light"] .bar.out .ty.free{--tc:#0f8a5f}
+.bar.live .rem.end,.bar.out.live .rem.end{background:#e5313f;color:#fff}
+.tl-flt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+.ftag{height:32px;padding:0 14px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:700;white-space:nowrap;
+  color:var(--tc);background:color-mix(in srgb,var(--tc) 10%,transparent);border:1px solid color-mix(in srgb,var(--tc) 45%,transparent);opacity:.7}
+.ftag:hover{opacity:1}
+.ftag[aria-pressed="true"]{opacity:1;background:color-mix(in srgb,var(--tc) 24%,transparent);border-color:var(--tc);box-shadow:0 0 0 1px var(--tc) inset}
+.ftag[aria-pressed="true"]::before{content:"✓ "}
+:root[data-theme="light"] .ftag{opacity:.85}
+:root[data-theme="light"] .ftag[data-f="new"]{--tc:#9a6b00!important}:root[data-theme="light"] .ftag[data-f="ending"]{--tc:#c62a38!important}
+:root[data-theme="light"] .ftag[data-f="sub"]{--tc:#7434e6!important}:root[data-theme="light"] .ftag[data-f="free"]{--tc:#0f8a5f!important}
+.fsep{width:1px;height:20px;background:var(--line);margin:0 4px}
+.fclear{height:32px;padding:0 10px;border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:13px;text-decoration:underline}
 .bar.out{overflow:visible}
 .bar.out .outer{position:absolute;left:calc(100% + 8px);top:0;bottom:0;display:flex;align-items:center;gap:8px;white-space:nowrap;color:var(--fg)}
 .bar.out .hd{position:static}.bar.out .rem{position:static;margin:0}
-.bar.out.live .rem{background:#7a45f0;color:#fff}
+.bar.out.live .rem:not(.end){background:#7a45f0;color:#fff}
 .now-line{position:absolute;top:0;bottom:0;width:2px;background:var(--now);z-index:4;pointer-events:none}
 .now-line::before{content:"";position:absolute;top:-1px;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--now)}
 .now-line span{position:absolute;top:-2px;left:8px;font-size:11px;font-weight:700;color:var(--now);font-family:var(--f-mono);white-space:nowrap;background:var(--sunk);padding:0 4px;border-radius:4px}
@@ -254,7 +283,13 @@ footer a{color:var(--accent)}
         <div class="bsub"><span class="bt" data-i18n="brand">徽章圖鑑</span><span class="viewers off" id="viewers"><i></i><b id="vc">—</b></span></div>
       </div>
     </a>
-    <label class="langsel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><select id="langSel" data-i18n-aria="lang"></select></label>
+    <div class="topr">
+      <label class="langsel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><select id="langSel" data-i18n-aria="lang"></select></label>
+      <button type="button" class="themebtn" id="themeBtn" data-i18n-aria="theme" data-i18n-title="theme">
+        <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
   </header>
   <div class="metarow">
     <p class="sub"><span class="sync" id="sync"><i></i><span id="syncTxt" data-i18n="loading">讀取中…</span></span></p>
@@ -282,6 +317,15 @@ footer a{color:var(--accent)}
       </div>
     </div>
     <div class="legend" style="margin-block:12px"><span data-i18n="hint">滑鼠移到長條上看開始與結束時間，點擊看詳細</span></div>
+    <!-- 時間軸篩選（可複選）：新徽章／即將結束 之間是「或」，訂閱／免費 之間是「或」，兩組之間是「且」 -->
+    <div class="tl-flt" id="tlFlt" role="group" data-i18n-aria="fltA">
+      <button type="button" class="ftag" data-f="new" aria-pressed="false" style="--tc:#ffd23f" data-i18n="newB">新徽章</button>
+      <button type="button" class="ftag" data-f="ending" aria-pressed="false" style="--tc:#ff5d6c" data-i18n="tagEnd">即將結束</button>
+      <span class="fsep"></span>
+      <button type="button" class="ftag" data-f="sub" aria-pressed="false" style="--tc:#b18cff" data-i18n="tagSub">訂閱</button>
+      <button type="button" class="ftag" data-f="free" aria-pressed="false" style="--tc:#3ad39a" data-i18n="tagFree">免費</button>
+      <button type="button" class="fclear" id="tlFltClear" hidden data-i18n="fltClear">清除</button>
+    </div>
     <div class="tl-scroll" id="tlScroll"><div class="tl" id="tl"></div></div>
   </section>
 
@@ -341,7 +385,7 @@ let lastUpdated=null;
 const LANGS=[["zh-Hant","繁體中文","zh-TW"],["zh-Hans","简体中文","zh-CN"],["en","English","en-US"],["ja","日本語","ja-JP"],["ko","한국어","ko-KR"],["es","Español","es-ES"]];
 const I18N={
 "zh-Hant":{title:"X_D_D__ 徽章圖鑑",desc:"Twitch 全域聊天徽章資料庫：資料直接來自 Twitch 官方 API，自動更新，時間以你的當地時區顯示。",
-  brand:"徽章圖鑑",offline:"離線",toChannel:"前往 X_D_D__ 的 Twitch 頻道",lang:"語言",
+  tagSub:"訂閱",tagFree:"免費",tagEnd:"即將結束",fltA:"篩選",fltClear:"清除",tlNone:"沒有符合篩選條件的徽章。",theme:"切換深色／淺色",brand:"徽章圖鑑",offline:"離線",toChannel:"前往 X_D_D__ 的 Twitch 頻道",lang:"語言",
   loading:"讀取中…",syncAgo:"每分鐘檢查 Twitch・最後一次有變動是 {ago}",syncOk:"已連線",syncFail:"無法讀取資料",
   stTotal:"全域徽章",stLive:"現在可取得",stNew:"近 30 天新增",tabTl:"時間軸",tabAll:"所有徽章",
   tz:"時間以你的時區顯示：",prev:"‹ 前一週",today:"今天",next:"下一週 ›",prevA:"往前 7 天",nextA:"往後 7 天",
@@ -361,7 +405,7 @@ const I18N={
   src:"活動資料",srcDrops:"Twitch Drops（自動）",srcManual:"手動整理",srcBoth:"Twitch Drops＋手動修正",srcBB:"BadgeBase.de（自動）",link:"官方連結",
   openDrop:"打開這個掉寶活動",openDrops:"打開 Twitch Drops",copy:"複製連結",copied:"已複製",newTag:"NEW"},
 "zh-Hans":{title:"X_D_D__ 徽章图鉴",desc:"Twitch 全局聊天徽章数据库：数据直接来自 Twitch 官方 API，自动更新，时间以你的当地时区显示。",
-  brand:"徽章图鉴",offline:"离线",toChannel:"前往 X_D_D__ 的 Twitch 频道",lang:"语言",
+  tagSub:"订阅",tagFree:"免费",tagEnd:"即将结束",fltA:"筛选",fltClear:"清除",tlNone:"没有符合筛选条件的徽章。",theme:"切换深色／浅色",brand:"徽章图鉴",offline:"离线",toChannel:"前往 X_D_D__ 的 Twitch 频道",lang:"语言",
   loading:"读取中…",syncAgo:"每分钟检查 Twitch・最后一次有变动是 {ago}",syncOk:"已连接",syncFail:"无法读取数据",
   stTotal:"全局徽章",stLive:"现在可获得",stNew:"近 30 天新增",tabTl:"时间轴",tabAll:"所有徽章",
   tz:"时间以你的时区显示：",prev:"‹ 上一周",today:"今天",next:"下一周 ›",prevA:"往前 7 天",nextA:"往后 7 天",
@@ -381,7 +425,7 @@ const I18N={
   src:"活动数据",srcDrops:"Twitch Drops（自动）",srcManual:"手动整理",srcBoth:"Twitch Drops＋手动修正",srcBB:"BadgeBase.de（自动）",link:"官方链接",
   openDrop:"打开这个掉宝活动",openDrops:"打开 Twitch Drops",copy:"复制链接",copied:"已复制",newTag:"NEW"},
 "en":{title:"X_D_D__ Badge Index",desc:"Every Twitch global chat badge, straight from the official Twitch API, updated automatically and shown in your local time.",
-  brand:"Badge Index",offline:"Offline",toChannel:"Go to X_D_D__ on Twitch",lang:"Language",
+  tagSub:"Sub",tagFree:"Free",tagEnd:"Ending soon",fltA:"Filter",fltClear:"Clear",tlNone:"No badges match these filters.",theme:"Toggle dark / light",brand:"Badge Index",offline:"Offline",toChannel:"Go to X_D_D__ on Twitch",lang:"Language",
   loading:"Loading…",syncAgo:"Checks Twitch every minute · last change {ago}",syncOk:"Connected",syncFail:"Couldn't load data",
   stTotal:"Global badges",stLive:"Available now",stNew:"New in 30 days",tabTl:"Timeline",tabAll:"All badges",
   tz:"Times shown in your time zone: ",prev:"‹ Previous week",today:"Today",next:"Next week ›",prevA:"Back 7 days",nextA:"Forward 7 days",
@@ -401,7 +445,7 @@ const I18N={
   src:"Event data",srcDrops:"Twitch Drops (automatic)",srcManual:"Added manually",srcBoth:"Twitch Drops + manual fixes",srcBB:"BadgeBase.de (automatic)",link:"Official link",
   openDrop:"Open this Drops campaign",openDrops:"Open Twitch Drops",copy:"Copy link",copied:"Copied",newTag:"NEW"},
 "ja":{title:"X_D_D__ バッジ図鑑",desc:"Twitch のグローバルチャットバッジをすべて収録。公式 API から自動更新し、時刻はあなたのタイムゾーンで表示します。",
-  brand:"バッジ図鑑",offline:"オフライン",toChannel:"X_D_D__ の Twitch チャンネルへ",lang:"言語",
+  tagSub:"サブスク",tagFree:"無料",tagEnd:"まもなく終了",fltA:"絞り込み",fltClear:"クリア",tlNone:"条件に合うバッジはありません。",theme:"ダーク／ライト切り替え",brand:"バッジ図鑑",offline:"オフライン",toChannel:"X_D_D__ の Twitch チャンネルへ",lang:"言語",
   loading:"読み込み中…",syncAgo:"毎分 Twitch を確認・最終更新 {ago}",syncOk:"接続済み",syncFail:"データを読み込めません",
   stTotal:"グローバルバッジ",stLive:"現在入手可能",stNew:"30 日以内に追加",tabTl:"タイムライン",tabAll:"すべてのバッジ",
   tz:"時刻はあなたのタイムゾーンで表示：",prev:"‹ 前の週",today:"今日",next:"次の週 ›",prevA:"7 日前へ",nextA:"7 日後へ",
@@ -421,7 +465,7 @@ const I18N={
   src:"イベント情報",srcDrops:"Twitch Drops（自動）",srcManual:"手動",srcBoth:"Twitch Drops＋手動修正",srcBB:"BadgeBase.de（自動）",link:"公式リンク",
   openDrop:"このドロップを開く",openDrops:"Twitch Drops を開く",copy:"リンクをコピー",copied:"コピーしました",newTag:"NEW"},
 "ko":{title:"X_D_D__ 배지 도감",desc:"Twitch 전체 채팅 배지 데이터베이스. 공식 API에서 자동으로 업데이트되며 시간은 현지 시간대로 표시됩니다.",
-  brand:"배지 도감",offline:"오프라인",toChannel:"X_D_D__ Twitch 채널로 이동",lang:"언어",
+  tagSub:"구독",tagFree:"무료",tagEnd:"곧 종료",fltA:"필터",fltClear:"초기화",tlNone:"조건에 맞는 배지가 없습니다.",theme:"다크/라이트 전환",brand:"배지 도감",offline:"오프라인",toChannel:"X_D_D__ Twitch 채널로 이동",lang:"언어",
   loading:"불러오는 중…",syncAgo:"매분 Twitch 확인 · 마지막 변경 {ago}",syncOk:"연결됨",syncFail:"데이터를 불러올 수 없음",
   stTotal:"전체 배지",stLive:"지금 획득 가능",stNew:"최근 30일 추가",tabTl:"타임라인",tabAll:"모든 배지",
   tz:"시간은 내 시간대로 표시: ",prev:"‹ 이전 주",today:"오늘",next:"다음 주 ›",prevA:"7일 전으로",nextA:"7일 후로",
@@ -441,7 +485,7 @@ const I18N={
   src:"이벤트 정보",srcDrops:"Twitch Drops(자동)",srcManual:"수동 정리",srcBoth:"Twitch Drops + 수동 수정",srcBB:"BadgeBase.de(자동)",link:"공식 링크",
   openDrop:"이 드롭 캠페인 열기",openDrops:"Twitch Drops 열기",copy:"링크 복사",copied:"복사됨",newTag:"NEW"},
 "es":{title:"X_D_D__ Guía de insignias",desc:"Todas las insignias globales de chat de Twitch, directamente de la API oficial, actualizadas automáticamente y en tu hora local.",
-  brand:"Guía de insignias",offline:"Desconectado",toChannel:"Ir al canal de X_D_D__ en Twitch",lang:"Idioma",
+  tagSub:"Suscripción",tagFree:"Gratis",tagEnd:"Termina pronto",fltA:"Filtrar",fltClear:"Borrar",tlNone:"Ninguna insignia coincide con los filtros.",theme:"Cambiar oscuro / claro",brand:"Guía de insignias",offline:"Desconectado",toChannel:"Ir al canal de X_D_D__ en Twitch",lang:"Idioma",
   loading:"Cargando…",syncAgo:"Revisa Twitch cada minuto · último cambio {ago}",syncOk:"Conectado",syncFail:"No se pudieron cargar los datos",
   stTotal:"Insignias globales",stLive:"Disponibles ahora",stNew:"Nuevas en 30 días",tabTl:"Cronología",tabAll:"Todas las insignias",
   tz:"Horas en tu zona horaria: ",prev:"‹ Semana anterior",today:"Hoy",next:"Semana siguiente ›",prevA:"7 días atrás",nextA:"7 días adelante",
@@ -569,12 +613,19 @@ function md(src){
 const TW_CHANNEL="x_d_d__";
 (function embedTwitch(){
   const host=location.hostname; if(!host) return;
-  const dark=document.documentElement.dataset.theme==="dark"||(document.documentElement.dataset.theme!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);
   const parents=[host,...(host.startsWith("www.")?[host.slice(4)]:["www."+host])].map(h=>"parent="+encodeURIComponent(h)).join("&");
   const mk=(id,src,title)=>{const f=document.createElement("iframe");f.src=src;f.title=title;f.allowFullscreen=true;f.setAttribute("allow","autoplay; fullscreen");document.getElementById(id).appendChild(f)};
   mk("sidePlayer",`https://player.twitch.tv/?channel=${TW_CHANNEL}&${parents}&autoplay=false&muted=false`,"X_D_D__ Twitch");
-  mk("sideChat",`https://www.twitch.tv/embed/${TW_CHANNEL}/chat?${parents}${dark?"&darkpopout":""}`,"X_D_D__ Twitch Chat");
+  const chatSrc=()=>`https://www.twitch.tv/embed/${TW_CHANNEL}/chat?${parents}${document.documentElement.dataset.theme==="dark"?"&darkpopout":""}`;
+  mk("sideChat",chatSrc(),"X_D_D__ Twitch Chat");
+  window.chatTheme=()=>{const f=document.querySelector("#sideChat iframe");if(f)f.src=chatSrc()};
 })();
+/* 深色／淺色切換（右上角語言旁邊的按鈕） */
+document.getElementById("themeBtn").onclick=()=>{
+  const t=document.documentElement.dataset.theme==="dark"?"light":"dark";
+  document.documentElement.dataset.theme=t;try{localStorage.setItem("bdg-theme",t)}catch(_){}
+  window.chatTheme?.();
+};
 
 /* ---------- 頻道狀態（頭貼、直播中、觀眾數） ---------- */
 let VIEWERS=null;
@@ -635,6 +686,28 @@ function renderAll(){
 let tlStart=startOfDay(now()-3*DAY); const TL_DAYS=35;
 function startOfDay(ms){const d=new Date(ms);d.setHours(0,0,0,0);return d.getTime()}
 function addDays(ms,n){const d=new Date(ms);d.setDate(d.getDate()+n);return d.getTime()}
+/* 徽章類型：控制台有設定 type 就用設定，沒有就自動判斷（與 overlay-v2／game-overlay／admin-v2 的 autoType 一致） */
+function autoType(b){const c=b.campaign||{},d=b.description||"";
+  if(c.subs)return "sub"; if(c.minutes)return "free";
+  if(/subscrib|gift|\bsub(bed|bing|s)?\b/i.test(d))return "sub";
+  if(/purchas|ticket/i.test(d))return "other";
+  return "free"}
+const typeOf=b=>b.type||autoType(b);
+const ENDING_WINDOW=3*DAY;
+/* 時間軸篩選：記在瀏覽器 bdg-tlf */
+let TLF=new Set();try{TLF=new Set(JSON.parse(localStorage.getItem("bdg-tlf")||"[]"))}catch(_){}
+function tlPass(b,s,e){if(!TLF.size)return true;const n=now(),st=status(b).k;
+  const A=["new","ending"].filter(x=>TLF.has(x)), B=["sub","free"].filter(x=>TLF.has(x));
+  const okA=!A.length||(A.includes("new")&&st==="live"&&n-s<NEW_WINDOW)||(A.includes("ending")&&st==="live"&&e&&e-n<ENDING_WINDOW);
+  const okB=!B.length||B.includes(typeOf(b));
+  return okA&&okB}
+function syncFlt(){document.querySelectorAll("#tlFlt .ftag").forEach(x=>x.setAttribute("aria-pressed",TLF.has(x.dataset.f)));document.getElementById("tlFltClear").hidden=!TLF.size}
+document.getElementById("tlFlt").addEventListener("click",ev=>{const x=ev.target.closest(".ftag");
+  if(x){TLF.has(x.dataset.f)?TLF.delete(x.dataset.f):TLF.add(x.dataset.f)} else if(ev.target.id==="tlFltClear") TLF.clear(); else return;
+  try{localStorage.setItem("bdg-tlf",JSON.stringify([...TLF]))}catch(_){}
+  syncFlt(); if(DB.badges.length)renderTimeline()});
+syncFlt();
+
 function renderTimeline(){
   const tl=document.getElementById("tl"), dw=parseFloat(getComputedStyle(tl).getPropertyValue("--dw"))||150;
   const days=[...Array(TL_DAYS)].map((_,i)=>addDays(tlStart,i));
@@ -646,7 +719,7 @@ function renderTimeline(){
   };
   const items=DB.badges.filter(b=>b.campaign?.start&&!b.removed_at)
     .map(b=>({b,s:t(b.campaign.start),e:b.campaign.end?t(b.campaign.end):null}))
-    .filter(x=>x.s<rangeEnd&&(x.e===null||x.e>tlStart))
+    .filter(x=>x.s<rangeEnd&&(x.e===null||x.e>tlStart)&&tlPass(x.b,x.s,x.e))
     // 排序：現在可取得（越快結束越上面，沒有結束時間的放最後）→ 尚未開始（越快開始越上面）→ 已結束（最近結束的在上）
     .sort((a,b)=>{const g=x=>({live:0,soon:1}[status(x.b).k]??2), ga=g(a), gb=g(b);
       if(ga!==gb) return ga-gb;
@@ -658,17 +731,18 @@ function renderTimeline(){
   const W=TL_DAYS*dw;
   let html=`<div class="tl-days" style="width:${W}px">${days.map(d=>{const dt=new Date(d);return `<div class="tl-day${d===todayMs?" today":""}"><div class="wd">${esc(wdFmt.format(dt))}</div><div class="dt">${esc(mdFmt.format(dt))}</div></div>`}).join("")}</div>`;
   html+=`<div class="tl-body" style="width:${W}px"><div class="tl-grid">${days.map(d=>{const w=new Date(d).getDay();return `<div class="${w===0||w===6?"wkend":""}"></div>`}).join("")}</div>`;
-  if(!lanes.length) html+=`<div class="tl-empty">${esc(T("tlEmpty"))}</div>`;
+  if(!lanes.length) html+=`<div class="tl-empty">${esc(T(TLF.size?"tlNone":"tlEmpty"))}</div>`;
   for(const L of lanes){
     html+=`<div class="lane">`+L.items.map(({b,s,e})=>{
       const x1=s<tlStart?0:px(s), x2=e===null||e>=rangeEnd?W:px(e);
       const st=status(b).k;
       const rem=remShort(s,e), fresh=st==="live"&&now()-s<NEW_WINDOW;
       // 長條太短放不下標題時，標題和剩餘時間改放在長條右邊（右邊沒空間就照樣放裡面）
-      const need=48+b.title.length*7.5+(fresh?64:0)+(rem?rem.length*8+24:0), out=x2-x1<need&&x2+need<W;
+      const ty=typeOf(b), tyTxt=ty==="sub"?T("tagSub"):ty==="free"?T("tagFree"):"", ending=st==="live"&&e&&e-now()<ENDING_WINDOW;
+      const need=48+b.title.length*7.5+(fresh?64:0)+(tyTxt?tyTxt.length*9+28:0)+(rem?rem.length*8+24:0), out=x2-x1<need&&x2+need<W;
       const cls=["bar",st,s<tlStart?"cut-l":"",e!==null&&e>=rangeEnd?"cut-r":"",e===null?"open-end":"",out?"out":""].join(" ");
       return `<button class="${cls}" style="left:${x1}px;width:${Math.max(30,x2-x1)}px" data-k="${esc(keyOf(b))}" aria-label="${esc(b.title)}, ${esc(full(b.campaign.start))} – ${esc(b.campaign.end?full(b.campaign.end):T("tba"))}">
-        ${out?`<span class="outer">`:""}<span class="hd"><span class="ic"><img src="${esc(b.image_url_2x)}" alt="" onerror="${fb(b)}"></span><span class="lb">${esc(b.title)}</span>${fresh?`<span class="tg">${esc(T("newB"))}</span>`:""}</span>${rem?`<span class="rem">${esc(rem)}</span>`:""}${out?`</span>`:""}</button>`;
+        ${out?`<span class="outer">`:""}<span class="hd"><span class="ic"><img src="${esc(b.image_url_2x)}" alt="" onerror="${fb(b)}"></span><span class="lb">${esc(b.title)}</span>${fresh?`<span class="tg">${esc(T("newB"))}</span>`:""}${tyTxt?`<span class="ty ${ty}">${esc(tyTxt)}</span>`:""}</span>${rem?`<span class="rem${ending?" end":""}">${esc(rem)}</span>`:""}${out?`</span>`:""}</button>`;
     }).join("")+`</div>`;
   }
   const n=now();
