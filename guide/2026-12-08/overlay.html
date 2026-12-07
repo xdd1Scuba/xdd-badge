@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>12/8 徽章懶人包 · OBS 小卡</title>
+<!--
+  OBS 瀏覽器來源：https://xddbadge.com/guide/2026-12-08/overlay.html
+  寬 640、高 360（1920×1080 畫面的 1/3）。背景透明。
+  輪播：中文 10 秒 → 英文 10 秒 → 隱藏 20 秒（以時鐘對齊，重新整理也不會亂掉）。
+  網址參數（選用）：?zh=10&en=10&off=20 改秒數；?only=zh 或 ?only=en 固定一種語言不隱藏（排版用）。
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@700;900&display=swap">
+<style>
+/* 顏色沿用 overlay-v2 的預設；指令用粉紅強調 */
+:root{--panel:#121822;--line:#2a3344;--text:#f2ead8;--muted:#a9b0bf;--accent:#ffb547;--free:#5ce0a8;--sub:#b79cff;--cmd:#ff5fa2;
+  --f:'Noto Sans TC','Noto Sans CJK TC','Microsoft JhengHei',sans-serif}
+html,body{margin:0;width:640px;height:360px;overflow:hidden;background:transparent}
+body{font-family:var(--f);font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+.card{position:absolute;inset:0;box-sizing:border-box;padding:16px 18px 14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateY(14px) scale(.98);transition:opacity .6s ease,transform .6s ease}
+.card.on{opacity:1;transform:none}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ttl{display:flex;flex-direction:column;gap:2px;min-width:0}
+.kick{font-size:12px;letter-spacing:.2em;color:var(--accent)}
+.h{font-size:26px;font-weight:900;line-height:1.1;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.h::before{content:"";width:4px;height:24px;border-radius:2px;background:var(--accent)}
+.cmd{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px}
+.cmd b{font-size:30px;font-weight:900;line-height:1;padding:6px 14px 8px;border-radius:10px;background:var(--cmd);color:#1a0a12;letter-spacing:.02em;box-shadow:0 0 0 3px rgba(255,95,162,.25)}
+.cmd span{font-size:11px;color:var(--cmd);letter-spacing:.06em}
+.cols{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:14px;min-height:0}
+.col{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ch{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--c);border-bottom:1px solid var(--line);padding-bottom:4px}
+.ch i{font-style:normal;margin-left:auto;font-size:13px;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 18%,transparent)}
+.it{display:flex;align-items:center;gap:9px;min-width:0;height:44px}
+.it img{flex:none;width:38px;height:38px;object-fit:contain}
+.it div{display:flex;flex-direction:column;min-width:0}
+.nm{font-size:16px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rq{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rq b{color:var(--c)}
+.ft{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.ft em{font-style:normal;color:var(--cmd)}
+</style>
+</head>
+<body>
+<div class="card" id="zh" lang="zh-Hant"></div>
+<div class="card" id="en" lang="en"></div>
+<script>
+const IMG=id=>`https://static-cdn.jtvnw.net/badges/v1/${id}/3`;
+// 徽章資料（與懶人包頁面相同）
+const WATCH=[
+  {n:"ARC Logo",img:"27ebe6aa-19bd-4d53-bf1e-3e3f12d50f3e",g:"ARC Raiders",m:30},
+  {n:"Apex Sigil",img:"990f5027-ad94-473b-88d9-7c9dd74b8edd",g:"Apex Legends",m:30},
+  {n:"Dragonwilds Prayer Icon",img:"ab888886-d15d-47d5-925a-69255dbc9fb4",g:"RS: Dragonwilds",m:60}];
+const SUB=[
+  {n:"ARC Duck",img:"b8bfa57c-71ca-42d8-bad9-67f43285fb93",g:"ARC Raiders",s:1},
+  {n:"Predator Icon",img:"e9ef330a-86fc-40fc-b171-a0773acb8f6c",g:"Apex Legends",s:1},
+  {n:"Festive Gift",img:"5b63e522-4e0b-4051-bf00-fdeaa7681d0c",g:"Sea of Thieves",s:2},
+  {n:"Festive Skull",img:"65dd8be5-ce43-4edb-b51e-6b2e4894746b",g:"Sea of Thieves",s:3}];
+const TX={
+  zh:{kick:"TWITCH · 12/8 新徽章",h:"今日新徽章 7 枚",cmd:"聊天室輸入",w:"看實況就能拿",s:"訂閱／贈訂",
+      wr:b=>`${b.g}・看 <b>${b.m}</b> 分鐘`,sr:b=>`${b.g}・訂閱 <b>${b.s}</b> 次`,
+      ft:`輸入 <em>!1208</em> 取得完整懶人包網址`,site:"xddbadge.com"},
+  en:{kick:"TWITCH · DEC 8 NEW BADGES",h:"7 New Badges Today",cmd:"TYPE IN CHAT",w:"Watch to unlock",s:"Subscribe / Gift",
+      wr:b=>`${b.g} · watch <b>${b.m}</b> min`,sr:b=>`${b.g} · <b>${b.s}</b> sub${b.s>1?"s":""}`,
+      ft:`Type <em>!1208</em> for the full guide link`,site:"xddbadge.com"}};
+const item=(b,r)=>`<div class="it"><img src="${IMG(b.img)}" alt=""><div><span class="nm">${b.n}</span><span class="rq">${r}</span></div></div>`;
+for(const L of ["zh","en"]){const x=TX[L];
+  document.getElementById(L).innerHTML=`
+  <div class="hd"><div class="ttl"><span class="kick">${x.kick}</span><span class="h">${x.h}</span></div>
+    <div class="cmd"><b>!1208</b><span>${x.cmd}</span></div></div>
+  <div class="cols">
+    <div class="col" style="--c:var(--free)"><div class="ch">${x.w}<i>${WATCH.length}</i></div>${WATCH.map(b=>item(b,x.wr(b))).join("")}</div>
+    <div class="col" style="--c:var(--sub)"><div class="ch">${x.s}<i>${SUB.length}</i></div>${SUB.map(b=>item(b,x.sr(b))).join("")}</div>
+  </div>
+  <div class="ft"><span>${x.ft}</span><span>${x.site}</span></div>`}
+// 輪播：中文 → 英文 → 隱藏，依時鐘對齊
+const P=new URLSearchParams(location.search),num=(k,d)=>Math.max(0,+P.get(k)||d);
+const ZH=num("zh",10),EN=num("en",10),OFF=num("off",20),ONLY=P.get("only"),CYCLE=(ZH+EN+OFF)*1000;
+function tick(){let show=ONLY==="zh"||ONLY==="en"?ONLY:null;
+  if(!show){const t=Date.now()%CYCLE;show=t<ZH*1000?"zh":t<(ZH+EN)*1000?"en":null}
+  for(const L of ["zh","en"])document.getElementById(L).classList.toggle("on",L===show)}
+tick();setInterval(tick,250);
+</script>
+</body>
+</html>
