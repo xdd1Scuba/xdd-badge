@@ -51,7 +51,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .wrap{min-width:0;padding-block:24px 64px;display:flex;flex-direction:column;gap:24px}
 .side{position:sticky;top:16px;margin-top:24px;height:calc(100vh - 32px);display:flex;flex-direction:column;gap:12px}
 .side .player{flex:none;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000}
-.side .chat{flex:1;min-height:300px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+/* 聊天室不加圓角、不裁切：Twitch 會檢查聊天室 iframe 有沒有被遮住，被判定遮住時頻道擁有者／Mod 不能聊天 */
+.side .chat{flex:1;min-height:300px;background:var(--surface)}
 .side iframe{display:block;width:100%;height:100%;border:0}
 @media (max-width:1100px){.layout{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;margin:0 0 48px}.side .chat{flex:none;height:560px}}
 button,input,select{font:inherit;color:inherit}
@@ -570,7 +571,7 @@ const TW_CHANNEL="x_d_d__";
   const host=location.hostname; if(!host) return;
   const dark=document.documentElement.dataset.theme==="dark"||(document.documentElement.dataset.theme!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);
   const parents=[host,...(host.startsWith("www.")?[host.slice(4)]:["www."+host])].map(h=>"parent="+encodeURIComponent(h)).join("&");
-  const mk=(id,src,title)=>{const f=document.createElement("iframe");f.src=src;f.title=title;f.allowFullscreen=true;f.setAttribute("allow","autoplay; fullscreen");f.loading="lazy";document.getElementById(id).appendChild(f)};
+  const mk=(id,src,title)=>{const f=document.createElement("iframe");f.src=src;f.title=title;f.allowFullscreen=true;f.setAttribute("allow","autoplay; fullscreen");document.getElementById(id).appendChild(f)};
   mk("sidePlayer",`https://player.twitch.tv/?channel=${TW_CHANNEL}&${parents}&autoplay=false&muted=false`,"X_D_D__ Twitch");
   mk("sideChat",`https://www.twitch.tv/embed/${TW_CHANNEL}/chat?${parents}${dark?"&darkpopout":""}`,"X_D_D__ Twitch Chat");
 })();
