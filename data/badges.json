@@ -1,7 +1,61 @@
 {
- "updated_at": "2026-12-07T12:02:26.704Z",
- "count": 634,
+ "updated_at": "2026-12-07T16:15:37.089Z",
+ "count": 636,
  "badges": [
+  {
+   "set_id": "arc-duck",
+   "id": "1",
+   "title": "ARC Duck",
+   "description": "This badge was earned by subscribing or gifting a sub to a streamer in the ARC Raiders category ",
+   "click_action": null,
+   "click_url": null,
+   "image_url_1x": "https://static-cdn.jtvnw.net/badges/v1/b8bfa57c-71ca-42d8-bad9-67f43285fb93/1",
+   "image_url_2x": "https://static-cdn.jtvnw.net/badges/v1/b8bfa57c-71ca-42d8-bad9-67f43285fb93/2",
+   "image_url_4x": "https://static-cdn.jtvnw.net/badges/v1/b8bfa57c-71ca-42d8-bad9-67f43285fb93/3",
+   "first_seen": "2026-12-07T16:15:37.089Z",
+   "baseline": false,
+   "removed_at": null,
+   "campaign": {
+    "start": "2026-12-08T11:00:00.000Z",
+    "end": "2027-01-05T10:59:59.000Z",
+    "source": "badgebase",
+    "auto_title": "💰 ARC Duck",
+    "auto_url": "https://badgebase.de/b/28448521-arc-duck/"
+   },
+   "notified": {},
+   "description_zh": "此徽章是通過在ARC Raiders 分類中訂閱或贈訂實況主而獲得的",
+   "type": null,
+   "column": null,
+   "cmd": null,
+   "reviewed": false
+  },
+  {
+   "set_id": "arc-logo",
+   "id": "1",
+   "title": "ARC Logo",
+   "description": "This badge was earned by watching a streamer in the ARC Raiders category for 30 minutes",
+   "click_action": null,
+   "click_url": null,
+   "image_url_1x": "https://static-cdn.jtvnw.net/badges/v1/27ebe6aa-19bd-4d53-bf1e-3e3f12d50f3e/1",
+   "image_url_2x": "https://static-cdn.jtvnw.net/badges/v1/27ebe6aa-19bd-4d53-bf1e-3e3f12d50f3e/2",
+   "image_url_4x": "https://static-cdn.jtvnw.net/badges/v1/27ebe6aa-19bd-4d53-bf1e-3e3f12d50f3e/3",
+   "first_seen": "2026-12-07T16:15:37.089Z",
+   "baseline": false,
+   "removed_at": null,
+   "campaign": {
+    "start": "2026-12-08T11:00:00.000Z",
+    "end": "2027-01-05T10:59:59.000Z",
+    "source": "badgebase",
+    "auto_title": "🆓 ARC Logo",
+    "auto_url": "https://badgebase.de/b/28448522-arc-logo/"
+   },
+   "notified": {},
+   "description_zh": "此徽章通過在ARC Raiders 分類中觀看實況主30分鐘獲得",
+   "type": null,
+   "column": null,
+   "cmd": null,
+   "reviewed": false
+  },
   {
    "set_id": "2026-gtws-finals---skyline",
    "id": "1",
@@ -14084,7 +14138,7 @@
   }
  ],
  "badgebase": {
-  "fetched_at": "2026-12-07T12:02:28.334Z",
+  "fetched_at": "2026-12-07T16:15:38.768Z",
   "events": [
    {
     "uid": "badge-28448476@badgebase.de",
@@ -14189,6 +14243,22 @@
     "summary": "🆓 D&D Red Dragon",
     "desc": "This badge was earned by watching 30 minutes on the /dnd channel during D&D Dungeon Masters: Heroes of Baldur's Gate!\n\nTags: free\n\nDetails, streamers & collectors: https://badgebase.de/b/28448518-dnd-red-dragon/\n\n— BadgeBase.de",
     "url": "https://badgebase.de/b/28448518-dnd-red-dragon/"
+   },
+   {
+    "uid": "badge-28448521@badgebase.de",
+    "start": "2026-12-08T11:00:00.000Z",
+    "end": "2027-01-05T10:59:59.000Z",
+    "summary": "💰 ARC Duck",
+    "desc": "This badge was earned by subscribing or gifting a sub to a streamer in the ARC Raiders category\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448521-arc-duck/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448521-arc-duck/"
+   },
+   {
+    "uid": "badge-28448522@badgebase.de",
+    "start": "2026-12-08T11:00:00.000Z",
+    "end": "2027-01-05T10:59:59.000Z",
+    "summary": "🆓 ARC Logo",
+    "desc": "This badge was earned by watching a streamer in the ARC Raiders category for 30 minutes\n\nTags: free\n\nDetails, streamers & collectors: https://badgebase.de/b/28448522-arc-logo/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448522-arc-logo/"
    },
    {
     "uid": "badge-28448475@badgebase.de",
