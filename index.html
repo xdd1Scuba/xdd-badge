@@ -46,7 +46,14 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.6;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-.wrap{max-width:1240px;margin:0 auto;padding-block:24px 64px;display:flex;flex-direction:column;gap:24px}
+/* 版面：左邊主內容，右邊固定 1/4 寬放 Twitch 播放器＋聊天室（窄螢幕改放到最下面） */
+.layout{max-width:1880px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,25vw,480px);gap:24px;align-items:start}
+.wrap{min-width:0;padding-block:24px 64px;display:flex;flex-direction:column;gap:24px}
+.side{position:sticky;top:16px;margin-top:24px;height:calc(100vh - 32px);display:flex;flex-direction:column;gap:12px}
+.side .player{flex:none;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000}
+.side .chat{flex:1;min-height:300px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.side iframe{display:block;width:100%;height:100%;border:0}
+@media (max-width:1100px){.layout{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;margin:0 0 48px}.side .chat{flex:none;height:560px}}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
@@ -90,12 +97,12 @@ h1.name{font-family:var(--f-body);font-weight:700;font-size:clamp(26px,4vw,34px)
 .legend span{display:inline-flex;align-items:center;gap:6px}
 
 .tl-scroll{overflow-x:auto;overflow-y:hidden;border-radius:12px;border:1px solid var(--line);background:var(--surface);-webkit-overflow-scrolling:touch}
-.tl{position:relative;--dw:150px}
+.tl{position:relative;--dw:64px}
 .tl-days{display:flex;position:sticky;top:0;z-index:3;background:var(--sunk);border-bottom:1px solid var(--line)}
-.tl-day{flex:none;width:var(--dw);padding:10px 0;text-align:center;border-left:1px solid var(--line);line-height:1.25}
+.tl-day{flex:none;width:var(--dw);padding:6px 0;text-align:center;border-left:1px solid var(--line);line-height:1.25}
 .tl-day:first-child{border-left:0}
-.tl-day .wd{font-size:11px;letter-spacing:.08em;color:var(--muted)}
-.tl-day .dt{font-weight:700;font-size:15px}
+.tl-day .wd{font-size:10px;letter-spacing:.08em;color:var(--muted)}
+.tl-day .dt{font-weight:700;font-size:13px}
 .tl-day.today{background:var(--accent-soft)}
 .tl-day.today .dt{color:var(--accent)}
 .tl-body{position:relative}
@@ -103,17 +110,32 @@ h1.name{font-family:var(--f-body);font-weight:700;font-size:clamp(26px,4vw,34px)
 .tl-grid div{flex:none;width:var(--dw);border-left:1px solid var(--line)}
 .tl-grid div:first-child{border-left:0}
 .tl-grid div.wkend{background:color-mix(in srgb,var(--sunk) 45%,transparent)}
-.lane{position:relative;height:56px}
-.bar{position:absolute;top:6px;height:44px;border-radius:9px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background:var(--accent-soft);
-  display:flex;align-items:center;gap:8px;padding:0 10px 0 6px;cursor:pointer;text-align:left;overflow:hidden;min-width:44px}
-.bar.ended{opacity:.5}
-.bar.cut-l{border-top-left-radius:0;border-bottom-left-radius:0;border-left-style:dashed}
-.bar.cut-r{border-top-right-radius:0;border-bottom-right-radius:0;border-right-style:dashed}
-.bar.open-end{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 60px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 60px),transparent)}
-.bar:hover,.bar:focus-visible{border-color:var(--accent);z-index:2}
-.bar .ic{position:sticky;left:6px;flex:none;width:32px;height:32px;border-radius:6px;overflow:hidden;display:grid;place-items:center;background:var(--sunk)}
+.lane{position:relative;height:38px}
+/* 長條：進行中＝實心紫色；尚未開始＝藍色虛線框＋斜紋（同 Game Overlay「即將開始」的藍）；已結束＝淡化。
+   overflow:clip（不是 hidden）讓左邊標題、右邊剩餘時間可以 sticky 跟著橫向捲動 */
+.bar{position:absolute;top:4px;height:30px;border-radius:8px;border:1px solid transparent;background:var(--sunk);color:var(--fg);
+  display:flex;align-items:center;gap:8px;padding:0 4px;cursor:pointer;text-align:left;overflow:clip;min-width:30px}
+.bar.live{background:linear-gradient(90deg,#5b2bd0,#7a45f0);border-color:#9b6dff;color:#fff}
+.bar.soon{--sb:#2f8ed8;border:1.5px dashed var(--sb);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--sb) 22%,transparent) 0 7px,color-mix(in srgb,var(--sb) 8%,transparent) 7px 14px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bar.soon{--sb:#79c2ff}}
+:root[data-theme="dark"] .bar.soon{--sb:#79c2ff}
+.bar.ended{opacity:.5;border-color:var(--line)}
+.bar.cut-l{border-top-left-radius:0;border-bottom-left-radius:0}
+.bar.cut-r{border-top-right-radius:0;border-bottom-right-radius:0}
+.bar:hover,.bar:focus-visible{filter:brightness(1.12);z-index:2}
+.bar .hd{position:sticky;left:4px;display:flex;align-items:center;gap:7px;min-width:0;flex:0 1 auto}
+.bar .ic{flex:none;width:24px;height:24px;border-radius:5px;overflow:hidden;display:grid;place-items:center;background:rgba(0,0,0,.25)}
 .bar .ic img{width:100%;height:100%;object-fit:contain}
 .bar .lb{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.bar .tg{flex:none;font-size:11px;line-height:1;padding:.3em .6em;border-radius:999px;white-space:nowrap;font-weight:700;letter-spacing:.04em;
+  color:#ffd23f;background:rgba(255,210,63,.16);border:1px solid rgba(255,210,63,.6)}
+.bar .rem{position:sticky;right:4px;margin-left:auto;flex:none;font-size:12px;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;white-space:nowrap;background:rgba(0,0,0,.3)}
+.bar.soon .rem{background:color-mix(in srgb,var(--sb) 25%,transparent)}
+.bar.ended .rem{background:transparent;color:var(--muted)}
+.bar.out{overflow:visible}
+.bar.out .outer{position:absolute;left:calc(100% + 8px);top:0;bottom:0;display:flex;align-items:center;gap:8px;white-space:nowrap;color:var(--fg)}
+.bar.out .hd{position:static}.bar.out .rem{position:static;margin:0}
+.bar.out.live .rem{background:#7a45f0;color:#fff}
 .now-line{position:absolute;top:0;bottom:0;width:2px;background:var(--now);z-index:4;pointer-events:none}
 .now-line::before{content:"";position:absolute;top:-1px;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--now)}
 .now-line span{position:absolute;top:-2px;left:8px;font-size:11px;font-weight:700;color:var(--now);font-family:var(--f-mono);white-space:nowrap;background:var(--sunk);padding:0 4px;border-radius:4px}
@@ -216,11 +238,12 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 .state b{display:block;color:var(--fg);font-size:17px;margin-bottom:6px}
 footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
 footer a{color:var(--accent)}
-@media (max-width:560px){.avatar{width:52px;height:52px}.metarow{margin-top:0}.tl{--dw:104px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:12px}.card .bimg{width:56px;height:56px}.stats{width:100%}.bar .lb{font-size:12px}}
+@media (max-width:560px){.avatar{width:52px;height:52px}.metarow{margin-top:0}.tl{--dw:52px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:12px}.card .bimg{width:56px;height:56px}.stats{width:100%}.bar .lb{font-size:12px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<div class="layout">
 <div class="wrap">
   <header class="top">
     <a class="brand off" id="brand" href="https://www.twitch.tv/x_d_d__" target="_blank" rel="noopener" data-i18n-title="toChannel">
@@ -292,6 +315,11 @@ footer a{color:var(--accent)}
 
   <footer id="foot"></footer>
 </div>
+<aside class="side" id="side" aria-label="X_D_D__ Twitch">
+  <div class="player" id="sidePlayer"></div>
+  <div class="chat" id="sideChat"></div>
+</aside>
+</div>
 
 <div class="scrim" id="scrim" hidden><aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="dTitle"></aside></div>
 <div class="tip" id="tip" hidden></div>
@@ -326,6 +354,7 @@ const I18N={
   reqSubs:"訂閱或贈送 {n} 份訂閱",reqMin:"觀看 {n} 分鐘",
   start:"開始",end:"結束",period:"期間",tba:"未公布",remain:"剩餘 {d}",startsIn:"{d}後開始",endedMsg:"活動已結束",endTba:"結束時間未公布",tipNote:"有取得方式備註，點擊查看",
   dd:"{d} 天 {h} 小時",dh:"{h} 小時 {m} 分",dm:"{m} 分",cdDay:"{d} 天 ",
+  uD:"{n} 天",uH:"{n} 小時",uM:"{n} 分",leftX:"剩 {n}",inX:"{n}後開始",endedOn:"{d} 已結束",live:"直播",chat:"聊天室",
   mt:"自動翻譯，內容以英文原文為準",close:"關閉",hasNote:"有備註",newB:"新徽章",inChat:"聊天室中的樣子",note:"取得方式備註",official:"官方說明",time:"活動時間（{tz}）",
   cond:"條件",remainPre:"剩餘 ",untilPre:"距離開始 ",data:"資料",ver:"版本",firstSeen:"首次偵測",baseline:"建站前即存在",removed:"移除時間",
   src:"活動資料",srcDrops:"Twitch Drops（自動）",srcManual:"手動整理",srcBoth:"Twitch Drops＋手動修正",srcBB:"BadgeBase.de（自動）",link:"官方連結",
@@ -345,6 +374,7 @@ const I18N={
   reqSubs:"订阅或赠送 {n} 份订阅",reqMin:"观看 {n} 分钟",
   start:"开始",end:"结束",period:"期间",tba:"未公布",remain:"剩余 {d}",startsIn:"{d}后开始",endedMsg:"活动已结束",endTba:"结束时间未公布",tipNote:"有获取方式备注，点击查看",
   dd:"{d} 天 {h} 小时",dh:"{h} 小时 {m} 分",dm:"{m} 分",cdDay:"{d} 天 ",
+  uD:"{n} 天",uH:"{n} 小时",uM:"{n} 分",leftX:"剩 {n}",inX:"{n}后开始",endedOn:"{d} 已结束",live:"直播",chat:"聊天室",
   mt:"自动翻译，内容以英文原文为准",close:"关闭",hasNote:"有备注",newB:"新徽章",inChat:"聊天室中的样子",note:"获取方式备注",official:"官方说明",time:"活动时间（{tz}）",
   cond:"条件",remainPre:"剩余 ",untilPre:"距离开始 ",data:"数据",ver:"版本",firstSeen:"首次检测",baseline:"建站前即存在",removed:"移除时间",
   src:"活动数据",srcDrops:"Twitch Drops（自动）",srcManual:"手动整理",srcBoth:"Twitch Drops＋手动修正",srcBB:"BadgeBase.de（自动）",link:"官方链接",
@@ -364,6 +394,7 @@ const I18N={
   reqSubs:"Subscribe or gift {n} subs",reqMin:"Watch {n} minutes",
   start:"Start",end:"End",period:"Duration",tba:"TBA",remain:"{d} left",startsIn:"Starts in {d}",endedMsg:"Event ended",endTba:"End time not announced",tipNote:"Has notes on how to get it — click to view",
   dd:"{d}d {h}h",dh:"{h}h {m}m",dm:"{m}m",cdDay:"{d}d ",
+  uD:"{n}d",uH:"{n}h",uM:"{n}m",leftX:"{n} left",inX:"in {n}",endedOn:"ended {d}",live:"Stream",chat:"Chat",
   mt:"Machine translation; the English original is authoritative.",close:"Close",hasNote:"Has notes",newB:"New badge",inChat:"How it looks in chat",note:"How to get it",official:"Official description",time:"Event time ({tz})",
   cond:"Requirement",remainPre:"Ends in ",untilPre:"Starts in ",data:"Data",ver:"Version",firstSeen:"First detected",baseline:"Existed before this site",removed:"Removed",
   src:"Event data",srcDrops:"Twitch Drops (automatic)",srcManual:"Added manually",srcBoth:"Twitch Drops + manual fixes",srcBB:"BadgeBase.de (automatic)",link:"Official link",
@@ -383,6 +414,7 @@ const I18N={
   reqSubs:"サブスク／ギフト {n} 件",reqMin:"{n} 分視聴",
   start:"開始",end:"終了",period:"期間",tba:"未発表",remain:"残り {d}",startsIn:"{d}後に開始",endedMsg:"イベントは終了しました",endTba:"終了時刻は未発表",tipNote:"入手方法のメモあり・クリックで表示",
   dd:"{d}日 {h}時間",dh:"{h}時間 {m}分",dm:"{m}分",cdDay:"{d}日 ",
+  uD:"{n}日",uH:"{n}時間",uM:"{n}分",leftX:"残り{n}",inX:"{n}後",endedOn:"{d}終了",live:"配信",chat:"チャット",
   mt:"機械翻訳です。英語の原文が正式な内容です。",close:"閉じる",hasNote:"メモあり",newB:"新バッジ",inChat:"チャットでの表示",note:"入手方法",official:"公式の説明",time:"イベント期間（{tz}）",
   cond:"条件",remainPre:"残り ",untilPre:"開始まで ",data:"データ",ver:"バージョン",firstSeen:"初検出",baseline:"サイト開設前から存在",removed:"削除日時",
   src:"イベント情報",srcDrops:"Twitch Drops（自動）",srcManual:"手動",srcBoth:"Twitch Drops＋手動修正",srcBB:"BadgeBase.de（自動）",link:"公式リンク",
@@ -402,6 +434,7 @@ const I18N={
   reqSubs:"구독 또는 선물 구독 {n}개",reqMin:"{n}분 시청",
   start:"시작",end:"종료",period:"기간",tba:"미발표",remain:"{d} 남음",startsIn:"{d} 후 시작",endedMsg:"이벤트 종료",endTba:"종료 시간 미발표",tipNote:"획득 방법 메모 있음 · 클릭해서 보기",
   dd:"{d}일 {h}시간",dh:"{h}시간 {m}분",dm:"{m}분",cdDay:"{d}일 ",
+  uD:"{n}일",uH:"{n}시간",uM:"{n}분",leftX:"{n} 남음",inX:"{n} 후",endedOn:"{d} 종료",live:"방송",chat:"채팅",
   mt:"기계 번역입니다. 영어 원문이 기준입니다.",close:"닫기",hasNote:"메모 있음",newB:"새 배지",inChat:"채팅에서 보이는 모습",note:"획득 방법",official:"공식 설명",time:"이벤트 기간 ({tz})",
   cond:"조건",remainPre:"남은 시간 ",untilPre:"시작까지 ",data:"데이터",ver:"버전",firstSeen:"처음 감지",baseline:"사이트 개설 전부터 존재",removed:"삭제 시간",
   src:"이벤트 정보",srcDrops:"Twitch Drops(자동)",srcManual:"수동 정리",srcBoth:"Twitch Drops + 수동 수정",srcBB:"BadgeBase.de(자동)",link:"공식 링크",
@@ -421,6 +454,7 @@ const I18N={
   reqSubs:"Suscribirse o regalar {n} suscripciones",reqMin:"Ver {n} minutos",
   start:"Inicio",end:"Fin",period:"Duración",tba:"Sin anunciar",remain:"Quedan {d}",startsIn:"Empieza en {d}",endedMsg:"Evento terminado",endTba:"Fin sin anunciar",tipNote:"Tiene notas sobre cómo conseguirla: haz clic para verlas",
   dd:"{d} d {h} h",dh:"{h} h {m} min",dm:"{m} min",cdDay:"{d} d ",
+  uD:"{n} d",uH:"{n} h",uM:"{n} min",leftX:"quedan {n}",inX:"en {n}",endedOn:"terminó {d}",live:"Directo",chat:"Chat",
   mt:"Traducción automática; el original en inglés es el que vale.",close:"Cerrar",hasNote:"Con notas",newB:"Insignia nueva",inChat:"Así se ve en el chat",note:"Cómo conseguirla",official:"Descripción oficial",time:"Fechas del evento ({tz})",
   cond:"Requisito",remainPre:"Termina en ",untilPre:"Empieza en ",data:"Datos",ver:"Versión",firstSeen:"Detectada por primera vez",baseline:"Ya existía antes de este sitio",removed:"Eliminada",
   src:"Datos del evento",srcDrops:"Twitch Drops (automático)",srcManual:"Añadido a mano",srcBoth:"Twitch Drops + correcciones manuales",srcBB:"BadgeBase.de (automático)",link:"Enlace oficial",
@@ -530,6 +564,17 @@ function md(src){
   all();return out;
 }
 
+/* ---------- 右側：嵌入 Twitch 播放器與聊天室（不自動播放；parent 要等於目前網域，Twitch 規定） ---------- */
+const TW_CHANNEL="x_d_d__";
+(function embedTwitch(){
+  const host=location.hostname; if(!host) return;
+  const dark=document.documentElement.dataset.theme==="dark"||(document.documentElement.dataset.theme!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);
+  const parents=[host,...(host.startsWith("www.")?[host.slice(4)]:["www."+host])].map(h=>"parent="+encodeURIComponent(h)).join("&");
+  const mk=(id,src,title)=>{const f=document.createElement("iframe");f.src=src;f.title=title;f.allowFullscreen=true;f.setAttribute("allow","autoplay; fullscreen");f.loading="lazy";document.getElementById(id).appendChild(f)};
+  mk("sidePlayer",`https://player.twitch.tv/?channel=${TW_CHANNEL}&${parents}&autoplay=false&muted=false`,"X_D_D__ Twitch");
+  mk("sideChat",`https://www.twitch.tv/embed/${TW_CHANNEL}/chat?${parents}${dark?"&darkpopout":""}`,"X_D_D__ Twitch Chat");
+})();
+
 /* ---------- 頻道狀態（頭貼、直播中、觀眾數） ---------- */
 let VIEWERS=null;
 function setViewers(n){VIEWERS=n;const off=n==null;
@@ -586,7 +631,7 @@ function renderAll(){
 }
 
 /* ---------- 時間軸（長條不再依取得方式分顏色） ---------- */
-let tlStart=startOfDay(now()-3*DAY); const TL_DAYS=21;
+let tlStart=startOfDay(now()-3*DAY); const TL_DAYS=35;
 function startOfDay(ms){const d=new Date(ms);d.setHours(0,0,0,0);return d.getTime()}
 function addDays(ms,n){const d=new Date(ms);d.setDate(d.getDate()+n);return d.getTime()}
 function renderTimeline(){
@@ -601,8 +646,12 @@ function renderTimeline(){
   const items=DB.badges.filter(b=>b.campaign?.start&&!b.removed_at)
     .map(b=>({b,s:t(b.campaign.start),e:b.campaign.end?t(b.campaign.end):null}))
     .filter(x=>x.s<rangeEnd&&(x.e===null||x.e>tlStart))
-    // 新出現的徽章在上；建站前就存在的徽章，以活動開始時間較新的在上
-    .sort((a,b)=>(a.b.baseline-b.b.baseline)||t(b.b.first_seen)-t(a.b.first_seen)||b.s-a.s||a.b.title.localeCompare(b.b.title));
+    // 排序：現在可取得（越快結束越上面，沒有結束時間的放最後）→ 尚未開始（越快開始越上面）→ 已結束（最近結束的在上）
+    .sort((a,b)=>{const g=x=>({live:0,soon:1}[status(x.b).k]??2), ga=g(a), gb=g(b);
+      if(ga!==gb) return ga-gb;
+      if(ga===0) return (a.e??Infinity)-(b.e??Infinity)||a.s-b.s||a.b.title.localeCompare(b.b.title);
+      if(ga===1) return a.s-b.s||(a.e??Infinity)-(b.e??Infinity)||a.b.title.localeCompare(b.b.title);
+      return (b.e??0)-(a.e??0)||a.b.title.localeCompare(b.b.title)});
   const lanes=items.map(it=>({items:[it]}));
   const todayMs=startOfDay(now());
   const W=TL_DAYS*dw;
@@ -613,9 +662,12 @@ function renderTimeline(){
     html+=`<div class="lane">`+L.items.map(({b,s,e})=>{
       const x1=s<tlStart?0:px(s), x2=e===null||e>=rangeEnd?W:px(e);
       const st=status(b).k;
-      const cls=["bar",st==="ended"?"ended":"",s<tlStart?"cut-l":"",e!==null&&e>=rangeEnd?"cut-r":"",e===null?"open-end":""].join(" ");
-      return `<button class="${cls}" style="left:${x1}px;width:${Math.max(44,x2-x1)}px" data-k="${esc(keyOf(b))}" aria-label="${esc(b.title)}, ${esc(full(b.campaign.start))} – ${esc(b.campaign.end?full(b.campaign.end):T("tba"))}">
-        <span class="ic"><img src="${esc(b.image_url_2x)}" alt="" onerror="${fb(b)}"></span><span class="lb">${esc(b.title)}</span></button>`;
+      const rem=remShort(s,e), fresh=st==="live"&&now()-s<NEW_WINDOW;
+      // 長條太短放不下標題時，標題和剩餘時間改放在長條右邊（右邊沒空間就照樣放裡面）
+      const need=48+b.title.length*7.5+(fresh?64:0)+(rem?rem.length*8+24:0), out=x2-x1<need&&x2+need<W;
+      const cls=["bar",st,s<tlStart?"cut-l":"",e!==null&&e>=rangeEnd?"cut-r":"",e===null?"open-end":"",out?"out":""].join(" ");
+      return `<button class="${cls}" style="left:${x1}px;width:${Math.max(30,x2-x1)}px" data-k="${esc(keyOf(b))}" aria-label="${esc(b.title)}, ${esc(full(b.campaign.start))} – ${esc(b.campaign.end?full(b.campaign.end):T("tba"))}">
+        ${out?`<span class="outer">`:""}<span class="hd"><span class="ic"><img src="${esc(b.image_url_2x)}" alt="" onerror="${fb(b)}"></span><span class="lb">${esc(b.title)}</span>${fresh?`<span class="tg">${esc(T("newB"))}</span>`:""}</span>${rem?`<span class="rem">${esc(rem)}</span>`:""}${out?`</span>`:""}</button>`;
     }).join("")+`</div>`;
   }
   const n=now();
@@ -623,6 +675,12 @@ function renderTimeline(){
   html+=`</div>`;
   tl.innerHTML=html;
 }
+/* 長條右邊的「剩 5 天／5 天後開始／11/23 已結束」（跟著語言）；開始 3 天內的加「新徽章」標籤（同 Game Overlay） */
+const NEW_WINDOW=3*DAY;
+function shortDur(ms){const d=Math.floor(ms/DAY);if(d>=1)return T("uD",{n:d});const h=Math.floor(ms/36e5);if(h>=1)return T("uH",{n:h});return T("uM",{n:Math.max(1,Math.ceil(ms/6e4))})}
+function remShort(s,e){const n=now();if(n<s)return T("inX",{n:shortDur(s-n)});if(e&&n>=e)return T("endedOn",{d:mdFmt.format(new Date(e))});return e?T("leftX",{n:shortDur(e-n)}):""}
+setInterval(()=>{if(DB.badges.length&&view==="timeline"&&tip.hidden)renderTimeline()},60*1000);
+
 function scrollToNow(){
   const sc=document.getElementById("tlScroll"), line=sc.querySelector(".now-line");
   if(line) sc.scrollLeft=Math.max(0,parseFloat(line.style.left)-sc.clientWidth*0.25);
