@@ -28,14 +28,16 @@ body{font-family:var(--f);font-weight:700;color:var(--text);font-variant-numeric
 .cmd{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px}
 .cmd b{font-size:30px;font-weight:900;line-height:1;padding:6px 14px 8px;border-radius:10px;background:var(--cmd);color:#1a0a12;letter-spacing:.02em;box-shadow:0 0 0 3px rgba(255,95,162,.25)}
 .cmd span{font-size:11px;color:var(--cmd);letter-spacing:.06em}
-.cols{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:14px;min-height:0}
+.cols{flex:1;display:grid;grid-template-columns:1.25fr 1fr;gap:14px;min-height:0}
 .col{display:flex;flex-direction:column;gap:6px;min-width:0}
 .ch{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--c);border-bottom:1px solid var(--line);padding-bottom:4px}
 .ch i{font-style:normal;margin-left:auto;font-size:13px;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 18%,transparent)}
 .it{display:flex;align-items:center;gap:9px;min-width:0;height:44px}
 .it img{flex:none;width:38px;height:38px;object-fit:contain}
 .it div{display:flex;flex-direction:column;min-width:0}
-.nm{font-size:16px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nr{display:flex;align-items:center;gap:6px;min-width:0}
+.nm{font-size:16px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.st{flex:none;font-size:11.5px;line-height:1;padding:3px 6px;border-radius:5px;background:rgba(255,181,71,.14);color:var(--accent)}
 .rq{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rq b{color:var(--c)}
 .ft{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
@@ -49,27 +51,32 @@ body{font-family:var(--f);font-weight:700;color:var(--text);font-variant-numeric
 const IMG=id=>`https://static-cdn.jtvnw.net/badges/v1/${id}/3`;
 // 徽章資料（與懶人包頁面相同）
 const WATCH=[
-  {n:"ARC Logo",img:"27ebe6aa-19bd-4d53-bf1e-3e3f12d50f3e",g:"ARC Raiders",m:30},
-  {n:"Apex Sigil",img:"990f5027-ad94-473b-88d9-7c9dd74b8edd",g:"Apex Legends",m:30},
-  {n:"Dragonwilds Prayer Icon",img:"ab888886-d15d-47d5-925a-69255dbc9fb4",g:"RS: Dragonwilds",m:60}];
+  {n:"ARC Logo",st:"2026-12-08T11:00:00Z",img:"27ebe6aa-19bd-4d53-bf1e-3e3f12d50f3e",g:"ARC Raiders",m:30},
+  {n:"Apex Sigil",st:"2026-12-08T18:00:00Z",img:"990f5027-ad94-473b-88d9-7c9dd74b8edd",g:"Apex Legends",m:30},
+  {n:"Dragonwilds Prayer Icon",st:"2026-12-08T12:00:00Z",img:"ab888886-d15d-47d5-925a-69255dbc9fb4",g:"RS: Dragonwilds",m:60}];
 const SUB=[
-  {n:"ARC Duck",img:"b8bfa57c-71ca-42d8-bad9-67f43285fb93",g:"ARC Raiders",s:1},
-  {n:"Predator Icon",img:"e9ef330a-86fc-40fc-b171-a0773acb8f6c",g:"Apex Legends",s:1}];
+  {n:"ARC Duck",st:"2026-12-08T11:00:00Z",img:"b8bfa57c-71ca-42d8-bad9-67f43285fb93",g:"ARC Raiders",s:1},
+  {n:"Predator Icon",st:"2026-12-08T18:00:00Z",img:"e9ef330a-86fc-40fc-b171-a0773acb8f6c",g:"Apex Legends",s:1}];
 const TX={
   zh:{kick:"TWITCH · 12/8 新徽章",h:"今日新徽章 5 枚",cmd:"聊天室輸入",w:"看實況就能拿",s:"訂閱／贈訂",
       wr:b=>`${b.g}・看 <b>${b.m}</b> 分鐘`,sr:b=>`${b.g}・訂閱 <b>${b.s}</b> 次`,
-      ft:`輸入 <em>!1208</em> 取得完整懶人包網址`,site:"xddbadge.com"},
+      ft:`輸入 <em>!1208</em> 取得完整懶人包網址`,site:"台灣時間・xddbadge.com"},
   en:{kick:"TWITCH · DEC 8 NEW BADGES",h:"5 New Badges Today",cmd:"TYPE IN CHAT",w:"Watch to unlock",s:"Subscribe / Gift",
       wr:b=>`${b.g} · watch <b>${b.m}</b> min`,sr:b=>`${b.g} · <b>${b.s}</b> sub${b.s>1?"s":""}`,
-      ft:`Type <em>!1208</em> for the full guide link`,site:"xddbadge.com"}};
-const item=(b,r)=>`<div class="it"><img src="${IMG(b.img)}" alt=""><div><span class="nm">${b.n}</span><span class="rq">${r}</span></div></div>`;
+      ft:`Type <em>!1208</em> for the full guide link`,site:"Times in UTC · xddbadge.com"}};
+// 開始時間：中文用台灣時間（12/8 19:00），英文用 UTC（Dec 8 11:00），時區寫在最下面一行
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],p2=n=>String(n).padStart(2,"0");
+function stLabel(iso,L){const d=new Date(iso);
+  if(L==="zh"){const t=new Date(d.getTime()+8*36e5);return `${t.getUTCMonth()+1}/${t.getUTCDate()} ${p2(t.getUTCHours())}:${p2(t.getUTCMinutes())}`}
+  return `${MON[d.getUTCMonth()]} ${d.getUTCDate()} ${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}`}
+const item=(b,r,L)=>`<div class="it"><img src="${IMG(b.img)}" alt=""><div><span class="nr"><span class="nm">${b.n}</span><span class="st">${stLabel(b.st,L)}</span></span><span class="rq">${r}</span></div></div>`;
 for(const L of ["zh","en"]){const x=TX[L];
   document.getElementById(L).innerHTML=`
   <div class="hd"><div class="ttl"><span class="kick">${x.kick}</span><span class="h">${x.h}</span></div>
     <div class="cmd"><b>!1208</b><span>${x.cmd}</span></div></div>
   <div class="cols">
-    <div class="col" style="--c:var(--free)"><div class="ch">${x.w}<i>${WATCH.length}</i></div>${WATCH.map(b=>item(b,x.wr(b))).join("")}</div>
-    <div class="col" style="--c:var(--sub)"><div class="ch">${x.s}<i>${SUB.length}</i></div>${SUB.map(b=>item(b,x.sr(b))).join("")}</div>
+    <div class="col" style="--c:var(--free)"><div class="ch">${x.w}<i>${WATCH.length}</i></div>${WATCH.map(b=>item(b,x.wr(b),L)).join("")}</div>
+    <div class="col" style="--c:var(--sub)"><div class="ch">${x.s}<i>${SUB.length}</i></div>${SUB.map(b=>item(b,x.sr(b),L)).join("")}</div>
   </div>
   <div class="ft"><span>${x.ft}</span><span>${x.site}</span></div>`}
 // 輪播：中文 → 英文（→ 隱藏 off 秒），依時鐘對齊
