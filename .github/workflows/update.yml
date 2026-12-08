@@ -73,7 +73,7 @@ jobs:
   # 部署到 GitHub Pages（舊網址 xdd1scuba.github.io 用；主網站 xddbadge.com 不靠這個）
   pages:
     needs: update
-    if: needs.update.outputs.changed == 'true' || github.event_name != 'schedule'
+    if: needs.update.outputs.changed == 'true' || github.event_name == 'push'   # 改動：Worker 每 20 分鐘手動觸發時，沒變化就不部署 Pages
     runs-on: ubuntu-latest
     timeout-minutes: 15
     concurrency:
