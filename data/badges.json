@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07T18:34:37.748Z",
+ "updated_at": "2026-12-08T04:18:41.725Z",
  "count": 637,
  "badges": [
   {
@@ -1223,8 +1223,8 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
-    "start": "2026-12-08T08:00:00.000Z",
-    "end": "2026-12-29T14:58:59.000Z",
+    "start": "2026-12-11T08:00:00.000Z",
+    "end": "2026-12-31T07:59:59.000Z",
     "source": "badgebase+manual",
     "auto_title": "💰 Festive Gift",
     "auto_url": "https://badgebase.de/b/28448477-festive-gift/",
@@ -1251,8 +1251,8 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
-    "start": "2026-12-08T08:00:00.000Z",
-    "end": "2026-12-29T14:58:59.000Z",
+    "start": "2026-12-11T08:00:00.000Z",
+    "end": "2026-12-31T07:59:59.000Z",
     "source": "badgebase+manual",
     "auto_title": "💰 Festive Skull",
     "auto_url": "https://badgebase.de/b/28448478-festive-skull/",
@@ -14163,7 +14163,7 @@
   }
  ],
  "badgebase": {
-  "fetched_at": "2026-12-07T18:34:39.491Z",
+  "fetched_at": "2026-12-08T04:18:43.808Z",
   "events": [
    {
     "uid": "badge-28448476@badgebase.de",
@@ -14180,6 +14180,22 @@
     "summary": "💰 Support a Streamer 2027",
     "desc": "This badge was earned by subscribing or gifting a sub to a streamer in the World of Tanks category during Holiday Ops 2027\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448470-support-a-streamer-2027/\n\n— BadgeBase.de",
     "url": "https://badgebase.de/b/28448470-support-a-streamer-2027/"
+   },
+   {
+    "uid": "badge-28448477@badgebase.de",
+    "start": "2026-12-11T08:00:00.000Z",
+    "end": "2026-12-31T07:59:59.000Z",
+    "summary": "💰 Festive Gift",
+    "desc": "This badge was earned by subscribing or gifting two subs to a streamer in the Sea of Thieves category during Festival of Giving.\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448477-festive-gift/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448477-festive-gift/"
+   },
+   {
+    "uid": "badge-28448478@badgebase.de",
+    "start": "2026-12-11T08:00:00.000Z",
+    "end": "2026-12-31T07:59:59.000Z",
+    "summary": "💰 Festive Skull",
+    "desc": "This badge was earned by subscribing or gifting three subs to a streamer in the Sea of Thieves category during Festival of Giving.\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448478-festive-skull/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448478-festive-skull/"
    },
    {
     "uid": "badge-28448479@badgebase.de",
@@ -14286,6 +14302,14 @@
     "url": "https://badgebase.de/b/28448483-predator-icon/"
    },
    {
+    "uid": "badge-28448475@badgebase.de",
+    "start": "2026-12-08T12:00:00.000Z",
+    "end": "2026-12-19T23:59:59.000Z",
+    "summary": "🆓 Dragonwilds Prayer Icon",
+    "desc": "This badge was awarded to viewers who tuned in to an eligible RuneScape: Dragonwilds stream celebrating the launch of Luminance, including the Prayer Skill.\n\nTags: free, runescape\n\nDetails, streamers & collectors: https://badgebase.de/b/28448475-dragonwilds-prayer-icon/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448475-dragonwilds-prayer-icon/"
+   },
+   {
     "uid": "badge-28448521@badgebase.de",
     "start": "2026-12-08T11:00:00.000Z",
     "end": "2027-01-05T10:59:59.000Z",
@@ -14300,30 +14324,6 @@
     "summary": "🆓 ARC Logo",
     "desc": "This badge was earned by watching a streamer in the ARC Raiders category for 30 minutes\n\nTags: free\n\nDetails, streamers & collectors: https://badgebase.de/b/28448522-arc-logo/\n\n— BadgeBase.de",
     "url": "https://badgebase.de/b/28448522-arc-logo/"
-   },
-   {
-    "uid": "badge-28448475@badgebase.de",
-    "start": "2026-12-08T08:00:00.000Z",
-    "end": "2026-12-29T14:58:59.000Z",
-    "summary": "🆓 Dragonwilds Prayer Icon",
-    "desc": "This badge was awarded to viewers who tuned in to an eligible RuneScape: Dragonwilds stream celebrating the launch of Luminance, including the Prayer Skill.\n\nTags: free, runescape\n\nDetails, streamers & collectors: https://badgebase.de/b/28448475-dragonwilds-prayer-icon/\n\n— BadgeBase.de",
-    "url": "https://badgebase.de/b/28448475-dragonwilds-prayer-icon/"
-   },
-   {
-    "uid": "badge-28448477@badgebase.de",
-    "start": "2026-12-08T08:00:00.000Z",
-    "end": "2026-12-29T14:58:59.000Z",
-    "summary": "💰 Festive Gift",
-    "desc": "This badge was earned by subscribing or gifting two subs to a streamer in the Sea of Thieves category during Festival of Giving.\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448477-festive-gift/\n\n— BadgeBase.de",
-    "url": "https://badgebase.de/b/28448477-festive-gift/"
-   },
-   {
-    "uid": "badge-28448478@badgebase.de",
-    "start": "2026-12-08T08:00:00.000Z",
-    "end": "2026-12-29T14:58:59.000Z",
-    "summary": "💰 Festive Skull",
-    "desc": "This badge was earned by subscribing or gifting three subs to a streamer in the Sea of Thieves category during Festival of Giving.\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448478-festive-skull/\n\n— BadgeBase.de",
-    "url": "https://badgebase.de/b/28448478-festive-skull/"
    },
    {
     "uid": "badge-28448520@badgebase.de",
@@ -14644,14 +14644,6 @@
     "summary": "💰 Warrior Jar Alexander",
     "desc": "This badge was earned by subscribing or gifting a sub to a streamer in the ELDEN RING category.\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448440-warrior-jar-alexander/\n\n— BadgeBase.de",
     "url": "https://badgebase.de/b/28448440-warrior-jar-alexander/"
-   },
-   {
-    "uid": "badge-28448407@badgebase.de",
-    "start": "2026-10-16T17:00:00.000Z",
-    "end": "2026-11-23T22:59:59.000Z",
-    "summary": "💰 Gastly",
-    "desc": "This badge was earned during Pokémon Night Out 2026.\n\nTags: paid, pokemon\n\nDetails, streamers & collectors: https://badgebase.de/b/28448407-gastly/\n\n— BadgeBase.de",
-    "url": "https://badgebase.de/b/28448407-gastly/"
    },
    {
     "uid": "badge-28448408@badgebase.de",
