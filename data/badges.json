@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T22:35:30.353Z",
+ "updated_at": "2026-12-08T23:38:38.448Z",
  "count": 637,
  "badges": [
   {
@@ -1022,9 +1022,13 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
+    "start": "2026-12-08T15:00:00.000Z",
+    "end": "2027-01-08T14:59:59.000Z",
+    "source": "badgebase+manual",
+    "auto_title": "🆓 Gold Recap",
+    "auto_url": "https://badgebase.de/b/28448484-gold-recap/",
     "note": "透過觀看你的 2026 年 Twitch 回顧並觀看更多實況來獲得此徽章。傳奇！",
-    "note_extra": "This badge was earned by viewing your 2026 Twitch Recap and watching even more streams. Legendary!",
-    "source": "manual"
+    "note_extra": "This badge was earned by viewing your 2026 Twitch Recap and watching even more streams. Legendary!"
    },
    "notified": {},
    "description_zh": "此徽章是透過觀看2026年Twitch Recap和觀看更多實況影片所獲得的，傳奇般的成就！",
@@ -1047,9 +1051,13 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
+    "start": "2026-12-08T15:00:00.000Z",
+    "end": "2027-01-08T14:59:59.000Z",
+    "source": "badgebase+manual",
+    "auto_title": "🆓 Purple Recap",
+    "auto_url": "https://badgebase.de/b/28448485-purple-recap/",
     "note": "透過觀看你的 2026 年 Twitch 回顧與實況來獲得此徽章。",
-    "note_extra": "This badge was earned by viewing your 2026 Twitch Recap and watching streams.\n\nC",
-    "source": "manual"
+    "note_extra": "This badge was earned by viewing your 2026 Twitch Recap and watching streams.\n\nC"
    },
    "notified": {},
    "description_zh": "此徽章是透過觀看2026年Twitch Recap和觀看實況影片所獲得的。",
@@ -1072,9 +1080,13 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
+    "start": "2026-12-08T15:00:00.000Z",
+    "end": "2027-01-08T14:59:59.000Z",
+    "source": "badgebase+manual",
+    "auto_title": "🆓 Silver Recap",
+    "auto_url": "https://badgebase.de/b/28448486-silver-recap/",
     "note": "透過查看你的 2026 年 Twitch 回顧來獲得此徽章。",
-    "note_extra": "This badge was earned by checking out your 2026 Twitch Recap.",
-    "source": "manual"
+    "note_extra": "This badge was earned by checking out your 2026 Twitch Recap."
    },
    "notified": {},
    "description_zh": "此徽章是透過查看你的 2026 Twitch 年度回顧而獲得的。",
@@ -14176,7 +14188,7 @@
   }
  ],
  "badgebase": {
-  "fetched_at": "2026-12-08T22:35:32.061Z",
+  "fetched_at": "2026-12-08T23:38:40.406Z",
   "events": [
    {
     "uid": "badge-28448476@badgebase.de",
@@ -14337,6 +14349,30 @@
     "summary": "💰 Predator Icon",
     "desc": "This badge was earned by subscribing or gifting a sub to a streamer in the Apex Legends category\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448483-predator-icon/\n\n— BadgeBase.de",
     "url": "https://badgebase.de/b/28448483-predator-icon/"
+   },
+   {
+    "uid": "badge-28448484@badgebase.de",
+    "start": "2026-12-08T15:00:00.000Z",
+    "end": "2027-01-08T14:59:59.000Z",
+    "summary": "🆓 Gold Recap",
+    "desc": "This badge was earned by viewing your 2026 Twitch Recap and watching even more streams. Legendary!\n\nTags: free, recap\n\nDetails, streamers & collectors: https://badgebase.de/b/28448484-gold-recap/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448484-gold-recap/"
+   },
+   {
+    "uid": "badge-28448485@badgebase.de",
+    "start": "2026-12-08T15:00:00.000Z",
+    "end": "2027-01-08T14:59:59.000Z",
+    "summary": "🆓 Purple Recap",
+    "desc": "This badge was earned by viewing your 2026 Twitch Recap and watching streams.\n\nTags: free, recap\n\nDetails, streamers & collectors: https://badgebase.de/b/28448485-purple-recap/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448485-purple-recap/"
+   },
+   {
+    "uid": "badge-28448486@badgebase.de",
+    "start": "2026-12-08T15:00:00.000Z",
+    "end": "2027-01-08T14:59:59.000Z",
+    "summary": "🆓 Silver Recap",
+    "desc": "This badge was earned by checking out your 2026 Twitch Recap.\n\nTags: free, recap\n\nDetails, streamers & collectors: https://badgebase.de/b/28448486-silver-recap/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448486-silver-recap/"
    },
    {
     "uid": "badge-28448475@badgebase.de",
