@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T06:12:50.903Z",
+ "updated_at": "2026-12-08T22:35:30.353Z",
  "count": 637,
  "badges": [
   {
@@ -121,10 +121,14 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
+    "start": "2026-12-09T17:00:00.000Z",
+    "end": "2026-12-23T16:59:59.000Z",
+    "source": "badgebase+manual",
+    "auto_title": "💰 Brysko",
+    "auto_url": "https://badgebase.de/b/28448516-brysko/",
     "game": "Warframe",
     "note": "透過訂閱或贈訂分類為 Warframe 的實況主解鎖",
-    "note_extra": "This badge was earned by subscribing or gifting a sub to a Warframe streamer during the launch of Warframe: Tau.",
-    "source": "manual"
+    "note_extra": "This badge was earned by subscribing or gifting a sub to a Warframe streamer during the launch of Warframe: Tau."
    },
    "notified": {},
    "description_zh": "此徽章是通過在Warframe: Tau發布期間訂閱或贈訂給Warframe實況主而獲得的。",
@@ -147,9 +151,13 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
+    "start": "2026-12-09T20:00:00.000Z",
+    "end": "2026-12-31T07:58:59.000Z",
+    "source": "badgebase+manual",
+    "auto_title": "💰 D&D Mimic",
+    "auto_url": "https://badgebase.de/b/28448517-dnd-mimic/",
     "note": "透過訂閱或贈訂分類為 Dungeons & Dragons 的實況主解鎖",
-    "note_extra": "This badge was earned by subscribing or gifting a sub to a Dungeons & Dragons creator during the launch of D&D Dungeon Masters: Heroes of Baldur's Gate!",
-    "source": "manual"
+    "note_extra": "This badge was earned by subscribing or gifting a sub to a Dungeons & Dragons creator during the launch of D&D Dungeon Masters: Heroes of Baldur's Gate!"
    },
    "notified": {},
    "description_zh": "此徽章是通過在《D&D 地牢大師：英雄們的巴爾杜爾之門 (Dungeons & Dragons: D&D Dungeon Masters: Heroes of Baldur's Gate)》發布期間，向一名Dungeons & Dragons實況主訂閱或贈訂閱而獲得的。",
@@ -201,10 +209,14 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
+    "start": "2026-12-09T17:00:00.000Z",
+    "end": "2026-12-23T16:59:59.000Z",
+    "source": "badgebase+manual",
+    "auto_title": "🆓 Xenoflora",
+    "auto_url": "https://badgebase.de/b/28448519-xenoflora/",
     "game": "Warframe",
     "note": "透過在 Warframe: Tau 發行期間觀看分類為 Warframe 的實況主 30 分鐘解鎖",
-    "note_extra": "This badge was earned by watching 30 minutes of a Warframe streamer during the launch of Warframe: Tau.",
-    "source": "manual"
+    "note_extra": "This badge was earned by watching 30 minutes of a Warframe streamer during the launch of Warframe: Tau."
    },
    "notified": {},
    "description_zh": "此徽章通過在 Warframe: Tau 發布期間觀看 30 分鐘的 Warframe 實況主直播獲得。",
@@ -14164,7 +14176,7 @@
   }
  ],
  "badgebase": {
-  "fetched_at": "2026-12-08T06:12:38.457Z",
+  "fetched_at": "2026-12-08T22:35:32.061Z",
   "events": [
    {
     "uid": "badge-28448476@badgebase.de",
@@ -14285,6 +14297,30 @@
     "summary": "🆓 D&D Red Dragon",
     "desc": "This badge was earned by watching 30 minutes on the /dnd channel during D&D Dungeon Masters: Heroes of Baldur's Gate!\n\nTags: free\n\nDetails, streamers & collectors: https://badgebase.de/b/28448518-dnd-red-dragon/\n\n— BadgeBase.de",
     "url": "https://badgebase.de/b/28448518-dnd-red-dragon/"
+   },
+   {
+    "uid": "badge-28448517@badgebase.de",
+    "start": "2026-12-09T20:00:00.000Z",
+    "end": "2026-12-31T07:58:59.000Z",
+    "summary": "💰 D&D Mimic",
+    "desc": "This badge was earned by subscribing or gifting a sub to a Dungeons & Dragons creator during the launch of D&D Dungeon Masters: Heroes of Baldur's Gate!\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448517-dnd-mimic/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448517-dnd-mimic/"
+   },
+   {
+    "uid": "badge-28448516@badgebase.de",
+    "start": "2026-12-09T17:00:00.000Z",
+    "end": "2026-12-23T16:59:59.000Z",
+    "summary": "💰 Brysko",
+    "desc": "This badge was earned by subscribing or gifting a sub to a Warframe streamer during the launch of Warframe: Tau.\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448516-brysko/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448516-brysko/"
+   },
+   {
+    "uid": "badge-28448519@badgebase.de",
+    "start": "2026-12-09T17:00:00.000Z",
+    "end": "2026-12-23T16:59:59.000Z",
+    "summary": "🆓 Xenoflora",
+    "desc": "This badge was earned by watching 30 minutes of a Warframe streamer during the launch of Warframe: Tau.\n\nTags: free\n\nDetails, streamers & collectors: https://badgebase.de/b/28448519-xenoflora/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448519-xenoflora/"
    },
    {
     "uid": "badge-28448482@badgebase.de",
