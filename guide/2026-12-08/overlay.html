@@ -54,14 +54,12 @@ const WATCH=[
   {n:"Dragonwilds Prayer Icon",img:"ab888886-d15d-47d5-925a-69255dbc9fb4",g:"RS: Dragonwilds",m:60}];
 const SUB=[
   {n:"ARC Duck",img:"b8bfa57c-71ca-42d8-bad9-67f43285fb93",g:"ARC Raiders",s:1},
-  {n:"Predator Icon",img:"e9ef330a-86fc-40fc-b171-a0773acb8f6c",g:"Apex Legends",s:1},
-  {n:"Festive Gift",img:"5b63e522-4e0b-4051-bf00-fdeaa7681d0c",g:"Sea of Thieves",s:2},
-  {n:"Festive Skull",img:"65dd8be5-ce43-4edb-b51e-6b2e4894746b",g:"Sea of Thieves",s:3}];
+  {n:"Predator Icon",img:"e9ef330a-86fc-40fc-b171-a0773acb8f6c",g:"Apex Legends",s:1}];
 const TX={
-  zh:{kick:"TWITCH · 12/8 新徽章",h:"今日新徽章 7 枚",cmd:"聊天室輸入",w:"看實況就能拿",s:"訂閱／贈訂",
+  zh:{kick:"TWITCH · 12/8 新徽章",h:"今日新徽章 5 枚",cmd:"聊天室輸入",w:"看實況就能拿",s:"訂閱／贈訂",
       wr:b=>`${b.g}・看 <b>${b.m}</b> 分鐘`,sr:b=>`${b.g}・訂閱 <b>${b.s}</b> 次`,
       ft:`輸入 <em>!1208</em> 取得完整懶人包網址`,site:"xddbadge.com"},
-  en:{kick:"TWITCH · DEC 8 NEW BADGES",h:"7 New Badges Today",cmd:"TYPE IN CHAT",w:"Watch to unlock",s:"Subscribe / Gift",
+  en:{kick:"TWITCH · DEC 8 NEW BADGES",h:"5 New Badges Today",cmd:"TYPE IN CHAT",w:"Watch to unlock",s:"Subscribe / Gift",
       wr:b=>`${b.g} · watch <b>${b.m}</b> min`,sr:b=>`${b.g} · <b>${b.s}</b> sub${b.s>1?"s":""}`,
       ft:`Type <em>!1208</em> for the full guide link`,site:"xddbadge.com"}};
 const item=(b,r)=>`<div class="it"><img src="${IMG(b.img)}" alt=""><div><span class="nm">${b.n}</span><span class="rq">${r}</span></div></div>`;
