@@ -26,7 +26,7 @@ const readJSON = async (p, fallback) => (existsSync(p) ? JSON.parse(await readFi
 // 讀到的活動暫存在 badges.json 的 "badgebase" 欄位。只補「沒有手動時間、也沒有 Drops 時間」的徽章，
 // 配對到的時間標記 source: "badgebase"，控制台會顯示「自動時間（BadgeBase）」，在控制台存檔確認後就變成手動時間。
 const BB_URL = "https://badgebase.de/ical/ical.ics";
-const BB_EVERY = 30 * 60 * 1000;
+const BB_EVERY = 10 * 60 * 1000; // 改動（2026-12-09）：30 → 10 分鐘，配合 Worker 每 5 分鐘觸發更新
 function icsUnfold(text) { return String(text).replace(/\r\n/g, "\n").replace(/\n[ \t]/g, ""); }
 const icsText = v => String(v ?? "").replace(/\\n/gi, "\n").replace(/\\([,;\\])/g, "$1").trim();
 function tzOffset(ms, tz) { // 這個時區在某個時間點比 UTC 快多少毫秒
