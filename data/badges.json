@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T04:18:41.725Z",
+ "updated_at": "2026-12-08T06:12:36.913Z",
  "count": 637,
  "badges": [
   {
@@ -1312,8 +1312,6 @@
     "game": "RuneScape: Dragonwilds",
     "start": "2026-12-08T12:00:00Z",
     "end": "2026-12-19T23:59:00Z",
-    "note": "此徽章通過在 RuneScape: Dragonwilds 分類中觀看實況主 60 分鐘獲得",
-    "note_extra": "This badge was earned by watching a streamer in the RuneScape: Dragonwilds category for 60 minutes",
     "source": "manual"
    },
    "notified": {},
@@ -14163,7 +14161,7 @@
   }
  ],
  "badgebase": {
-  "fetched_at": "2026-12-08T04:18:43.808Z",
+  "fetched_at": "2026-12-08T06:12:38.457Z",
   "events": [
    {
     "uid": "badge-28448476@badgebase.de",
