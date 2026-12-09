@@ -46,6 +46,8 @@ body{font-family:var(--f);font-weight:700;color:var(--text);font-variant-numeric
 .pk .lab{font-size:11px;padding:1px 6px;border-radius:4px;align-self:flex-start}
 .pk .lf{color:var(--free);background:rgba(92,224,168,.14)}.pk .ls{color:var(--sub);background:rgba(183,156,255,.16)}
 .pk .tm{white-space:normal}
+.pk .pc{font-size:10.5px;line-height:1.3;color:var(--poke)}
+.pk{gap:4px}
 .ft{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px}
 .ft em{font-style:normal;color:var(--cmd)}
 </style>
@@ -66,10 +68,10 @@ function tEn(iso){const u=at(iso,0),p=at(iso,-8),hm=t=>`${p2(t.getUTCHours())}:$
 const TX={
   zh:{kick:"TWITCH · 12/10 – 12/11",h:"兩天內 18 枚新徽章",cmd:"聊天室輸入",w:"看實況就能拿",s:"訂閱／贈訂",p:"寶可夢",
       t:tZh,rq:it=>it.rz.replace("觀看 ","看 ").replace(" 分鐘"," 分").replace("訂閱 ","").replace(" 次"," 次").replace("收看直播","看直播"),
-      pf:"每天看 20 分，累計 3 天",ps:"訂閱 1 次得精靈球",pt:"波加曼免費；可達鴨／呆呆獸／小卡比獸要訂閱",ft:`輸入 <em>${CMD}</em> 取得完整懶人包`,site:"台灣時間・xddbadge.com"},
+      pf:"每天看 20 分，累計 3 天",ps:"訂閱 1 次得精靈球",pc:"限 Pokémon／聊天／DJ／運動／音樂／藝術分類",pt:"波加曼免費；可達鴨／呆呆獸／小卡比獸要訂閱",ft:`輸入 <em>${CMD}</em> 取得完整懶人包`,site:"台灣時間・xddbadge.com"},
   en:{kick:"TWITCH · DEC 10 – 11",h:"18 New Badges",cmd:"TYPE IN CHAT",w:"Watch to unlock",s:"Sub / Gift",p:"Pokémon",
       t:tEn,rq:it=>it.re.replace("Watch ","").replace("Watch live","live"),
-      pf:"Watch 20 min/day × 3 days",ps:"1 sub = Poké Ball",pt:"",ft:`Type <em>${CMD}</em> for the full guide`,site:"xddbadge.com"}};
+      pf:"Watch 20 min/day × 3 days",ps:"1 sub = Poké Ball",pc:"Pokémon, Just Chatting, DJs, Sports, Music, Art",pt:"",ft:`Type <em>${CMD}</em> for the full guide`,site:"xddbadge.com"}};
 const item=(it,x)=>`<div class="it"><img src="${IMG(it.img)}" alt=""><div><span class="nr"><span class="nm">${it.n}</span><span class="rq">${x.rq(it)}</span></span><span class="tm">${x.t(it.st)}</span></div></div>`;
 for(const L of ["zh","en"]){const x=TX[L],F=DATA.items.filter(i=>i.k==="free"),S=DATA.items.filter(i=>i.k==="sub"),im=DATA.poke.imgs;
   document.getElementById(L).innerHTML=`
@@ -82,7 +84,7 @@ for(const L of ["zh","en"]){const x=TX[L],F=DATA.items.filter(i=>i.k==="free"),S
       <div class="pk">
         <span class="lab lf">${L==="zh"?"免費":"Free"}</span><div class="row"><img src="${IMG(im[0])}" alt=""><b>${L==="zh"?"波加曼":"Piplup"}</b></div><span>${x.pf}</span>
         <span class="lab ls">${L==="zh"?"訂閱":"Sub"}</span><div class="row">${im.slice(1).map(i=>`<img src="${IMG(i)}" alt="">`).join("")}</div><span>${x.ps}</span>
-        <span class="tm">${x.t(DATA.poke.st)}</span>
+        <span class="pc">${x.pc}</span><span class="tm">${x.t(DATA.poke.st)}</span>
       </div></div>
   </div>
   <div class="ft"><span>${x.ft}</span><span>${x.site}</span></div>`}
