@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T23:38:38.448Z",
+ "updated_at": "2026-12-09T09:33:39.180Z",
  "count": 637,
  "badges": [
   {
@@ -1303,8 +1303,8 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
-    "start": "2026-12-17T08:00:00.000Z",
-    "end": "2027-01-08T07:59:59.000Z",
+    "start": "2026-12-09T19:00:00.000Z",
+    "end": "2027-01-03T07:59:59.000Z",
     "source": "badgebase+manual",
     "auto_title": "💰 Rustmas 2026",
     "auto_url": "https://badgebase.de/b/28448476-rustmas-2026/",
@@ -14188,16 +14188,8 @@
   }
  ],
  "badgebase": {
-  "fetched_at": "2026-12-08T23:38:40.406Z",
+  "fetched_at": "2026-12-09T09:33:40.961Z",
   "events": [
-   {
-    "uid": "badge-28448476@badgebase.de",
-    "start": "2026-12-17T08:00:00.000Z",
-    "end": "2027-01-08T07:59:59.000Z",
-    "summary": "💰 Rustmas 2026",
-    "desc": "This badge was earned by subscribing or gifting a sub to a streamer in the Rust category during Rustmas 2026\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448476-rustmas-2026/\n\n— BadgeBase.de",
-    "url": "https://badgebase.de/b/28448476-rustmas-2026/"
-   },
    {
     "uid": "badge-28448470@badgebase.de",
     "start": "2026-12-14T08:00:00.000Z",
@@ -14317,6 +14309,14 @@
     "summary": "💰 D&D Mimic",
     "desc": "This badge was earned by subscribing or gifting a sub to a Dungeons & Dragons creator during the launch of D&D Dungeon Masters: Heroes of Baldur's Gate!\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448517-dnd-mimic/\n\n— BadgeBase.de",
     "url": "https://badgebase.de/b/28448517-dnd-mimic/"
+   },
+   {
+    "uid": "badge-28448476@badgebase.de",
+    "start": "2026-12-09T19:00:00.000Z",
+    "end": "2027-01-03T07:59:59.000Z",
+    "summary": "💰 Rustmas 2026",
+    "desc": "This badge was earned by subscribing or gifting a sub to a streamer in the Rust category during Rustmas 2026\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448476-rustmas-2026/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448476-rustmas-2026/"
    },
    {
     "uid": "badge-28448516@badgebase.de",
