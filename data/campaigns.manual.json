@@ -647,8 +647,11 @@
     "reviewed": true
   },
   "gold-recap/1": {
+    "start": "2026-12-08T15:00:00Z",
+    "end": "2027-01-08T14:59:00Z",
     "note": "透過觀看你的 2026 年 Twitch 回顧並觀看更多實況來獲得此徽章。傳奇！",
     "note_extra": "This badge was earned by viewing your 2026 Twitch Recap and watching even more streams. Legendary!",
+    "site_note": "單日觀看 Twitch 實況達 20 分鐘以上，累計 4 天\nWatch 20+ minutes of Twitch streams in a single day, across 4 days in total.",
     "type": "free",
     "reviewed": true
   },
