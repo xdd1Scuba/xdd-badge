@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>12/10–12/11 徽章懶人包 · OBS 小卡</title>
+<!--
+  OBS 瀏覽器來源：https://xddbadge.com/guide/2026-12-10/overlay.html
+  寬 640、高 360（1920×1080 畫面的 1/3）。
+  輪播：中文 10 秒 ⇄ 英文 10 秒（以時鐘對齊）。
+  網址參數（選用）：?zh=10&en=10 改秒數；?off=20 每輪後隱藏幾秒（預設 0）；?only=zh|en 固定一種語言；?cmd=!1210 改指令文字。
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@700;900&display=swap">
+<style>
+:root{--panel:#121822;--line:#2a3344;--text:#f2ead8;--muted:#a9b0bf;--accent:#ffb547;--free:#5ce0a8;--sub:#b79cff;--poke:#ffcb3d;--cmd:#ff5fa2;
+  --f:'Noto Sans TC','Noto Sans CJK TC','Microsoft JhengHei',sans-serif}
+html,body{margin:0;width:640px;height:360px;overflow:hidden;background:transparent}
+body{font-family:var(--f);font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+.card{position:absolute;inset:0;box-sizing:border-box;padding:14px 16px 12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateY(14px) scale(.98);transition:opacity .6s ease,transform .6s ease}
+.card.on{opacity:1;transform:none}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ttl{display:flex;flex-direction:column;gap:1px;min-width:0}
+.kick{font-size:11px;letter-spacing:.2em;color:var(--accent)}
+.h{font-size:23px;font-weight:900;line-height:1.15;white-space:nowrap;display:flex;align-items:center;gap:9px}
+.h::before{content:"";width:4px;height:21px;border-radius:2px;background:var(--accent)}
+.cmd{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px}
+.cmd b{font-size:26px;font-weight:900;line-height:1;padding:5px 12px 7px;border-radius:10px;background:var(--cmd);color:#1a0a12;box-shadow:0 0 0 3px rgba(255,95,162,.25)}
+.cmd span{font-size:10.5px;color:var(--cmd);letter-spacing:.06em}
+.cols{flex:1;display:grid;grid-template-columns:1.12fr 1.12fr .82fr;gap:10px;min-height:0}
+.col{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ch{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--c);border-bottom:1px solid var(--line);padding-bottom:3px;margin-bottom:1px}
+.ch i{font-style:normal;margin-left:auto;font-size:12px;padding:0 7px;border-radius:999px;background:color-mix(in srgb,var(--c) 18%,transparent)}
+.it{display:flex;align-items:center;gap:7px;min-width:0;height:37px}
+.it img{flex:none;width:30px;height:30px;object-fit:contain}
+.it div{display:flex;flex-direction:column;min-width:0;gap:1px}
+.nr{display:flex;align-items:center;gap:5px;min-width:0}
+.nm{font-size:13.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rq{flex:none;font-size:10.5px;line-height:1;padding:2px 5px;border-radius:4px;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
+.card[lang=en] .it{height:40px}.card[lang=en] .tm{font-size:10px;line-height:1.15}.card[lang=en] .nm{font-size:13px}.card[lang=en] .col{gap:2px}.card[lang=en] .h{font-size:22px}
+.tm{font-size:10.5px;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk{display:flex;flex-direction:column;gap:6px;font-size:11.5px;line-height:1.35;color:var(--muted)}
+.pk .row{display:flex;align-items:center;gap:3px}
+.pk img{width:30px;height:30px;object-fit:contain}
+.pk b{color:var(--text);font-size:12.5px}
+.pk .lab{font-size:11px;padding:1px 6px;border-radius:4px;align-self:flex-start}
+.pk .lf{color:var(--free);background:rgba(92,224,168,.14)}.pk .ls{color:var(--sub);background:rgba(183,156,255,.16)}
+.pk .tm{white-space:normal}
+.ft{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px}
+.ft em{font-style:normal;color:var(--cmd)}
+</style>
+</head>
+<body>
+<div class="card" id="zh" lang="zh-Hant"></div>
+<div class="card" id="en" lang="en"></div>
+<script>
+const DATA={"items": [{"k": "free", "n": "Xenoflora", "img": "e3e12ac0-d534-4f72-ac3c-b97bf10e075e", "g": "Warframe", "st": "2026-12-09T17:00:00Z", "rz": "觀看 30 分鐘", "re": "Watch 30 min"}, {"k": "free", "n": "D&D Red Dragon", "img": "8efc70c8-63d7-440a-924a-a0dd8324a0e0", "g": "Dungeons & Dragons", "st": "2026-12-10T02:30:00Z", "rz": "觀看 30 分鐘", "re": "Watch 30 min"}, {"k": "free", "n": "The CUBE", "img": "3e58ff41-b1e5-4019-b87d-10ddf220b9b1", "g": "The Game Awards 2026", "st": "2026-12-11T00:30:00Z", "rz": "收看直播", "re": "Watch live"}, {"k": "free", "n": "Extraction_in", "img": "bb2454a9-57b8-42e5-8fa1-d5f34d13438b", "g": "Escape from Tarkov", "st": "2026-12-11T08:00:00Z", "rz": "觀看 15 分鐘", "re": "Watch 15 min"}, {"k": "sub", "n": "Brysko", "img": "9d82910c-9391-42b5-b60b-de4f243e1c48", "g": "Warframe", "st": "2026-12-09T17:00:00Z", "rz": "訂閱 1 次", "re": "1 sub"}, {"k": "sub", "n": "D&D Mimic", "img": "f98071e7-39cd-40d0-9379-38af48edcb3b", "g": "Dungeons & Dragons", "st": "2026-12-09T20:00:00Z", "rz": "訂閱 1 次", "re": "1 sub"}, {"k": "sub", "n": "Rustmas 2026", "img": "5901a8f4-a868-42db-89ab-4cfde32099c0", "g": "Rust", "st": "2026-12-09T19:00:00Z", "rz": "訂閱 1 次", "re": "1 sub"}, {"k": "sub", "n": "Festive Gift", "img": "5b63e522-4e0b-4051-bf00-fdeaa7681d0c", "g": "Sea of Thieves", "st": "2026-12-11T08:00:00Z", "rz": "訂閱 2 次", "re": "2 subs"}, {"k": "sub", "n": "Festive Skull", "img": "65dd8be5-ce43-4edb-b51e-6b2e4894746b", "g": "Sea of Thieves", "st": "2026-12-11T08:00:00Z", "rz": "訂閱 3 次", "re": "3 subs"}], "poke": {"st": "2026-12-10T18:00:00Z", "imgs": ["6e915083-f23b-4cd3-ab99-516e47b7229a", "062343f5-b042-4347-b4e0-c488050eeecd", "5290dd39-b20b-466f-8bbf-3c5bf5f9e362", "4163706b-00b8-44ac-8421-e398a5f66f2a"]}};
+const P=new URLSearchParams(location.search),CMD=P.get("cmd")||"!1210";
+const IMG=id=>`https://static-cdn.jtvnw.net/badges/v1/${id}/3`;
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],p2=n=>String(n).padStart(2,"0");
+const at=(iso,h)=>new Date(Date.parse(iso)+h*36e5);
+// 中文：台灣時間；英文：UTC＋PST（日期不同時 PST 也寫日期）
+function tZh(iso){const t=at(iso,8);return `${t.getUTCMonth()+1}/${t.getUTCDate()} ${p2(t.getUTCHours())}:${p2(t.getUTCMinutes())}`}
+function tEn(iso){const u=at(iso,0),p=at(iso,-8),hm=t=>`${p2(t.getUTCHours())}:${p2(t.getUTCMinutes())}`,dm=t=>`${MON[t.getUTCMonth()]} ${t.getUTCDate()}`;
+  return `${dm(u)} ${hm(u)} UTC<br>${dm(p)} ${hm(p)} PST`}
+const TX={
+  zh:{kick:"TWITCH · 12/10 – 12/11",h:"兩天內 18 枚新徽章",cmd:"聊天室輸入",w:"看實況就能拿",s:"訂閱／贈訂",p:"寶可夢",
+      t:tZh,rq:it=>it.rz.replace("觀看 ","看 ").replace(" 分鐘"," 分").replace("訂閱 ","").replace(" 次"," 次").replace("收看直播","看直播"),
+      pf:"每天看 20 分，累計 3 天",ps:"訂閱 1 次得精靈球",pt:"波加曼免費；可達鴨／呆呆獸／小卡比獸要訂閱",ft:`輸入 <em>${CMD}</em> 取得完整懶人包`,site:"台灣時間・xddbadge.com"},
+  en:{kick:"TWITCH · DEC 10 – 11",h:"18 New Badges",cmd:"TYPE IN CHAT",w:"Watch to unlock",s:"Sub / Gift",p:"Pokémon",
+      t:tEn,rq:it=>it.re.replace("Watch ","").replace("Watch live","live"),
+      pf:"Watch 20 min/day × 3 days",ps:"1 sub = Poké Ball",pt:"",ft:`Type <em>${CMD}</em> for the full guide`,site:"xddbadge.com"}};
+const item=(it,x)=>`<div class="it"><img src="${IMG(it.img)}" alt=""><div><span class="nr"><span class="nm">${it.n}</span><span class="rq">${x.rq(it)}</span></span><span class="tm">${x.t(it.st)}</span></div></div>`;
+for(const L of ["zh","en"]){const x=TX[L],F=DATA.items.filter(i=>i.k==="free"),S=DATA.items.filter(i=>i.k==="sub"),im=DATA.poke.imgs;
+  document.getElementById(L).innerHTML=`
+  <div class="hd"><div class="ttl"><span class="kick">${x.kick}</span><span class="h">${x.h}</span></div>
+    <div class="cmd"><b>${CMD}</b><span>${x.cmd}</span></div></div>
+  <div class="cols">
+    <div class="col" style="--c:var(--free)"><div class="ch">${x.w}<i>${F.length}</i></div>${F.map(i=>item(i,x)).join("")}</div>
+    <div class="col" style="--c:var(--sub)"><div class="ch">${x.s}<i>${S.length}</i></div>${S.map(i=>item(i,x)).join("")}</div>
+    <div class="col" style="--c:var(--poke)"><div class="ch">${x.p}<i>9</i></div>
+      <div class="pk">
+        <span class="lab lf">${L==="zh"?"免費":"Free"}</span><div class="row"><img src="${IMG(im[0])}" alt=""><b>${L==="zh"?"波加曼":"Piplup"}</b></div><span>${x.pf}</span>
+        <span class="lab ls">${L==="zh"?"訂閱":"Sub"}</span><div class="row">${im.slice(1).map(i=>`<img src="${IMG(i)}" alt="">`).join("")}</div><span>${x.ps}</span>
+        <span class="tm">${x.t(DATA.poke.st)}</span>
+      </div></div>
+  </div>
+  <div class="ft"><span>${x.ft}</span><span>${x.site}</span></div>`}
+const num=(k,d)=>P.has(k)&&Number.isFinite(+P.get(k))?Math.max(0,+P.get(k)):d;
+const ZH=num("zh",10)||10,EN=num("en",10)||10,OFF=num("off",0),ONLY=P.get("only"),CYCLE=(ZH+EN+OFF)*1000;
+function tick(){let show=ONLY==="zh"||ONLY==="en"?ONLY:null;
+  if(!show){const t=Date.now()%CYCLE;show=t<ZH*1000?"zh":t<(ZH+EN)*1000?"en":null}
+  for(const L of ["zh","en"])document.getElementById(L).classList.toggle("on",L===show)}
+tick();setInterval(tick,250);
+</script>
+</body>
+</html>
