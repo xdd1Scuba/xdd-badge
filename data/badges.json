@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09T10:21:23.624Z",
+ "updated_at": "2026-12-09T10:21:51.692Z",
  "count": 637,
  "badges": [
   {
@@ -1053,6 +1053,8 @@
    "campaign": {
     "start": "2026-12-08T15:00:00Z",
     "end": "2027-01-08T14:59:00Z",
+    "note": "透過觀看你的 2026 年 Twitch 回顧與實況來獲得此徽章。",
+    "note_extra": "This badge was earned by viewing your 2026 Twitch Recap and watching streams.",
     "source": "manual"
    },
    "notified": {},
