@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09T09:33:39.180Z",
+ "updated_at": "2026-12-09T10:19:34.125Z",
  "count": 637,
  "badges": [
   {
@@ -1051,13 +1051,11 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
-    "start": "2026-12-08T15:00:00.000Z",
-    "end": "2027-01-08T14:59:59.000Z",
-    "source": "badgebase+manual",
-    "auto_title": "🆓 Purple Recap",
-    "auto_url": "https://badgebase.de/b/28448485-purple-recap/",
-    "note": "透過觀看你的 2026 年 Twitch 回顧與實況來獲得此徽章。",
-    "note_extra": "This badge was earned by viewing your 2026 Twitch Recap and watching streams.\n\nC"
+    "start": "2026-12-08T15:00:00Z",
+    "end": "2027-01-08T14:59:00Z",
+    "note": "單日觀看 Twitch 實況達 20 分鐘以上，累計 2 天",
+    "note_extra": "This badge was earned by viewing your 2026 Twitch Recap and watching streams.\n\nC",
+    "source": "manual"
    },
    "notified": {},
    "description_zh": "此徽章是透過觀看2026年Twitch Recap和觀看實況影片所獲得的。",
@@ -14188,7 +14186,7 @@
   }
  ],
  "badgebase": {
-  "fetched_at": "2026-12-09T09:33:40.961Z",
+  "fetched_at": "2026-12-09T10:19:35.637Z",
   "events": [
    {
     "uid": "badge-28448470@badgebase.de",
