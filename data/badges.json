@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09T10:22:06.178Z",
+ "updated_at": "2026-12-09T10:22:21.124Z",
  "count": 637,
  "badges": [
   {
@@ -1022,13 +1022,12 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
-    "start": "2026-12-08T15:00:00.000Z",
-    "end": "2027-01-08T14:59:59.000Z",
-    "source": "badgebase+manual",
-    "auto_title": "🆓 Gold Recap",
-    "auto_url": "https://badgebase.de/b/28448484-gold-recap/",
+    "start": "2026-12-08T15:00:00Z",
+    "end": "2027-01-08T14:59:00Z",
     "note": "透過觀看你的 2026 年 Twitch 回顧並觀看更多實況來獲得此徽章。傳奇！",
-    "note_extra": "This badge was earned by viewing your 2026 Twitch Recap and watching even more streams. Legendary!"
+    "note_extra": "This badge was earned by viewing your 2026 Twitch Recap and watching even more streams. Legendary!",
+    "site_note": "單日觀看 Twitch 實況達 20 分鐘以上，累計 4 天\nWatch 20+ minutes of Twitch streams in a single day, across 4 days in total.",
+    "source": "manual"
    },
    "notified": {},
    "description_zh": "此徽章是透過觀看2026年Twitch Recap和觀看更多實況影片所獲得的，傳奇般的成就！",
