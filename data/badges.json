@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T08:29:33.909Z",
+ "updated_at": "2026-12-10T08:29:50.246Z",
  "count": 637,
  "badges": [
   {
@@ -467,13 +467,12 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
-    "start": "2026-12-10T18:00:00.000Z",
-    "end": "2027-03-01T22:59:59.000Z",
-    "source": "badgebase+manual",
-    "auto_title": "🆓 Empoleon",
-    "auto_url": "https://badgebase.de/b/28448499-empoleon/",
+    "start": "2026-12-10T18:00:00Z",
+    "end": "2027-03-01T22:59:00Z",
     "note": "透過進化 2026 Twitch Winter Drops Fest 寶可夢徽章活動中的徽章來獲得此徽章。",
-    "note_extra": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign."
+    "note_extra": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
+    "site_note": "**由波皇子進化，不用訂閱（最終型態）**\n\n1. 波加曼 → 波皇子 → 帝王拿波，每一階段都是在活動分類每天看 20 分鐘、累計天數\n2. 活動分類：Pokémon、Just Chatting、DJs、Sports、Music、Art\n- 天數不需要連續\n- 進化期限：3/1",
+    "source": "manual"
    },
    "notified": {},
    "description_zh": "此徽章是通過2026年Twitch冬季掉落節的寶可夢聊天徽章活動升級徽章而獲得的。",
@@ -580,13 +579,12 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
-    "start": "2026-12-10T18:00:00.000Z",
-    "end": "2027-03-01T22:59:59.000Z",
-    "source": "badgebase+manual",
-    "auto_title": "🆓 Prinplup",
-    "auto_url": "https://badgebase.de/b/28448503-prinplup/",
+    "start": "2026-12-10T18:00:00Z",
+    "end": "2027-03-01T22:59:00Z",
     "note": "透過進化 2026 Twitch Winter Drops Fest 寶可夢徽章活動中的徽章來獲得此徽章。",
-    "note_extra": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign."
+    "note_extra": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
+    "site_note": "**由波加曼進化，不用訂閱**\n\n1. 先拿到波加曼（活動分類每天看 20 分鐘，累計 3 天）\n2. 繼續在活動分類每天看 20 分鐘、累計天數，波加曼就會進化成波皇子\n- 活動分類：Pokémon、Just Chatting、DJs、Sports、Music、Art\n- 天數不需要連續\n- 進化期限：3/1",
+    "source": "manual"
    },
    "notified": {},
    "description_zh": "此徽章是通過2026年Twitch冬季掉落節的寶可夢聊天徽章活動升級徽章而獲得的。",
