@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokémon Chat Badges Guide | X_D_D__ Badge Index</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0f17;--panel:#121826;--card:#161d2b;--line:#252e42;--tile:#1f2738;--tileb:#2c3650;--fg:#eef1f7;--muted:#9ba5ba;--gold:#f2b84b;--free:#34d399;--sub:#a78bfa;--soon:#4ea1ff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+body{font-family:'Noto Sans TC','Noto Sans CJK TC',system-ui,sans-serif;color:var(--fg);padding:20px 16px 48px}
+a{color:inherit;text-decoration:none}
+.page{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+.top .links{display:flex;gap:8px}.top .brand{color:var(--muted)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;font-weight:700}
+.top a{color:var(--gold);border:1px solid #3a3320;border-radius:999px;padding:8px 16px}
+.top a:hover{background:rgba(242,184,75,.12)}
+.tiles{display:inline-flex;align-items:center;gap:3px;vertical-align:middle}
+.t{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:38px;padding:0 4px;background:var(--tile);border:1px solid var(--tileb);border-radius:6px;color:var(--gold);font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+.sep{font-style:normal;color:var(--gold);font-size:22px;font-weight:900;padding:0 2px}
+header{display:flex;flex-direction:column;gap:26px;padding:32px 36px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.hrow{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.kicker{font-size:14px;font-weight:700;letter-spacing:.22em;color:var(--gold)}
+h1{margin:8px 0 10px;font-size:clamp(34px,6vw,56px);font-weight:900;line-height:1.1}
+.lead{margin:0;font-size:18px;font-weight:500;color:var(--muted)}
+.stats{display:flex;gap:22px}
+.stat{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--muted)}
+.stat .t{height:44px;min-width:30px;font-size:28px}
+.games{display:flex;flex-wrap:wrap;gap:10px;padding-top:22px;border-top:1px solid var(--line)}
+.games span{padding:6px 14px;border-radius:999px;background:#1a2133;border:1px solid var(--line);font-size:15px;font-weight:700}
+.games .tz{margin-left:auto;background:rgba(242,184,75,.12);border-color:transparent;color:var(--gold);font-size:13px;letter-spacing:.06em}
+section{display:flex;flex-direction:column;gap:18px}
+.sh{display:flex;align-items:center;gap:14px}
+.sh .bar{width:5px;height:26px;border-radius:3px;background:var(--c)}
+.sh h2{margin:0;font-size:26px;font-weight:900}
+.sh .en{font-size:15px;font-weight:700;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.sh .line{flex:1;height:1px;background:var(--line)}
+.sh .n{font-size:22px;font-weight:900;color:var(--c)}
+.desc{margin:0;padding-left:19px;font-size:17px;line-height:1.6;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.card{display:flex;gap:20px;align-items:center;padding:22px 24px;background:var(--card);border:1px solid var(--line);border-radius:14px;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--c);transform:translateY(-2px)}
+.card.free{--c:var(--free)}.card.sub{--c:var(--sub)}
+.art{flex:none;width:112px;height:112px;border-radius:12px;background:#1d2536;display:flex;align-items:center;justify-content:center}
+.art img{width:90px;height:90px;object-fit:contain}
+.info{display:flex;flex-direction:column;gap:6px;min-width:0}
+.game{align-self:flex-start;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);font-size:13px;font-weight:700;letter-spacing:.04em}
+.name{font-size:23px;font-weight:900;line-height:1.2}
+.req{font-size:18px;font-weight:700;display:flex;align-items:center;gap:8px;margin-top:4px}
+.req .t{height:32px;min-width:22px;font-size:19px}
+.how{font-size:14px;color:var(--muted);line-height:1.5}
+.when{font-size:14px;font-weight:700;color:var(--gold)}
+.when em{font-style:normal;display:inline-block;min-width:38px;margin-right:6px;padding:1px 6px;border-radius:5px;background:rgba(242,184,75,.14);font-size:12px;text-align:center}
+.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+.mini{display:flex;align-items:center;gap:14px;padding:12px 16px;background:var(--panel);border:1px dashed #2f6db0;border-radius:12px}
+.mini:hover{border-color:var(--soon)}
+.mini img{flex:none;width:52px;height:52px;object-fit:contain}
+.mini div{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.mname{font-size:17px;font-weight:900}
+.mhow{font-size:14px;color:var(--muted)}
+.mday{flex:none;text-align:right;line-height:1.4;white-space:nowrap;font-size:15px;font-weight:900;color:var(--soon);padding:4px 10px;border-radius:8px;background:rgba(78,161,255,.12)}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer a{color:var(--gold)}
+@media (max-width:600px){header{padding:24px 20px}.grid,.minis{grid-template-columns:1fr}.card{padding:18px}.art{width:88px;height:88px}.art img{width:72px;height:72px}.games .tz{margin-left:0}}
+
+:root{--poke:#ffcb05;--pblue:#2a75bb}
+body{background:radial-gradient(1200px 700px at 20% -10%,#1f4c99 0%,transparent 60%),var(--bg)}
+header.pk-h{background:linear-gradient(180deg,#2a75bb,#1a4f94);border:4px solid var(--poke);box-shadow:0 0 0 3px #1b3f86}
+header.pk-h .kicker{color:var(--poke)}
+header.pk-h h1{color:var(--poke);text-shadow:-3px -3px 0 #1b3f86,3px -3px 0 #1b3f86,-3px 3px 0 #1b3f86,3px 3px 0 #1b3f86,0 6px 0 #0e2552}
+header.pk-h .lead{color:#e6efff}
+header.pk-h .games{border-top-color:rgba(255,255,255,.2)}
+header.pk-h .games span{background:rgba(8,22,56,.45);border-color:rgba(255,203,5,.5)}
+.cmdbox{display:flex;flex-direction:column;align-items:center;gap:6px}
+.cmdbox b{font-size:40px;font-weight:900;line-height:1;padding:10px 18px 12px;border-radius:14px;background:#ff5fa2;color:#1a0a12;box-shadow:0 0 0 4px rgba(255,95,162,.3)}
+.cmdbox span{font-size:14px;font-weight:700;color:#ffd1e6}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.fact{padding:18px 20px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.fact small{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+.fact b{font-size:20px;font-weight:900;line-height:1.35}
+.fact em{font-style:normal;font-size:14px;color:var(--muted)}
+.fact.hl{border-color:rgba(255,203,5,.55);background:rgba(255,203,5,.07)}.fact.hl b{color:var(--poke)}
+.cats{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:16px 20px;border-radius:14px;background:var(--card);border:1px solid rgba(255,203,5,.5)}
+.cats span{padding:7px 16px;border-radius:999px;background:rgba(255,203,5,.14);font-size:17px;font-weight:900}
+.cats i{font-style:normal;margin-left:auto;font-size:14px;color:var(--muted)}
+.route{padding:24px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:inset 5px 0 0 var(--c);display:flex;flex-direction:column;gap:18px}
+.route.free{--c:var(--free)}.route.sub{--c:var(--sub)}
+.rh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.rh b{font-size:24px;font-weight:900;color:var(--c)}
+.rh span{padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);font-size:14px;font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.step{padding:14px 16px;border-radius:12px;background:#1d2536;display:flex;flex-direction:column;gap:8px}
+.step .no{font-size:13px;font-weight:900;color:var(--c);letter-spacing:.1em}
+.step .tx{font-size:16px;line-height:1.55}
+.step .tx b{color:var(--gold)}
+.mons{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mon{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 14px;border-radius:12px;background:#1d2536;min-width:120px}
+.mon:hover{outline:1px solid var(--c)}
+.mon img{width:72px;height:72px;object-fit:contain}
+.mon .n{font-size:16px;font-weight:900}.mon .z{font-size:13px;color:var(--muted)}
+.mon .tg{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.arw{font-size:30px;font-weight:900;color:var(--muted)}
+.ballrow{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.pball{flex:none;width:84px;height:84px;border-radius:50%;position:relative;background:linear-gradient(180deg,#e8423b 0 46%,#1a1a1a 46% 54%,#f3f3f3 54%);box-shadow:0 0 0 3px #1a1a1a inset}
+.pball::after{content:"";position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#f3f3f3;box-shadow:0 0 0 4px #1a1a1a}
+.evos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;flex:1;min-width:280px}
+.evo{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.faq{display:flex;flex-direction:column;gap:10px}
+.qa{padding:16px 20px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.qa b{display:block;font-size:17px;font-weight:900;margin-bottom:4px}
+.qa p{margin:0;font-size:15px;line-height:1.65;color:var(--muted)}
+.qa a{color:var(--gold);text-decoration:underline}
+@media (max-width:600px){.cmdbox b{font-size:30px}.mon{min-width:96px}.mon img{width:56px;height:56px}}
+</style>
+</head>
+<body>
+<div class="page">
+<nav class="top"><span class="brand">X_D_D__ Badge Index · Guide</span><span class="links"><a href="../">繁體中文</a><a href="https://xddbadge.com/">← Badge Index</a></span></nav>
+<header class="pk-h">
+  <div class="hrow">
+    <div><span class="kicker">TWITCH WINTER DROPS FEST · POKÉMON</span><h1>Pokémon Chat Badges Guide</h1><p class="lead">How to get all 9 badges: Piplup is free, subs get you a Poké Ball</p></div>
+    <div class="cmdbox"><b>!pokemon</b><span>TYPE IN CHAT</span></div>
+  </div>
+  <div class="games"><span>9 badges</span><span>Free path 3</span><span>Sub path 6</span><span class="tz">Times in UTC and PST (UTC−8)</span></div>
+</header>
+<div class="facts"><div class="fact hl"><small>Event</small><b>Thu Dec 10, 18:00 UTC<br>→ Thu Dec 31, 22:59 UTC</b><em>PST: Thu Dec 10, 10:00 → Thu Dec 31, 14:59</em></div><div class="fact"><small>Watch per day</small><b>20 minutes</b><em>In an event category · one day counts once</em></div><div class="fact"><small>Days</small><b>Don't need to be in a row</b><em>They just add up</em></div><div class="fact"><small>Deadlines</small><b>Open Poké Balls by Jan 30<br>Evolve by Mar 1, 2027</b></div></div>
+<div class="cats"><b style="color:var(--poke);font-size:18px;font-weight:900;margin-right:6px">Event categories</b><span>Pokémon</span><span>Just Chatting</span><span>DJs</span><span>Sports</span><span>Music</span><span>Art</span><i>Only these 6 categories count</i></div>
+<section class="route free">
+  <div class="rh"><b>Free path</b><span>No sub needed · up to 3 badges</span></div>
+  <div class="mons"><a class="mon" href="https://xddbadge.com/#b-piplup-v1"><img src="https://static-cdn.jtvnw.net/badges/v1/6e915083-f23b-4cd3-ab99-516e47b7229a/3" alt="Piplup" loading="lazy"><span class="n">Piplup</span><span class="tg">Free</span></a><span class="arw">›</span><a class="mon" href="https://xddbadge.com/#b-prinplup-v1"><img src="https://static-cdn.jtvnw.net/badges/v1/0624b98c-a99c-41fa-8335-0d91e73ad104/3" alt="Prinplup" loading="lazy"><span class="n">Prinplup</span><span class="tg">Evolve</span></a><span class="arw">›</span><a class="mon" href="https://xddbadge.com/#b-empoleon-v1"><img src="https://static-cdn.jtvnw.net/badges/v1/fd111d6c-715a-4b52-8d83-28a438a7d3d1/3" alt="Empoleon" loading="lazy"><span class="n">Empoleon</span><span class="tg">Evolve</span></a></div>
+  <div class="steps"><div class="step"><span class="no">STEP 1</span><span class="tx"><b>Watch 20 min a day</b> in an event category for <b>3 days</b> → get <b>Piplup</b></span></div><div class="step"><span class="no">STEP 2</span><span class="tx">Keep watching 20 min a day → evolves into <b>Prinplup</b></span></div><div class="step"><span class="no">STEP 3</span><span class="tx">Keep going → evolves into <b>Empoleon</b></span></div></div>
+</section>
+<section class="route sub">
+  <div class="rh"><b>Sub path</b><span>Sub or gift sub · random Poké Ball</span></div>
+  <div class="ballrow"><span class="pball"></span><span class="arw">›</span><div class="evos"><div class="evo"><a class="mon" href="https://xddbadge.com/#b-psyduck-v1"><img src="https://static-cdn.jtvnw.net/badges/v1/062343f5-b042-4347-b4e0-c488050eeecd/3" alt="Psyduck" loading="lazy"><span class="n">Psyduck</span><span class="tg">Sub</span></a><span class="arw">›</span><a class="mon" href="https://xddbadge.com/#b-golduck-v1"><img src="https://static-cdn.jtvnw.net/badges/v1/31e58b42-5431-4244-bc64-a0b0669576d3/3" alt="Golduck" loading="lazy"><span class="n">Golduck</span><span class="tg">Evolve</span></a></div><div class="evo"><a class="mon" href="https://xddbadge.com/#b-slowpoke-v1"><img src="https://static-cdn.jtvnw.net/badges/v1/5290dd39-b20b-466f-8bbf-3c5bf5f9e362/3" alt="Slowpoke" loading="lazy"><span class="n">Slowpoke</span><span class="tg">Sub</span></a><span class="arw">›</span><a class="mon" href="https://xddbadge.com/#b-slowbro-v1"><img src="https://static-cdn.jtvnw.net/badges/v1/8fbead8b-3535-47b3-a938-8e49eb738a12/3" alt="Slowbro" loading="lazy"><span class="n">Slowbro</span><span class="tg">Evolve</span></a></div><div class="evo"><a class="mon" href="https://xddbadge.com/#b-munchlax-v1"><img src="https://static-cdn.jtvnw.net/badges/v1/4163706b-00b8-44ac-8421-e398a5f66f2a/3" alt="Munchlax" loading="lazy"><span class="n">Munchlax</span><span class="tg">Sub</span></a><span class="arw">›</span><a class="mon" href="https://xddbadge.com/#b-snorlax-v1"><img src="https://static-cdn.jtvnw.net/badges/v1/482e3561-7121-4392-be67-c49d496ae670/3" alt="Snorlax" loading="lazy"><span class="n">Snorlax</span><span class="tg">Evolve</span></a></div></div></div>
+  <div class="steps"><div class="step"><span class="no">STEP 1</span><span class="tx"><b>Subscribe or gift a sub</b> in an event category → get a <b>Poké Ball</b></span></div><div class="step"><span class="no">STEP 2</span><span class="tx">Inside is a <b>random</b> Psyduck, Slowpoke or Munchlax</span></div><div class="step"><span class="no">STEP 3</span><span class="tx">Watch 20 min a day for <b>3 days</b> → <b>the ball opens</b></span></div><div class="step"><span class="no">STEP 4</span><span class="tx"><b>3 more days</b> → <b>it evolves</b></span></div></div>
+</section>
+<section style="--c:var(--gold)">
+  <div class="sh"><span class="bar"></span><h2>FAQ</h2><span class="en">Questions</span><span class="line"></span></div>
+  <div class="faq"><div class="qa"><b>Can one long session count as 3 days?</b><p>No. 20 minutes a day counts as one day — you need 3 different days.</p></div><div class="qa"><b>How do I get all three?</b><p>Poké Balls are random. Each extra sub or gift sub gives another ball, and each ball needs its own 3 days of watching to open.</p></div><div class="qa"><b>How many days for Prinplup and Empoleon?</b><p>Twitch only says “keep watching to evolve”. Keep watching 20 min a day in an event category.</p></div><div class="qa"><b>Do Prime subs count?</b><p>Not stated this time. Prime subs didn't count in the previous Pokémon event, so a regular or gift sub is the safer choice.</p></div><div class="qa"><b>Full rules?</b><p>Twitch Help: <a href="https://help.twitch.tv/s/article/pokemon-chat-badges">help.twitch.tv/s/article/pokemon-chat-badges</a></p></div></div>
+</section>
+<footer><span>Sources: Twitch Blog – Season of Give (Dec 1, 2026), Winter Drops Fest (Dec 4, 2026), Twitch API</span><span>Latest info for every badge: <a href="https://xddbadge.com/">xddbadge.com</a></span></footer>
+</div>
+</body>
+</html>
