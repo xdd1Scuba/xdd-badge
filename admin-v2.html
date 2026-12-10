@@ -306,10 +306,12 @@ details.more summary{cursor:pointer;font-size:14px;font-weight:700}
           </div>
           <div class="f full sitenote">
             <div class="hd"><b>徽章圖鑑網備註（Markdown）</b>
+              <div class="seg" id="fSiteLang"><button type="button" data-v="zh" aria-pressed="true">中文</button><button type="button" data-v="en" aria-pressed="false">English</button></div>
               <div class="seg" id="fSiteTab"><button type="button" data-v="edit" aria-pressed="true">編輯</button><button type="button" data-v="view" aria-pressed="false">預覽</button></div></div>
             <textarea id="fSite" rows="6" maxlength="2000" placeholder="例如：&#10;## 怎麼拿&#10;1. 到 **Aion 2** 分類訂閱或贈訂任一實況主&#10;2. 詳細請看 [官方公告](https://www.twitch.tv/drops/campaigns)"></textarea>
+            <textarea id="fSiteEn" rows="6" maxlength="2000" hidden placeholder="English note, e.g.&#10;## How to get it&#10;1. Subscribe or gift a sub in the **Aion 2** category"></textarea>
             <div class="mdpv" id="fSitePv" hidden></div>
-            <div class="hd"><span class="hint">顯示在徽章圖鑑網徽章頁的「取得方式備註」。<b>跟上面 Overlay 用的備註是分開的</b>，兩邊互不影響；留空＝網站不顯示備註。<br>支援：# 標題、**粗體**、*斜體*、~~刪除線~~、[文字](網址)、![說明](圖片網址)、- 清單、1. 編號清單、&gt; 引用、--- 分隔線、`程式碼`。空一行＝新段落。</span>
+            <div class="hd"><span class="hint">顯示在徽章圖鑑網徽章頁的「取得方式備註」。<b>跟上面 Overlay 用的備註是分開的</b>，兩邊互不影響；留空＝網站不顯示備註。<b>中文</b>給繁中、簡中介面；<b>English</b> 給英、日、韓、西介面（英文沒填時顯示中文）。<br>支援：# 標題、**粗體**、*斜體*、~~刪除線~~、[文字](網址)、![說明](圖片網址)、- 清單、1. 編號清單、&gt; 引用、--- 分隔線、`程式碼`。空一行＝新段落。</span>
               <span class="hint mono" id="fSiteN">0 / 2000</span></div>
             <div class="row"><button class="btn ghost" type="button" id="fSiteCopy">帶入 Overlay 備註</button></div>
           </div>
@@ -791,14 +793,22 @@ function md(src){
   if(code!==null)out+=`<pre><code>${code.join("\n")}</code></pre>`;
   all();return out;
 }
-function siteTab(v){document.querySelectorAll("#fSiteTab button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
-  const pv=v==="view";$("fSite").hidden=pv;$("fSitePv").hidden=!pv;if(pv)$("fSitePv").innerHTML=md($("fSite").value.trim())}
-function siteCount(){const n=$("fSite").value.length;$("fSiteN").textContent=n+" / 2000";$("fSiteN").style.color=n>1900?"var(--bad,#e5484d)":""}
+/* 網站備註分中文（site_note）與英文（site_note_en）兩份；SITE_L 決定目前編輯哪一份 */
+let SITE_L="zh", SITE_V="edit";
+const siteTa=()=>$(SITE_L==="en"?"fSiteEn":"fSite");
+function siteTab(v){SITE_V=v;document.querySelectorAll("#fSiteTab button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
+  const pv=v==="view";$("fSite").hidden=pv||SITE_L!=="zh";$("fSiteEn").hidden=pv||SITE_L!=="en";$("fSitePv").hidden=!pv;if(pv)$("fSitePv").innerHTML=md(siteTa().value.trim())}
+function siteLang(l){SITE_L=l;document.querySelectorAll("#fSiteLang button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.v===l);
+  const has=$(b.dataset.v==="en"?"fSiteEn":"fSite").value.trim();b.textContent=(b.dataset.v==="en"?"English":"中文")+(has?" ●":"")});siteTab(SITE_V);siteCount()}
+function siteCount(){const n=siteTa().value.length;$("fSiteN").textContent=n+" / 2000";$("fSiteN").style.color=n>1900?"var(--bad,#e5484d)":""}
 $("fSiteTab").addEventListener("click",e=>{const b=e.target.closest("button");if(b)siteTab(b.dataset.v)});
-$("fSite").addEventListener("input",siteCount);
+$("fSiteLang").addEventListener("click",e=>{const b=e.target.closest("button");if(b)siteLang(b.dataset.v)});
+$("fSite").addEventListener("input",siteCount);$("fSiteEn").addEventListener("input",siteCount);
 /* 方便起見：把 Overlay 的備註（中文＋英文）複製一份過來，之後兩邊各改各的 */
-$("fSiteCopy").onclick=()=>{const t=(noteMode==="custom"?[$("fNote").value.trim(),$("fNote2").value.trim()]:noteMode==="auto"?officialNotes(cur):[]).filter(Boolean).join("\n\n");if(!t)return;
-  const ta=$("fSite");ta.value=ta.value.trim()?ta.value.replace(/\s+$/,"")+"\n\n"+t:t;siteCount();siteTab("edit");ta.focus()};
+// 中文分頁帶入 Overlay 備註（中文），English 分頁帶入備註 2（英文）
+$("fSiteCopy").onclick=()=>{const src=noteMode==="custom"?[$("fNote").value.trim(),$("fNote2").value.trim()]:noteMode==="auto"?officialNotes(cur):["",""];
+  const t=(SITE_L==="en"?src[1]||src[0]:src[0]||src[1]);if(!t)return;
+  const ta=siteTa();ta.value=ta.value.trim()?ta.value.replace(/\s+$/,"")+"\n\n"+t:t;siteCount();siteTab("edit");ta.focus();ta.dispatchEvent(new Event("input",{bubbles:true}))};
 function setCmd(on,text){$("fCmdOn").checked=on;if(text!==undefined)$("fCmd").value=text;$("fCmd").hidden=!on;$("cmdHint").hidden=!on}
 document.addEventListener("change",e=>{if(e.target.id==="fCmdOn"){setCmd(e.target.checked);if(e.target.checked)$("fCmd").focus()}});
 function setReq(v){req=v;document.querySelectorAll("#fReq button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===v));
@@ -844,7 +854,7 @@ function pick(k){
   else {$("fNum").value=15;setReq("other")}
   setType(e.type||""); setCol(e.column||"");
   setNote(!!(e.note||e.note_extra), e.note||"", e.note_extra||""); setNoteMode(e.note_mode==="off"?"off":(e.note||e.note_extra)?"custom":"auto"); setCmd(!!e.cmd, e.cmd||"");
-  $("fSite").value=e.site_note||""; siteTab("edit"); siteCount();
+  $("fSite").value=e.site_note||""; $("fSiteEn").value=e.site_note_en||""; SITE_V="edit"; siteLang("zh");
   fTags=new Set(String(e.tags||"").split(",").filter(Boolean)); fTagManual=!!e.tags_manual; fTagsRender();
   $("err").hidden=true; $("fMsg").textContent="";
   renderList();
@@ -908,6 +918,7 @@ function buildEntry(reviewed){
   if(noteMode==="off")o.note_mode="off";
   if(cmdOn&&cmd)o.cmd=cmd;
   const sn=$("fSite").value.replace(/\s+$/,""); if(sn.trim())o.site_note=sn; // 網站備註（Markdown，跟 Overlay 的備註分開）
+  const se=$("fSiteEn").value.replace(/\s+$/,""); if(se.trim())o.site_note_en=se; // 網站備註英文版（英日韓西介面顯示）
   const tg=(GM?.tags||[]).map(x=>x.k).filter(k=>fTags.has(k)&&(fTagManual||!isBuiltin(k))); // 依標籤順序存
   if(tg.length)o.tags=tg.join(","); if(fTagManual)o.tags_manual=true;
   if(type)o.type=type;
@@ -929,9 +940,9 @@ function formCommit(){formTimer=null;if(!cur)return;
   renderAll();pvSendManual();scheduleSave();
   $("fMsg").textContent="已自動儲存（Ctrl+Z 復原）";
 }
-$("form").addEventListener("input",e=>{if(e.target.closest("#fSiteTab"))return;formSoon(e.target.matches("textarea,input[type=text],input[type=search],input[type=number]")?1000:500)});
+$("form").addEventListener("input",e=>{if(e.target.closest("#fSiteTab,#fSiteLang"))return;formSoon(e.target.matches("textarea,input[type=text],input[type=search],input[type=number]")?1000:500)});
 $("form").addEventListener("change",()=>formSoon(300));
-$("form").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.type==="submit"||b.id==="fClear"||b.closest("#fSiteTab"))return;formSoon(300)});
+$("form").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.type==="submit"||b.id==="fClear"||b.closest("#fSiteTab,#fSiteLang"))return;formSoon(300)});
 /* 「確認無誤」＝標記已檢查（並跳到下一個待確認的徽章）；「改回未確認」＝取消標記 */
 $("form").addEventListener("submit",e=>{
   e.preventDefault(); if(!cur) return;
