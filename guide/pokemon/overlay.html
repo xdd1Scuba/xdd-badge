@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>寶可夢徽章倒數 · OBS 小卡</title>
+<!--
+  OBS 瀏覽器來源：https://xddbadge.com/guide/pokemon/overlay.html
+  寬 640、高 300。背景透明（小卡本身是寶可夢藍底黃框）。
+  開始前倒數到開始；開始後倒數到結束；結束後顯示「活動已結束」。
+  中文 10 秒 ⇄ 英文 10 秒（依時鐘對齊）。網址參數：?zh=10&en=10、?only=zh|en、?cmd=!pokemon
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@700;900&display=swap">
+<style>
+:root{--y:#ffcb05;--b:#2a75bb;--bd:#1b3f86;--nv:#0e2552;--cmd:#ff5fa2;--f:'Noto Sans TC','Noto Sans CJK TC','Microsoft JhengHei',sans-serif}
+html,body{margin:0;width:640px;height:300px;overflow:hidden;background:transparent}
+body{font-family:var(--f);font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.card{position:absolute;inset:6px;box-sizing:border-box;border-radius:18px;padding:14px 18px 14px;display:flex;flex-direction:column;gap:10px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='4'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3Cpath d='M10 30h40'/%3E%3Ccircle cx='30' cy='30' r='6'/%3E%3Ccircle cx='90' cy='90' r='20'/%3E%3Cpath d='M70 90h40'/%3E%3Ccircle cx='90' cy='90' r='6'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg,#2f80c8 0%,#1f5aa3 55%,#173f7a 100%);
+  border:4px solid var(--y);box-shadow:0 0 0 3px var(--bd),0 8px 20px rgba(0,0,0,.35)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ttl{font-size:34px;font-weight:900;line-height:1;color:var(--y);letter-spacing:.04em;white-space:nowrap;
+  text-shadow:-3px -3px 0 var(--bd),3px -3px 0 var(--bd),-3px 3px 0 var(--bd),3px 3px 0 var(--bd),0 5px 0 var(--nv)}
+.cmd{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px}
+.cmd b{font-size:26px;font-weight:900;line-height:1;padding:6px 12px 8px;border-radius:10px;background:var(--cmd);color:#1a0a12;box-shadow:0 0 0 3px rgba(255,95,162,.3)}
+.cmd span{font-size:11px;color:#ffd1e6;letter-spacing:.06em}
+.mons{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;padding:8px 6px;border-radius:12px;background:rgba(8,22,56,.45)}
+.mons img{width:100%;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+.cd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding:8px 12px;border-radius:12px;background:rgba(255,203,5,.14);border:1px solid rgba(255,203,5,.6)}
+.cd .lb{display:flex;flex-direction:column;gap:2px}
+.cd .lb b{font-size:17px;color:var(--y)}
+.cd .lb small{font-size:12px;color:#d7e6ff}
+.flap{display:flex;align-items:center;gap:3px}
+.flap i{font-style:normal;display:inline-grid;place-items:center;min-width:24px;height:38px;padding:0 3px;border-radius:6px;background:linear-gradient(180deg,#fff 0 49%,#d9d9d9 49% 51%,#f1f1f1 51%);color:var(--nv);font-size:26px;font-weight:900;line-height:1}
+.flap i.u{background:none;min-width:auto;color:var(--y);font-size:17px;padding:0 4px 0 1px}
+.flap i.s{background:none;min-width:auto;color:var(--y);font-size:24px;padding:0 1px}
+.end{font-size:22px;color:var(--y)}
+.lang{transition:opacity .4s}.lang.hide{opacity:0}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top"><span class="ttl lang" id="ttl"></span><span class="cmd"><b id="cmd"></b><span class="lang" id="cmdL"></span></span></div>
+  <div class="mons" id="mons"></div>
+  <div class="cd"><span class="lb lang"><b id="lb"></b><small id="rg"></small></span><span class="flap" id="fl"></span></div>
+</div>
+<script>
+const MONS=[{"k": "piplup", "n": "Piplup", "img": "https://static-cdn.jtvnw.net/badges/v1/6e915083-f23b-4cd3-ab99-516e47b7229a/3"}, {"k": "prinplup", "n": "Prinplup", "img": "https://static-cdn.jtvnw.net/badges/v1/0624b98c-a99c-41fa-8335-0d91e73ad104/3"}, {"k": "empoleon", "n": "Empoleon", "img": "https://static-cdn.jtvnw.net/badges/v1/fd111d6c-715a-4b52-8d83-28a438a7d3d1/3"}, {"k": "psyduck", "n": "Psyduck", "img": "https://static-cdn.jtvnw.net/badges/v1/062343f5-b042-4347-b4e0-c488050eeecd/3"}, {"k": "golduck", "n": "Golduck", "img": "https://static-cdn.jtvnw.net/badges/v1/31e58b42-5431-4244-bc64-a0b0669576d3/3"}, {"k": "slowpoke", "n": "Slowpoke", "img": "https://static-cdn.jtvnw.net/badges/v1/5290dd39-b20b-466f-8bbf-3c5bf5f9e362/3"}, {"k": "slowbro", "n": "Slowbro", "img": "https://static-cdn.jtvnw.net/badges/v1/8fbead8b-3535-47b3-a938-8e49eb738a12/3"}, {"k": "munchlax", "n": "Munchlax", "img": "https://static-cdn.jtvnw.net/badges/v1/4163706b-00b8-44ac-8421-e398a5f66f2a/3"}, {"k": "snorlax", "n": "Snorlax", "img": "https://static-cdn.jtvnw.net/badges/v1/482e3561-7121-4392-be67-c49d496ae670/3"}], START=Date.parse("2026-12-10T18:00:00.000Z"), END=Date.parse("2026-12-31T22:59:59.000Z");
+const P=new URLSearchParams(location.search), CMD=P.get("cmd")||"!pokemon";
+document.getElementById("cmd").textContent=CMD;
+document.getElementById("mons").innerHTML=MONS.map(m=>`<img src="${m.img}" alt="${m.n}" title="${m.n}">`).join("");
+const p2=n=>String(n).padStart(2,"0"), MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const tw=ms=>{const d=new Date(ms+8*36e5);return `${d.getUTCMonth()+1}/${d.getUTCDate()} ${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}`};
+const ut=ms=>{const d=new Date(ms);return `${MON[d.getUTCMonth()]} ${d.getUTCDate()} ${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}`};
+const TX={zh:{t:"寶可夢徽章",c:"聊天室輸入",before:"距離開始",live:"活動進行中・剩餘",ended:"活動已結束",d:"天",rg:()=>`${tw(START)} → ${tw(END)}（台灣時間）`},
+          en:{t:"Pokémon Badges",c:"TYPE IN CHAT",before:"Starts in",live:"Live now · ends in",ended:"Event ended",d:"d",rg:()=>`${ut(START)} → ${ut(END)} UTC`}};
+let L="zh";
+function render(){const x=TX[L],n=Date.now();
+  document.getElementById("ttl").textContent=x.t;document.getElementById("cmdL").textContent=x.c;document.getElementById("rg").textContent=x.rg();
+  const st=n<START?"before":n<END?"live":"ended";document.getElementById("lb").textContent=x[st];
+  const fl=document.getElementById("fl");
+  if(st==="ended"){fl.innerHTML="";return}
+  let ms=(st==="before"?START:END)-n;const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);
+  const dig=t=>[...t].map(c=>`<i>${c}</i>`).join("");
+  fl.innerHTML=(d?dig(String(d))+`<i class="u">${x.d}</i>`:"")+dig(p2(h))+`<i class="s">:</i>`+dig(p2(m))+`<i class="s">:</i>`+dig(p2(s))}
+const num=(k,d)=>P.has(k)&&+P.get(k)>0?+P.get(k):d, ZH=num("zh",10), EN=num("en",10), ONLY=P.get("only");
+function tick(){const want=ONLY==="zh"||ONLY==="en"?ONLY:(Date.now()%((ZH+EN)*1000)<ZH*1000?"zh":"en");
+  if(want!==L){document.querySelectorAll(".lang").forEach(e=>e.classList.add("hide"));setTimeout(()=>{L=want;render();document.querySelectorAll(".lang").forEach(e=>e.classList.remove("hide"))},400)}
+  else render()}
+render();tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
