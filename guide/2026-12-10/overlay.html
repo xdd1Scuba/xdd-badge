@@ -68,10 +68,10 @@ function tEn(iso){const u=at(iso,0),p=at(iso,-8),hm=t=>`${p2(t.getUTCHours())}:$
 const TX={
   zh:{kick:"TWITCH · 12/10 – 12/11",h:"兩天內 18 枚新徽章",cmd:"聊天室輸入",w:"看實況就能拿",s:"訂閱／贈訂",p:"寶可夢",
       t:tZh,rq:it=>it.rz.replace("觀看 ","看 ").replace(" 分鐘"," 分").replace("訂閱 ","").replace(" 次"," 次").replace("收看直播","看直播"),
-      pf:"每天看 20 分，累計 3 天",ps:"訂閱 1 次得精靈球",pc:"限 Pokémon／聊天／DJ／運動／音樂／藝術分類",pt:"波加曼免費；可達鴨／呆呆獸／小卡比獸要訂閱",ft:`輸入 <em>${CMD}</em> 取得完整懶人包`,site:"台灣時間・xddbadge.com"},
+      pf:"每天看 20 分，累計 3 天",ps:"訂閱 1 次得超級球",pc:"限 Pokémon／聊天／DJ／運動／音樂／藝術分類",pt:"波加曼免費；可達鴨／呆呆獸／小卡比獸要訂閱",ft:`輸入 <em>${CMD}</em> 取得完整懶人包`,site:"台灣時間・xddbadge.com"},
   en:{kick:"TWITCH · DEC 10 – 11",h:"18 New Badges",cmd:"TYPE IN CHAT",w:"Watch to unlock",s:"Sub / Gift",p:"Pokémon",
       t:tEn,rq:it=>it.re.replace("Watch ","").replace("Watch live","live"),
-      pf:"Watch 20 min/day × 3 days",ps:"1 sub = Poké Ball",pc:"Pokémon, Just Chatting, DJs, Sports, Music, Art",pt:"",ft:`Type <em>${CMD}</em> for the full guide`,site:"xddbadge.com"}};
+      pf:"Watch 20 min/day × 3 days",ps:"1 sub = Great Ball",pc:"Pokémon, Just Chatting, DJs, Sports, Music, Art",pt:"",ft:`Type <em>${CMD}</em> for the full guide`,site:"xddbadge.com"}};
 const item=(it,x)=>`<div class="it"><img src="${IMG(it.img)}" alt=""><div><span class="nr"><span class="nm">${it.n}</span><span class="rq">${x.rq(it)}</span></span><span class="tm">${(L=>L==="zh"?it.tzh:it.ten)(x===TX.zh?"zh":"en")||x.t(it.st)}</span></div></div>`;
 for(const L of ["zh","en"]){const x=TX[L],F=DATA.items.filter(i=>i.k==="free"),S=DATA.items.filter(i=>i.k==="sub"),im=DATA.poke.imgs;
   document.getElementById(L).innerHTML=`
