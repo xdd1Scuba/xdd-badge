@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T08:36:21.092Z",
+ "updated_at": "2026-12-10T08:36:50.194Z",
  "count": 637,
  "badges": [
   {
@@ -667,13 +667,12 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
-    "start": "2026-12-10T18:00:00.000Z",
-    "end": "2026-12-31T22:59:59.000Z",
-    "source": "badgebase+manual",
-    "auto_title": "💰 Slowpoke",
-    "auto_url": "https://badgebase.de/b/28448506-slowpoke/",
+    "start": "2026-12-10T18:00:00Z",
+    "end": "2026-12-31T22:59:00Z",
     "note": "於 2026 Twitch Winter Drops Fest 寶可夢徽章活動期間獲得此徽章。",
-    "note_extra": "This badge was earned during the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign."
+    "note_extra": "This badge was earned during the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
+    "site_note_en": "**Sub or gift sub (random Poké Ball)**\n\n1. **Subscribe or gift a sub** in an event category (Dec 10, 18:00 – Dec 31, 22:59 UTC) → get a Poké Ball\n2. The ball holds a **random** Psyduck, Slowpoke or Munchlax\n3. **Watch 20 min a day for 3 days** in an event category → the ball opens\n- Event categories: Pokémon, Just Chatting, DJs, Sports, Music, Art\n- Days don't need to be consecutive\n- **Open your Poké Ball by Jan 30, 2027**\n- 3 more days of watching evolves it into Slowbro",
+    "source": "manual"
    },
    "notified": {},
    "description_zh": "此徽章是在2026年Twitch冬季掉落節的寶可夢聊天徽章活動中獲得的。",
