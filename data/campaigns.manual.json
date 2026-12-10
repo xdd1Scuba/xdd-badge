@@ -515,8 +515,11 @@
     "minutes": 15
   },
   "empoleon/1": {
+    "start": "2026-12-10T18:00:00Z",
+    "end": "2027-03-01T22:59:00Z",
     "note": "透過進化 2026 Twitch Winter Drops Fest 寶可夢徽章活動中的徽章來獲得此徽章。",
     "note_extra": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
+    "site_note": "**由波皇子進化，不用訂閱（最終型態）**\n\n1. 波加曼 → 波皇子 → 帝王拿波，每一階段都是在活動分類每天看 20 分鐘、累計天數\n2. 活動分類：Pokémon、Just Chatting、DJs、Sports、Music、Art\n- 天數不需要連續\n- 進化期限：3/1",
     "reviewed": true
   },
   "extractionin/1": {
