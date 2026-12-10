@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T15:02:14.754Z",
+ "updated_at": "2026-12-10T15:03:02.067Z",
  "count": 637,
  "badges": [
   {
@@ -1245,12 +1245,10 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
-    "start": "2026-12-11T08:00:00.000Z",
-    "end": "2026-12-31T07:59:59.000Z",
-    "source": "badgebase+manual",
-    "auto_title": "💰 Festive Gift",
-    "auto_url": "https://badgebase.de/b/28448477-festive-gift/",
-    "game": "Sea of Thieves"
+    "game": "Sea of Thieves",
+    "start": "2026-12-11T10:00:00Z",
+    "end": "2026-12-30T07:59:00Z",
+    "source": "manual"
    },
    "notified": {},
    "description_zh": "此徽章是在 Sea of Thieves 分類的實況主頻道於 Festival of Giving 期間訂閱或贈訂兩份訂閱後獲得的。",
