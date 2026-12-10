@@ -161,8 +161,10 @@ html.transparent #stage{background:none!important}
 .how{font-size:18px;line-height:1.45;color:var(--muted)}
 .how em{font-style:normal;color:var(--text)}
 .ball{display:flex;align-items:center;gap:12px}
-.pball{flex:none;width:62px;height:62px;border-radius:50%;position:relative;background:linear-gradient(180deg,#e8423b 0 47%,#1a1a1a 47% 53%,#f3f3f3 53%);box-shadow:0 0 0 2px #1a1a1a inset}
-.pball::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#f3f3f3;box-shadow:0 0 0 3px #1a1a1a}
+.ballsvg{flex:none;display:block}
+.bcol{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px}.bcol span{font-size:13px;color:var(--muted);white-space:nowrap}
+.panel.poke .ph .pcmd{font-style:normal;font-size:26px;font-weight:900;line-height:1;padding:5px 12px 7px;border-radius:10px;background:#ff5fa2;color:#1a0a12;box-shadow:0 0 0 3px rgba(255,95,162,.35);letter-spacing:0}
+.chain .bcol{align-self:center;margin-top:-26px}
 .pairs{flex:1;display:flex;flex-direction:column;gap:4px}
 .pair{display:flex;align-items:center;gap:6px}
 .pair img{width:50px;height:50px;object-fit:contain}
@@ -239,7 +241,7 @@ html.pv-edit .wg.off{opacity:.35}
   <div class="cols">
     <!-- 寶可夢說明（取代原本的「即將開始・即將結束」與聊天室） -->
     <section class="panel poke" id="pokePanel" style="--c:var(--poke)">
-      <div class="ph"><b><span class="zh">寶可夢聊天徽章</span><span class="en">Pokémon Chat Badges</span></b><em>9</em></div>
+      <div class="ph"><b><span class="zh">寶可夢聊天徽章</span><span class="en">Pokémon Chat Badges</span></b><i class="pcmd">!pokemon</i></div>
       <div class="pbody" id="pokeBody"></div>
     </section>
     <section class="panel chat" id="chatPanel" hidden></section>
@@ -446,6 +448,8 @@ function refresh(){
 /* ---------- 寶可夢說明欄 ---------- */
 const POKE_IDS=new Set(["piplup","prinplup","empoleon","psyduck","golduck","slowpoke","slowbro","munchlax","snorlax"]);
 const POKE_COLS=[31,34.5,34.5];
+// 免費路線是精靈球（Poké Ball，紅），訂閱路線是超級球（Great Ball，藍底紅翼）
+const BALL_P='<svg class="ballsvg" width="44" height="44" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="#f4f4f4"/><path d="M5 50a45 45 0 0 1 90 0z" fill="#e8423b"/><rect x="5" y="46" width="90" height="8" fill="#1a1a1a"/><circle cx="50" cy="50" r="45" fill="none" stroke="#1a1a1a" stroke-width="6"/><circle cx="50" cy="50" r="13" fill="#f4f4f4" stroke="#1a1a1a" stroke-width="6"/></svg>', BALL_G='<svg class="ballsvg" width="64" height="64" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="#f4f4f4"/><path d="M5 50a45 45 0 0 1 90 0z" fill="#2f7ad8"/><path d="M14 30 L30 10 L42 34 Z" fill="#e8423b"/><path d="M86 30 L70 10 L58 34 Z" fill="#e8423b"/><rect x="5" y="46" width="90" height="8" fill="#1a1a1a"/><circle cx="50" cy="50" r="45" fill="none" stroke="#1a1a1a" stroke-width="6"/><circle cx="50" cy="50" r="13" fill="#f4f4f4" stroke="#1a1a1a" stroke-width="6"/></svg>';
 const PZ={piplup:"波加曼",prinplup:"波皇子",empoleon:"帝王拿波",psyduck:"可達鴨",golduck:"哥達鴨",slowpoke:"呆呆獸",slowbro:"呆殼獸",munchlax:"小卡比獸",snorlax:"卡比獸"};
 const pb=id=>(DB?.badges||[]).find(b=>b.set_id===id);
 const pimg=id=>{const b=pb(id);return `<img src="${esc(b?.image_url_4x||b?.image_url_2x||"")}" alt="">`};
@@ -464,12 +468,12 @@ function renderPoke(){
     <div class="pcat"><div class="t">${L2("活動分類（只有這些分類算）","Event categories (only these count)")}</div>
       <div class="chips">${["Pokémon","Just Chatting","DJs","Sports","Music","Art"].map(x=>`<span>${x}</span>`).join("")}</div></div>
     <div class="path f"><div class="pt"><b>${L2("免費路線","Free path")}</b><span>${L2("不用訂閱","No sub needed")}</span></div>
-      <div class="chain">${pm("piplup")}<span class="arw">›</span>${pm("prinplup")}<span class="arw">›</span>${pm("empoleon")}</div>
-      <div class="how">${L2("每天看 <em>20 分鐘</em>，累計 <em>3 天</em> → 波加曼<br>繼續看 → 進化成波皇子、帝王拿波","Watch <em>20 min a day</em> for <em>3 days</em> → Piplup<br>Keep watching to evolve it")}</div></div>
+      <div class="chain"><div class="bcol">${BALL_P}<span>${L2("精靈球","Poké Ball")}</span></div><span class="arw">›</span>${pm("piplup")}<span class="arw">›</span>${pm("prinplup")}<span class="arw">›</span>${pm("empoleon")}</div>
+      <div class="how">${L2("每天看 <em>20 分鐘</em>，累計 <em>3 天</em> → 精靈球打開得到波加曼<br>繼續看 → 進化成波皇子、帝王拿波","Watch <em>20 min a day</em> for <em>3 days</em> → Poké Ball opens: Piplup<br>Keep watching to evolve it")}</div></div>
     <div class="path s"><div class="pt"><b>${L2("訂閱路線","Sub path")}</b><span>${L2("訂閱或贈訂 1 次","Sub or gift 1")}</span></div>
-      <div class="ball"><span class="pball"></span><div class="pairs">${pair("psyduck","golduck")}${pair("slowpoke","slowbro")}${pair("munchlax","snorlax")}</div></div>
-      <div class="how">${L2("訂閱／贈訂 → 得到<em>精靈球</em>（隨機一隻）<br>看 3 天打開 → 再看 3 天進化","Sub / gift → get a <em>Poké Ball</em> (random)<br>Watch 3 days to open → 3 more to evolve")}</div></div>
-    <div class="pfoot">${L2("天數不需要連續・精靈球 1/30 前打開・3/1 前完成進化","Days don't need to be in a row · Open by Jan 30 · Evolve by Mar 1")}</div>`;
+      <div class="ball"><div class="bcol">${BALL_G}<span>${L2("超級球","Great Ball")}</span></div><div class="pairs">${pair("psyduck","golduck")}${pair("slowpoke","slowbro")}${pair("munchlax","snorlax")}</div></div>
+      <div class="how">${L2("訂閱／贈訂 → 得到<em>超級球</em>（隨機一隻）<br>看 3 天打開 → 再看 3 天進化","Sub / gift → get a <em>Great Ball</em> (random)<br>Watch 3 days to open → 3 more to evolve")}</div></div>
+    <div class="pfoot">${L2("天數不需要連續・球要在 1/30 前打開・3/1 前完成進化","Days don't need to be in a row · Open by Jan 30 · Evolve by Mar 1")}</div>`;
   pokeTick();
 }
 function pokeTick(){} // 寶可夢版不顯示倒數（使用者要求拿掉）
