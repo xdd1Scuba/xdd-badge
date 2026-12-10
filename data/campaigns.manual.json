@@ -937,8 +937,11 @@
     "reviewed": true
   },
   "prinplup/1": {
+    "start": "2026-12-10T18:00:00Z",
+    "end": "2027-03-01T22:59:00Z",
     "note": "透過進化 2026 Twitch Winter Drops Fest 寶可夢徽章活動中的徽章來獲得此徽章。",
     "note_extra": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
+    "site_note": "**由波加曼進化，不用訂閱**\n\n1. 先拿到波加曼（活動分類每天看 20 分鐘，累計 3 天）\n2. 繼續在活動分類每天看 20 分鐘、累計天數，波加曼就會進化成波皇子\n- 活動分類：Pokémon、Just Chatting、DJs、Sports、Music、Art\n- 天數不需要連續\n- 進化期限：3/1",
     "reviewed": true
   },
   "psyduck/1": {
