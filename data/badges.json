@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T15:03:19.164Z",
+ "updated_at": "2026-12-10T15:03:34.085Z",
  "count": 637,
  "badges": [
   {
@@ -1273,7 +1273,7 @@
    "campaign": {
     "game": "Sea of Thieves",
     "start": "2026-12-11T10:00:00Z",
-    "end": "2026-12-31T07:59:00Z",
+    "end": "2026-12-30T09:59:00Z",
     "source": "manual"
    },
    "notified": {},
