@@ -1,7 +1,28 @@
 {
- "updated_at": "2026-12-10T15:03:34.085Z",
- "count": 637,
+ "updated_at": "2026-12-10T19:05:41.692Z",
+ "count": 638,
  "badges": [
+  {
+   "set_id": "ultra-gifter-2026",
+   "id": "1",
+   "title": "Ultra Gifter 2026",
+   "description": "This badge was earned by reaching Level 9 on a streamer’s Gifting Counter during Bonus Round 2026.",
+   "click_action": null,
+   "click_url": null,
+   "image_url_1x": "https://static-cdn.jtvnw.net/badges/v1/dab312e2-783a-4683-831b-59eb15cfe491/1",
+   "image_url_2x": "https://static-cdn.jtvnw.net/badges/v1/dab312e2-783a-4683-831b-59eb15cfe491/2",
+   "image_url_4x": "https://static-cdn.jtvnw.net/badges/v1/dab312e2-783a-4683-831b-59eb15cfe491/3",
+   "first_seen": "2026-12-10T19:05:41.692Z",
+   "baseline": false,
+   "removed_at": null,
+   "campaign": null,
+   "notified": {},
+   "description_zh": "此徽章是透過在2026年獎勵輪期間達到實況主的贈訂計數器9級而獲得的。",
+   "type": null,
+   "column": null,
+   "cmd": null,
+   "reviewed": false
+  },
   {
    "set_id": "the-cube",
    "id": "1",
@@ -14182,7 +14203,7 @@
   }
  ],
  "badgebase": {
-  "fetched_at": "2026-12-10T15:02:16.114Z",
+  "fetched_at": "2026-12-10T19:05:43.619Z",
   "events": [
    {
     "uid": "badge-28448470@badgebase.de",
