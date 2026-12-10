@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T08:41:22.024Z",
+ "updated_at": "2026-12-10T15:02:14.754Z",
  "count": 637,
  "badges": [
   {
@@ -1219,12 +1219,10 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
-    "start": "2026-12-11T08:00:00.000Z",
-    "end": "2026-12-19T07:59:59.000Z",
-    "source": "badgebase+manual",
-    "auto_title": "🆓 Extraction_in",
-    "auto_url": "https://badgebase.de/b/28448479-extractionin/",
-    "game": "Escape from Tarkov"
+    "game": "Escape from Tarkov",
+    "start": "2026-12-11T15:00:00Z",
+    "end": "2026-12-25T14:59:00Z",
+    "source": "manual"
    },
    "notified": {},
    "description_zh": "Hold the Point」活動現已在《Escape from Tarkov》中展開！觀看實況主在Woods地圖上抵禦大量Scavs的攻擊，同時僅需收看直播即可獲得遊戲內獎勵！\n此外，觀看任意一場《EFT》分類的實況直播15分鐘，即可解鎖專屬「Extraction_in」聊天室徽章！",
@@ -14188,7 +14186,7 @@
   }
  ],
  "badgebase": {
-  "fetched_at": "2026-12-10T08:39:46.123Z",
+  "fetched_at": "2026-12-10T15:02:16.114Z",
   "events": [
    {
     "uid": "badge-28448470@badgebase.de",
