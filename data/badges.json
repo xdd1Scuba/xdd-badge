@@ -1,7 +1,49 @@
 {
- "updated_at": "2026-12-10T19:12:37.203Z",
- "count": 638,
+ "updated_at": "2026-12-10T19:15:44.576Z",
+ "count": 640,
  "badges": [
+  {
+   "set_id": "epic-gifter-2026",
+   "id": "1",
+   "title": "Epic Gifter 2026",
+   "description": "This badge was earned by reaching Level 1 on a streamer’s Gifting Counter during Bonus Round 2026.",
+   "click_action": null,
+   "click_url": null,
+   "image_url_1x": "https://static-cdn.jtvnw.net/badges/v1/de5627e4-3d89-4b46-99c0-3109374027be/1",
+   "image_url_2x": "https://static-cdn.jtvnw.net/badges/v1/de5627e4-3d89-4b46-99c0-3109374027be/2",
+   "image_url_4x": "https://static-cdn.jtvnw.net/badges/v1/de5627e4-3d89-4b46-99c0-3109374027be/3",
+   "first_seen": "2026-12-10T19:15:44.576Z",
+   "baseline": false,
+   "removed_at": null,
+   "campaign": null,
+   "notified": {},
+   "description_zh": "此徽章是透過在2026獎勵輪期間達到實況主的贈訂計數器等級1而獲得的。",
+   "type": null,
+   "column": null,
+   "cmd": null,
+   "reviewed": false
+  },
+  {
+   "set_id": "ultimate-gifter-2026",
+   "id": "1",
+   "title": "Ultimate Gifter 2026",
+   "description": "This badge was earned by reaching Level 4 on a streamer’s Gifting Counter during Bonus Round 2026.",
+   "click_action": null,
+   "click_url": null,
+   "image_url_1x": "https://static-cdn.jtvnw.net/badges/v1/d56e765a-9c0c-47ef-a8aa-fc375fbc1da0/1",
+   "image_url_2x": "https://static-cdn.jtvnw.net/badges/v1/d56e765a-9c0c-47ef-a8aa-fc375fbc1da0/2",
+   "image_url_4x": "https://static-cdn.jtvnw.net/badges/v1/d56e765a-9c0c-47ef-a8aa-fc375fbc1da0/3",
+   "first_seen": "2026-12-10T19:15:44.576Z",
+   "baseline": false,
+   "removed_at": null,
+   "campaign": null,
+   "notified": {},
+   "description_zh": "此徽章是透過在2026獎勵輪期間達到實況主的贈訂計數器4級而獲得的。",
+   "type": null,
+   "column": null,
+   "cmd": null,
+   "reviewed": false
+  },
   {
    "set_id": "ultra-gifter-2026",
    "id": "1",
@@ -14203,7 +14245,7 @@
   }
  ],
  "badgebase": {
-  "fetched_at": "2026-12-10T19:05:43.619Z",
+  "fetched_at": "2026-12-10T19:15:46.312Z",
   "events": [
    {
     "uid": "badge-28448470@badgebase.de",
