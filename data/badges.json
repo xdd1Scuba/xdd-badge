@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T19:15:44.576Z",
+ "updated_at": "2026-12-10T19:40:40.426Z",
  "count": 640,
  "badges": [
   {
@@ -27,7 +27,7 @@
    "set_id": "ultimate-gifter-2026",
    "id": "1",
    "title": "Ultimate Gifter 2026",
-   "description": "This badge was earned by reaching Level 4 on a streamer’s Gifting Counter during Bonus Round 2026.",
+   "description": "This badge was earned by reaching Level 9 on a streamer’s Gifting Counter during Bonus Round 2026.",
    "click_action": null,
    "click_url": null,
    "image_url_1x": "https://static-cdn.jtvnw.net/badges/v1/d56e765a-9c0c-47ef-a8aa-fc375fbc1da0/1",
@@ -38,7 +38,7 @@
    "removed_at": null,
    "campaign": null,
    "notified": {},
-   "description_zh": "此徽章是透過在2026獎勵輪期間達到實況主的贈訂計數器4級而獲得的。",
+   "description_zh": "此徽章是透過在2026年獎勵輪期間達到實況主的贈訂計數器9級而獲得的。",
    "type": null,
    "column": null,
    "cmd": null,
@@ -48,7 +48,7 @@
    "set_id": "ultra-gifter-2026",
    "id": "1",
    "title": "Ultra Gifter 2026",
-   "description": "This badge was earned by reaching Level 9 on a streamer’s Gifting Counter during Bonus Round 2026.",
+   "description": "This badge was earned by reaching Level 4 on a streamer’s Gifting Counter during Bonus Round 2026.",
    "click_action": null,
    "click_url": null,
    "image_url_1x": "https://static-cdn.jtvnw.net/badges/v1/dab312e2-783a-4683-831b-59eb15cfe491/1",
@@ -59,7 +59,7 @@
    "removed_at": null,
    "campaign": null,
    "notified": {},
-   "description_zh": "此徽章是透過在2026年獎勵輪期間達到實況主的贈訂計數器9級而獲得的。",
+   "description_zh": "此徽章是透過在2026獎勵輪期間達到實況主的贈訂計數器4級而獲得的。",
    "type": null,
    "column": null,
    "cmd": null,
@@ -14245,7 +14245,7 @@
   }
  ],
  "badgebase": {
-  "fetched_at": "2026-12-10T19:15:46.312Z",
+  "fetched_at": "2026-12-10T19:40:42.377Z",
   "events": [
    {
     "uid": "badge-28448470@badgebase.de",
