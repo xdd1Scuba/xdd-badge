@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T00:36:37.101Z",
+ "updated_at": "2026-12-10T08:29:33.909Z",
  "count": 637,
  "badges": [
   {
@@ -552,13 +552,12 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
-    "start": "2026-12-10T18:00:00.000Z",
-    "end": "2026-12-31T22:59:59.000Z",
-    "source": "badgebase+manual",
-    "auto_title": "🆓 Piplup",
-    "auto_url": "https://badgebase.de/b/28448502-piplup/",
+    "start": "2026-12-10T18:00:00Z",
+    "end": "2026-12-31T22:59:00Z",
     "note": "於 2026 Twitch Winter Drops Fest 寶可夢徽章活動期間獲得此徽章。",
-    "note_extra": "This badge was earned during the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign."
+    "note_extra": "This badge was earned during the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
+    "site_note": "**免費取得，不用訂閱**\n\n- 活動期間：12/11 02:00 ～ 1/1 06:59（台灣時間）\n- 在活動分類**每天看 20 分鐘，累計 3 天**就會拿到\n- 天數**不需要連續**，但要是不同天（同一天看很久只算 1 天）\n- 活動分類：Pokémon、Just Chatting、DJs、Sports、Music、Art（其他分類不算）\n- 拿到後繼續看可以進化成 波皇子 → 帝王拿波",
+    "source": "manual"
    },
    "notified": {},
    "description_zh": "此徽章是在2026年Twitch冬季掉落節的寶可夢聊天徽章活動中獲得的。",
@@ -14186,7 +14185,7 @@
   }
  ],
  "badgebase": {
-  "fetched_at": "2026-12-10T00:36:38.864Z",
+  "fetched_at": "2026-12-10T08:29:35.789Z",
   "events": [
    {
     "uid": "badge-28448470@badgebase.de",
