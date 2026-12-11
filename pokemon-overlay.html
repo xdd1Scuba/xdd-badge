@@ -478,8 +478,8 @@ function renderPoke(){
     <div class="path f"><div class="pt"><b>${L2("免費路線","Free path")}</b><span>${L2("不用訂閱","No sub needed")}</span></div>
       <div class="chain"><div class="bcol">${BALL_P}<span>${L2("精靈球","Poké Ball")}</span></div><span class="arw">›</span>${pm("piplup")}<span class="arw">›</span>${pm("prinplup")}<span class="arw">›</span>${pm("empoleon")}</div>
       <div class="how">${L2("每天看 <em>20 分鐘</em>，累計 <em>3 天</em> → 精靈球打開得到波加曼<br>繼續看 → 進化成波皇子、帝王拿波","Watch <em>20 min a day</em> for <em>3 days</em> → Poké Ball opens: Piplup<br>Keep watching to evolve it")}</div></div>
-    <div class="path s"><div class="pt"><b>${L2("訂閱路線","Sub path")}</b><span>${L2("1 份訂閱＝1 顆超級球","1 sub = 1 Great Ball")}</span><strong class="all3">${L2("全拿要 3 份","3 subs = all 3")}</strong></div>
-      <div class="gb3"><span class="gbs">${[1,2,3].map(n=>`<i>${BALL_G}<u>${n}</u></i>`).join("")}</span><span class="gbt">${L2("超級球最多 <em>3 顆</em><br>3 份保證<em>三隻全拿</em>，不會重複","Up to <em>3 Great Balls</em><br>3 subs = <em>all three</em>, no repeats")}</span></div>
+    <div class="path s"><div class="pt"><b>${L2("訂閱路線","Sub path")}</b><span>${L2("1 份訂閱＝1 顆超級球","1 sub = 1 Great Ball")}</span></div>
+      <div class="gb3"><span class="gbs">${[1,2,3].map(n=>`<i>${BALL_G}<u>${n}</u></i>`).join("")}</span><span class="gbt">${L2("超級球最多 <em>3 顆</em><br><em>3 份 = 全拿</em>，不會重複","Up to <em>3 Great Balls</em><br><em>3 subs = all 3</em>, no repeats")}</span></div>
       <div class="pairs">${pair("psyduck","golduck")}${pair("slowpoke","slowbro")}${pair("munchlax","snorlax")}</div>
       <div class="how">${L2("每顆看 3 天打開 → 再看 3 天進化","Each ball: watch 3 days to open → 3 more to evolve")}</div></div>
     <div class="pfoot">${L2("天數不需要連續・球要在 1/30 前打開・3/1 前完成進化","Days don't need to be in a row · Open by Jan 30 · Evolve by Mar 1")}</div>`;
