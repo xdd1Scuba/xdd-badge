@@ -521,6 +521,7 @@
     "note_extra": "This badge was earned by evolving a badge from the 2026 Twitch Winter Drops Fest Pokémon Chat Badge Campaign.",
     "site_note": "**由波皇子進化，不用訂閱（最終型態）**\n\n1. 波加曼 → 波皇子 → 帝王拿波，每一階段都是在活動分類每天看 20 分鐘、累計天數\n2. 活動分類：Pokémon、Just Chatting、DJs、Sports、Music、Art\n- 天數不需要連續\n- 進化期限：3/1",
     "site_note_en": "**Evolves from Prinplup — no sub needed (final form)**\n\n1. Piplup → Prinplup → Empoleon: each stage needs 20 min of watching a day in an event category\n2. Event categories: Pokémon, Just Chatting, DJs, Sports, Music, Art\n- Days don't need to be consecutive\n- Evolve by Mar 1, 2027",
+    "type": "sub",
     "reviewed": true
   },
   "extractionin/1": {
