@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T05:23:26.563Z",
+ "updated_at": "2026-12-11T05:23:41.221Z",
  "count": 640,
  "badges": [
   {
@@ -598,8 +598,8 @@
    },
    "notified": {},
    "description_zh": "此徽章是在2026年Twitch冬季掉落節的寶可夢聊天徽章活動中獲得的。",
-   "type": null,
-   "column": "sub",
+   "type": "sub",
+   "column": null,
    "cmd": null,
    "reviewed": true
   },
