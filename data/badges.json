@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T21:54:37.090Z",
+ "updated_at": "2026-12-11T04:14:42.452Z",
  "count": 640,
  "badges": [
   {
@@ -14245,7 +14245,7 @@
   }
  ],
  "badgebase": {
-  "fetched_at": "2026-12-10T19:40:42.377Z",
+  "fetched_at": "2026-12-11T04:14:43.903Z",
   "events": [
    {
     "uid": "badge-28448470@badgebase.de",
@@ -14256,28 +14256,28 @@
     "url": "https://badgebase.de/b/28448470-support-a-streamer-2027/"
    },
    {
+    "uid": "badge-28448479@badgebase.de",
+    "start": "2026-12-11T15:00:00.000Z",
+    "end": "2026-12-25T14:59:59.000Z",
+    "summary": "🆓 Extraction_in",
+    "desc": "Hold the Point is in Escape from Tarkov! Watch EFT streamers fight off massive waves of Scavs on Woods while you earn in-game rewards just for tuning in!\nPlus, watch any streamer live in the EFT category for 15 min to unlock the exclusive \"Extraction_in\" chat badge!\n\nTags: free, games\n\nDetails, streamers & collectors: https://badgebase.de/b/28448479-extractionin/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448479-extractionin/"
+   },
+   {
     "uid": "badge-28448477@badgebase.de",
-    "start": "2026-12-11T08:00:00.000Z",
-    "end": "2026-12-31T07:59:59.000Z",
+    "start": "2026-12-11T10:00:00.000Z",
+    "end": "2026-12-30T09:59:59.000Z",
     "summary": "💰 Festive Gift",
     "desc": "This badge was earned by subscribing or gifting two subs to a streamer in the Sea of Thieves category during Festival of Giving.\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448477-festive-gift/\n\n— BadgeBase.de",
     "url": "https://badgebase.de/b/28448477-festive-gift/"
    },
    {
     "uid": "badge-28448478@badgebase.de",
-    "start": "2026-12-11T08:00:00.000Z",
-    "end": "2026-12-31T07:59:59.000Z",
+    "start": "2026-12-11T10:00:00.000Z",
+    "end": "2026-12-30T09:59:59.000Z",
     "summary": "💰 Festive Skull",
     "desc": "This badge was earned by subscribing or gifting three subs to a streamer in the Sea of Thieves category during Festival of Giving.\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448478-festive-skull/\n\n— BadgeBase.de",
     "url": "https://badgebase.de/b/28448478-festive-skull/"
-   },
-   {
-    "uid": "badge-28448479@badgebase.de",
-    "start": "2026-12-11T08:00:00.000Z",
-    "end": "2026-12-19T07:59:59.000Z",
-    "summary": "🆓 Extraction_in",
-    "desc": "Hold the Point is in Escape from Tarkov! Watch EFT streamers fight off massive waves of Scavs on Woods while you earn in-game rewards just for tuning in!\nPlus, watch any streamer live in the EFT category for 15 min to unlock the exclusive \"Extraction_in\" chat badge!\n\nTags: free, games\n\nDetails, streamers & collectors: https://badgebase.de/b/28448479-extractionin/\n\n— BadgeBase.de",
-    "url": "https://badgebase.de/b/28448479-extractionin/"
    },
    {
     "uid": "badge-28448523@badgebase.de",
