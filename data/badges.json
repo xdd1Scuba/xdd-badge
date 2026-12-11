@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T05:24:22.770Z",
+ "updated_at": "2026-12-11T12:02:37.015Z",
  "count": 640,
  "badges": [
   {
@@ -14245,7 +14245,7 @@
   }
  ],
  "badgebase": {
-  "fetched_at": "2026-12-11T05:20:56.643Z",
+  "fetched_at": "2026-12-11T12:02:38.632Z",
   "events": [
    {
     "uid": "badge-28448470@badgebase.de",
@@ -14726,38 +14726,6 @@
     "summary": "💰 Gallica",
     "desc": "This badge was earned by subscribing or gifting a sub to a streamer in the Metaphor: ReFantazio category during the Switch 2 launch!\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448448-gallica/\n\n— BadgeBase.de",
     "url": "https://badgebase.de/b/28448448-gallica/"
-   },
-   {
-    "uid": "badge-28448443@badgebase.de",
-    "start": "2026-11-06T12:00:00.000Z",
-    "end": "2026-11-27T11:59:59.000Z",
-    "summary": "🆓 Clover",
-    "desc": "This badge was earned by watching a streamer in the Payday 3 category for 30 minutes\n\nTags: free, payday-3\n\nDetails, streamers & collectors: https://badgebase.de/b/28448443-clover/\n\n— BadgeBase.de",
-    "url": "https://badgebase.de/b/28448443-clover/"
-   },
-   {
-    "uid": "badge-28448444@badgebase.de",
-    "start": "2026-11-06T12:00:00.000Z",
-    "end": "2026-11-27T11:59:59.000Z",
-    "summary": "🆓 Joy",
-    "desc": "This badge was earned by watching a streamer in the Payday 3 category for 90 minutes\n\nTags: free, payday-3\n\nDetails, streamers & collectors: https://badgebase.de/b/28448444-joy/\n\n— BadgeBase.de",
-    "url": "https://badgebase.de/b/28448444-joy/"
-   },
-   {
-    "uid": "badge-28448445@badgebase.de",
-    "start": "2026-11-06T12:00:00.000Z",
-    "end": "2026-11-27T11:59:59.000Z",
-    "summary": "💰 KawaiiDozer",
-    "desc": "This badge was earned by subscribing or gifting a sub to a streamer in the Payday 3 category\n\nTags: paid, payday-3\n\nDetails, streamers & collectors: https://badgebase.de/b/28448445-kawaiidozer/\n\n— BadgeBase.de",
-    "url": "https://badgebase.de/b/28448445-kawaiidozer/"
-   },
-   {
-    "uid": "badge-28448446@badgebase.de",
-    "start": "2026-11-06T12:00:00.000Z",
-    "end": "2026-11-27T11:59:59.000Z",
-    "summary": "🆓 Pearl",
-    "desc": "This badge was earned by watching a streamer in the Payday 3 category for 60 minutes\n\nTags: free, payday-3\n\nDetails, streamers & collectors: https://badgebase.de/b/28448446-pearl/\n\n— BadgeBase.de",
-    "url": "https://badgebase.de/b/28448446-pearl/"
    },
    {
     "uid": "badge-28448441@badgebase.de",
