@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T05:22:55.408Z",
+ "updated_at": "2026-12-11T05:23:26.563Z",
  "count": 640,
  "badges": [
   {
@@ -627,7 +627,7 @@
    },
    "notified": {},
    "description_zh": "此徽章是在2026年Twitch冬季掉落節的寶可夢聊天徽章活動中獲得的。",
-   "type": null,
+   "type": "free",
    "column": null,
    "cmd": null,
    "reviewed": true
@@ -656,7 +656,7 @@
    },
    "notified": {},
    "description_zh": "此徽章是通過2026年Twitch冬季掉落節的寶可夢聊天徽章活動升級徽章而獲得的。",
-   "type": null,
+   "type": "free",
    "column": null,
    "cmd": null,
    "reviewed": true
@@ -685,7 +685,7 @@
    },
    "notified": {},
    "description_zh": "此徽章是在2026年Twitch冬季掉落節的寶可夢聊天徽章活動中獲得的。",
-   "type": null,
+   "type": "sub",
    "column": "sub",
    "cmd": null,
    "reviewed": true
@@ -714,7 +714,7 @@
    },
    "notified": {},
    "description_zh": "此徽章是通過2026年Twitch冬季掉落節的寶可夢聊天徽章活動升級徽章而獲得的。",
-   "type": null,
+   "type": "sub",
    "column": "sub",
    "cmd": null,
    "reviewed": true
@@ -743,7 +743,7 @@
    },
    "notified": {},
    "description_zh": "此徽章是在2026年Twitch冬季掉落節的寶可夢聊天徽章活動中獲得的。",
-   "type": null,
+   "type": "sub",
    "column": "sub",
    "cmd": null,
    "reviewed": true
@@ -772,7 +772,7 @@
    },
    "notified": {},
    "description_zh": "此徽章是通過2026年Twitch冬季掉落節的寶可夢聊天徽章活動升級徽章而獲得的。",
-   "type": null,
+   "type": "sub",
    "column": "sub",
    "cmd": null,
    "reviewed": true
