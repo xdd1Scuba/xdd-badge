@@ -63,9 +63,10 @@ html.transparent #stage{background:none}
 /* 三欄 */
 .cols{position:relative;display:grid;grid-template-columns:var(--cols,26fr 37fr 37fr);gap:24px;min-height:0}
 .cols>*{min-width:0}
-.cols{grid-template-rows:minmax(0,1fr) var(--rsv,0px)}
-#pokePanel{grid-row:1/3}
-.cols.norsv{grid-template-rows:minmax(0,1fr)}
+.cols{grid-template-rows:minmax(0,1fr)}
+/* 三欄下方留白（給畫面下方的其他 overlay）：--mb1/2/3 由網址參數 bottom、b1、b2、b3 設定 */
+.cols>.panel{margin-bottom:var(--mb,0px)}
+#pokePanel{--mb:var(--mb1,0px)}.cols>.panel.c2{--mb:var(--mb2,0px)}.cols>.panel.c3{--mb:var(--mb3,0px)}
 /* 欄寬拖曳條（只在控制台預覽出現）：放在欄與欄的間隙中，中間有三個點 */
 .split{position:absolute;top:0;bottom:0;width:24px;margin-left:-12px;cursor:col-resize;z-index:5;display:grid;place-items:center;touch-action:none}
 .split::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;border-radius:1px;background:var(--accent);opacity:0;transition:opacity .15s}
@@ -256,11 +257,11 @@ html.pv-edit .wg.off{opacity:.35}
       <div class="pbody" id="pokeBody"></div>
     </section>
     <section class="panel chat" id="chatPanel" hidden></section>
-    <section class="panel" style="--c:var(--sub)">
+    <section class="panel c2" style="--c:var(--sub)">
       <div class="ph"><b><span class="zh">訂閱／贈訂徽章</span><span class="en">Sub / Gift Badges</span></b><em id="n2"></em></div>
       <div class="scroll" data-col="2"><div class="track"></div></div>
     </section>
-    <section class="panel" style="--c:var(--free)">
+    <section class="panel c3" style="--c:var(--free)">
       <div class="ph"><b><span class="zh">免費徽章</span><span class="en">Free Badges</span></b><em id="n3"></em></div>
       <div class="scroll" data-col="3"><div class="track"></div></div>
     </section>
@@ -302,7 +303,9 @@ function applyCfg(){
   for(const[k,v]of Object.entries(CFG.colors))r.setProperty("--"+k,v);
   r.setProperty("--fs",CFG.fontScale);
   r.setProperty("--cmd-size",(+CFG.cmdSize||28)+"px");
-  {const rv=P.has("reserve")?+P.get("reserve"):POKE_RESERVE; r.setProperty("--rsv",Math.max(0,rv)+"px"); document.querySelector(".cols").classList.toggle("norsv",!(rv>0))} // 右下留給自己的倒數（網址 ?reserve=300 改高度，0＝不留）
+  {// 三欄底部離畫面最下面的距離（畫布 px）：?bottom=300 三欄一起改；?b1= ?b2= ?b3= 單獨改左／中／右欄；0＝貼到最下面
+   const num=k=>P.has(k)&&P.get(k)!==""&&isFinite(+P.get(k))?+P.get(k):null, all=num("bottom")??POKE_BOTTOM;
+   [1,2,3].forEach(i=>r.setProperty("--mb"+i,Math.max(0,(num("b"+i)??all)-STAGE_PAD_B)+"px"))}
   r.setProperty("--cols",(P.get("cols")?P.get("cols").split(",").map(Number):POKE_COLS).map(v=>v+"fr").join(" ")); // 寶可夢版用自己的欄寬（網址 ?cols=32,34,34 可改）
   st.style.width=CFG.width+"px"; st.style.height=CFG.height+"px";
   st.classList.toggle("chat-none",CFG.chat==="none"); st.classList.toggle("nolangviz",CFG.langViz===false); st.classList.toggle("chat-top",CFG.chat==="top");
@@ -460,7 +463,8 @@ function refresh(){
 /* ---------- 寶可夢說明欄 ---------- */
 const POKE_IDS=new Set(["piplup","prinplup","empoleon","psyduck","golduck","slowpoke","slowbro","munchlax","snorlax"]);
 const POKE_COLS=[40,30,30];
-const POKE_RESERVE=300; // 訂閱／免費欄下方預留的高度（畫布 px）
+const POKE_BOTTOM=300; // 三欄底部預設離畫面最下面 300px（下方遊戲 overlay 約 285px 高）
+const STAGE_PAD_B=30; // #stage 的下方 padding
 // 免費路線是精靈球（Poké Ball，紅），訂閱路線是超級球（Great Ball，藍底紅翼）
 const BALL_P='<svg class="ballsvg" width="60" height="60" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="#f4f4f4"/><path d="M5 50a45 45 0 0 1 90 0z" fill="#e8423b"/><rect x="5" y="46" width="90" height="8" fill="#1a1a1a"/><circle cx="50" cy="50" r="45" fill="none" stroke="#1a1a1a" stroke-width="6"/><circle cx="50" cy="50" r="13" fill="#f4f4f4" stroke="#1a1a1a" stroke-width="6"/></svg>', BALL_G='<svg class="ballsvg" width="86" height="86" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="#f4f4f4"/><path d="M5 50a45 45 0 0 1 90 0z" fill="#2f7ad8"/><path d="M14 30 L30 10 L42 34 Z" fill="#e8423b"/><path d="M86 30 L70 10 L58 34 Z" fill="#e8423b"/><rect x="5" y="46" width="90" height="8" fill="#1a1a1a"/><circle cx="50" cy="50" r="45" fill="none" stroke="#1a1a1a" stroke-width="6"/><circle cx="50" cy="50" r="13" fill="#f4f4f4" stroke="#1a1a1a" stroke-width="6"/></svg>';
 const PZ={piplup:"波加曼",prinplup:"波皇子",empoleon:"帝王拿波",psyduck:"可達鴨",golduck:"哥達鴨",slowpoke:"呆呆獸",slowbro:"呆殼獸",munchlax:"小卡比獸",snorlax:"卡比獸"};
