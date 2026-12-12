@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T12:02:37.015Z",
+ "updated_at": "2026-12-12T02:08:31.914Z",
  "count": 640,
  "badges": [
   {
@@ -1291,7 +1291,7 @@
    "description_zh": "Hold the Point」活動現已在《Escape from Tarkov》中展開！觀看實況主在Woods地圖上抵禦大量Scavs的攻擊，同時僅需收看直播即可獲得遊戲內獎勵！\n此外，觀看任意一場《EFT》分類的實況直播15分鐘，即可解鎖專屬「Extraction_in」聊天室徽章！",
    "type": "free",
    "column": null,
-   "cmd": null,
+   "cmd": "!EFT",
    "reviewed": true
   },
   {
@@ -14245,7 +14245,7 @@
   }
  ],
  "badgebase": {
-  "fetched_at": "2026-12-11T12:02:38.632Z",
+  "fetched_at": "2026-12-12T02:08:33.853Z",
   "events": [
    {
     "uid": "badge-28448470@badgebase.de",
