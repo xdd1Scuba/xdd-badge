@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13T17:38:39.457Z",
+ "updated_at": "2026-12-13T17:38:53.056Z",
  "count": 640,
  "badges": [
   {
@@ -1569,6 +1569,8 @@
     "end": "2026-12-21T15:59:00Z",
     "note": "透過訂閱或贈訂分類為 World of Tanks 的實況主獲得",
     "note_extra": "This badge was earned by subscribing or gifting a sub to a streamer in the World of Tanks category during Holiday Ops 2027",
+    "drop_id": "45dd0b06-363f-46f7-b799-9ec260aad689",
+    "drop_src": "dashboard",
     "source": "manual"
    },
    "notified": {},
