@@ -817,6 +817,10 @@
   },
   "merlies/1": {
     "game": "The Merlies",
+    "start": "2026-12-14T01:00:00Z",
+    "end": "2027-01-10T22:59:00Z",
+    "drop_id": "129c56c7-cda0-4b34-b5f7-a1757a767f78",
+    "drop_src": "dashboard",
     "note": "觀看分類為 The Merlies 的實況主 30 分鐘解鎖",
     "note_extra": "This badge was earned by watching a streamer in The Merlies category for 30min",
     "reviewed": true
