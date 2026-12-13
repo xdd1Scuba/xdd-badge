@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13T17:39:26.304Z",
+ "updated_at": "2026-12-13T23:21:42.250Z",
  "count": 640,
  "badges": [
   {
@@ -14249,12 +14249,12 @@
   }
  ],
  "badgebase": {
-  "fetched_at": "2026-12-13T17:38:28.079Z",
+  "fetched_at": "2026-12-13T23:21:43.598Z",
   "events": [
    {
     "uid": "badge-28448470@badgebase.de",
-    "start": "2026-12-14T08:00:00.000Z",
-    "end": "2026-12-22T07:59:59.000Z",
+    "start": "2026-12-14T16:00:00.000Z",
+    "end": "2026-12-21T15:59:59.000Z",
     "summary": "💰 Support a Streamer 2027",
     "desc": "This badge was earned by subscribing or gifting a sub to a streamer in the World of Tanks category during Holiday Ops 2027\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448470-support-a-streamer-2027/\n\n— BadgeBase.de",
     "url": "https://badgebase.de/b/28448470-support-a-streamer-2027/"
