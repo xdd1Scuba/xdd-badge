@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13T17:38:53.056Z",
+ "updated_at": "2026-12-13T17:39:26.304Z",
  "count": 640,
  "badges": [
   {
@@ -302,14 +302,14 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
-    "start": "2026-12-14T01:00:00.000Z",
-    "end": "2027-01-10T22:59:59.000Z",
-    "source": "badgebase+manual",
-    "auto_title": "🆓 Merlies",
-    "auto_url": "https://badgebase.de/b/28448515-merlies/",
     "game": "The Merlies",
+    "start": "2026-12-14T01:00:00Z",
+    "end": "2027-01-10T22:59:00Z",
     "note": "觀看分類為 The Merlies 的實況主 30 分鐘解鎖",
-    "note_extra": "This badge was earned by watching a streamer in The Merlies category for 30min"
+    "note_extra": "This badge was earned by watching a streamer in The Merlies category for 30min",
+    "drop_id": "129c56c7-cda0-4b34-b5f7-a1757a767f78",
+    "drop_src": "dashboard",
+    "source": "manual"
    },
    "notified": {},
    "description_zh": "此徽章通過在The Merlies 分類中觀看實況主30分鐘獲得",
