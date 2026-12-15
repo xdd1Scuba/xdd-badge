@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T00:03:41.307Z",
+ "updated_at": "2026-12-15T05:20:43.769Z",
  "count": 640,
  "badges": [
   {
@@ -15,7 +15,13 @@
    "first_seen": "2026-12-10T19:15:44.576Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "start": "2026-12-18T18:00:00.000Z",
+    "end": "2027-01-01T07:59:59.000Z",
+    "source": "badgebase",
+    "auto_title": "💰 Epic Gifter 2026",
+    "auto_url": "https://badgebase.de/b/28448525-epic-gifter-2026/"
+   },
    "notified": {},
    "description_zh": "此徽章是透過在2026獎勵輪期間達到實況主的贈訂計數器等級1而獲得的。",
    "type": null,
@@ -36,7 +42,13 @@
    "first_seen": "2026-12-10T19:15:44.576Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "start": "2026-12-18T18:00:00.000Z",
+    "end": "2027-01-01T07:59:59.000Z",
+    "source": "badgebase",
+    "auto_title": "💰 Ultimate Gifter 2026",
+    "auto_url": "https://badgebase.de/b/28448526-ultimate-gifter-2026/"
+   },
    "notified": {},
    "description_zh": "此徽章是透過在2026年獎勵輪期間達到實況主的贈訂計數器9級而獲得的。",
    "type": null,
@@ -57,7 +69,13 @@
    "first_seen": "2026-12-10T19:05:41.692Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "start": "2026-12-18T18:00:00.000Z",
+    "end": "2027-01-01T07:59:59.000Z",
+    "source": "badgebase",
+    "auto_title": "💰 Ultra Gifter 2026",
+    "auto_url": "https://badgebase.de/b/28448524-ultra-gifter-2026/"
+   },
    "notified": {},
    "description_zh": "此徽章是透過在2026年獎勵輪期間達到實況主的贈訂計數器6級而獲得的。",
    "type": null,
@@ -14249,8 +14267,32 @@
   }
  ],
  "badgebase": {
-  "fetched_at": "2026-12-15T00:03:42.936Z",
+  "fetched_at": "2026-12-15T05:20:45.410Z",
   "events": [
+   {
+    "uid": "badge-28448524@badgebase.de",
+    "start": "2026-12-18T18:00:00.000Z",
+    "end": "2027-01-01T07:59:59.000Z",
+    "summary": "💰 Ultra Gifter 2026",
+    "desc": "This badge was earned by reaching Level 6 on a streamer’s Gifting Counter during Bonus Round 2026.\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448524-ultra-gifter-2026/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448524-ultra-gifter-2026/"
+   },
+   {
+    "uid": "badge-28448525@badgebase.de",
+    "start": "2026-12-18T18:00:00.000Z",
+    "end": "2027-01-01T07:59:59.000Z",
+    "summary": "💰 Epic Gifter 2026",
+    "desc": "This badge was earned by reaching Level 1 on a streamer’s Gifting Counter during Bonus Round 2026.\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448525-epic-gifter-2026/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448525-epic-gifter-2026/"
+   },
+   {
+    "uid": "badge-28448526@badgebase.de",
+    "start": "2026-12-18T18:00:00.000Z",
+    "end": "2027-01-01T07:59:59.000Z",
+    "summary": "💰 Ultimate Gifter 2026",
+    "desc": "This badge was earned by reaching Level 9 on a streamer’s Gifting Counter during Bonus Round 2026.\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448526-ultimate-gifter-2026/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448526-ultimate-gifter-2026/"
+   },
    {
     "uid": "badge-28448470@badgebase.de",
     "start": "2026-12-14T16:00:00.000Z",
