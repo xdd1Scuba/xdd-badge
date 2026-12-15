@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T05:20:43.769Z",
+ "updated_at": "2026-12-15T07:59:36.958Z",
  "count": 640,
  "badges": [
   {
@@ -14267,7 +14267,7 @@
   }
  ],
  "badgebase": {
-  "fetched_at": "2026-12-15T05:20:45.410Z",
+  "fetched_at": "2026-12-15T07:59:38.983Z",
   "events": [
    {
     "uid": "badge-28448524@badgebase.de",
@@ -14764,22 +14764,6 @@
     "summary": "💰 Gallica",
     "desc": "This badge was earned by subscribing or gifting a sub to a streamer in the Metaphor: ReFantazio category during the Switch 2 launch!\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448448-gallica/\n\n— BadgeBase.de",
     "url": "https://badgebase.de/b/28448448-gallica/"
-   },
-   {
-    "uid": "badge-28448441@badgebase.de",
-    "start": "2026-11-04T16:00:00.000Z",
-    "end": "2026-12-01T07:58:59.000Z",
-    "summary": "💰 Alliance",
-    "desc": "FOR THE ALLIANCE! This badge was unlocked by subscribing or gifting a sub to a streamer during the launch of WoW: Forever.\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448441-alliance/\n\n— BadgeBase.de",
-    "url": "https://badgebase.de/b/28448441-alliance/"
-   },
-   {
-    "uid": "badge-28448442@badgebase.de",
-    "start": "2026-11-04T16:00:00.000Z",
-    "end": "2026-12-01T07:58:59.000Z",
-    "summary": "💰 Horde",
-    "desc": "FOR THE HORDE! This badge was unlocked by subscribing or gifting a sub to a streamer during the launch of WoW: Forever.\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448442-horde/\n\n— BadgeBase.de",
-    "url": "https://badgebase.de/b/28448442-horde/"
    },
    {
     "uid": "badge-28448408@badgebase.de",
