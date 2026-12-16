@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T22:19:42.858Z",
+ "updated_at": "2026-12-16T22:24:25.731Z",
  "count": 641,
  "badges": [
   {
@@ -17,8 +17,8 @@
    "removed_at": null,
    "campaign": {
     "game": "/capcomusa",
-    "start": "2026-12-16T21:00:00Z",
-    "end": "2026-12-16T22:16:00Z",
+    "start": "2026-12-16T22:00:00Z",
+    "end": "2026-12-16T23:54:00Z",
     "site_note": "這枚徽章不需要付費，只要觀看 2026 年洛克人週年紀念直播就能獲得。\n **直播可能很短，大約只有 16 分鐘，記得準時掛台**",
     "site_note_en": "This badge is free. Just catch the 2026 Mega Man Anniversary stream to earn it.\n- The stream may be quite short, around 16 minutes, so get there on time.",
     "source": "manual"
