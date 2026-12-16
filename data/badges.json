@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T21:02:12.273Z",
+ "updated_at": "2026-12-16T22:15:41.862Z",
  "count": 641,
  "badges": [
   {
@@ -14299,7 +14299,7 @@
   }
  ],
  "badgebase": {
-  "fetched_at": "2026-12-16T21:02:14.533Z",
+  "fetched_at": "2026-12-16T22:15:44.423Z",
   "events": [
    {
     "uid": "badge-28448524@badgebase.de",
@@ -14332,6 +14332,14 @@
     "summary": "💰 Chijiko",
     "desc": "This badge was earned by subscribing or gifting a sub to a streamer in the Nioh 3 category during the 10th anniversary of the Nioh franchise!\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448512-chijiko/\n\n— BadgeBase.de",
     "url": "https://badgebase.de/b/28448512-chijiko/"
+   },
+   {
+    "uid": "badge-28448527@badgebase.de",
+    "start": "2026-12-16T21:00:00.000Z",
+    "end": "2026-12-16T23:54:00.000Z",
+    "summary": "🆓 Proto Man",
+    "desc": "This badge was earned by watching the 2026 Mega Man Anniversary Stream.\n\nTags: free\n\nDetails, streamers & collectors: https://badgebase.de/b/28448527-proto-man/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448527-proto-man/"
    },
    {
     "uid": "badge-28448470@badgebase.de",
