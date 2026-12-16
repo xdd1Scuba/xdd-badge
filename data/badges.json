@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T07:31:37.975Z",
+ "updated_at": "2026-12-16T13:36:59.655Z",
  "count": 641,
  "badges": [
   {
@@ -15,10 +15,14 @@
    "first_seen": "2026-12-16T07:21:37.627Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "game": "/capcomusa",
+    "start": "2026-12-16T22:00:00Z",
+    "source": "manual"
+   },
    "notified": {},
    "description_zh": "此徽章是通過觀看2026年洛克人週年紀念實況獲得的。",
-   "type": null,
+   "type": "free",
    "column": null,
    "cmd": null,
    "reviewed": false
@@ -14292,7 +14296,7 @@
   }
  ],
  "badgebase": {
-  "fetched_at": "2026-12-16T07:21:39.238Z",
+  "fetched_at": "2026-12-16T13:37:01.501Z",
   "events": [
    {
     "uid": "badge-28448524@badgebase.de",
