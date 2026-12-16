@@ -1,7 +1,27 @@
 {
- "updated_at": "2026-12-16T05:09:35.532Z",
- "count": 640,
+ "updated_at": "2026-12-16T07:21:37.627Z",
+ "count": 641,
  "badges": [
+  {
+   "set_id": "proto-man",
+   "id": "1",
+   "title": "Proto Man",
+   "description": "This badge was earned by watching the 2026 Mega Man Anniversary Stream.",
+   "click_action": null,
+   "click_url": null,
+   "image_url_1x": "https://static-cdn.jtvnw.net/badges/v1/411a3fc2-565c-47ca-bfd1-a14850e3d737/1",
+   "image_url_2x": "https://static-cdn.jtvnw.net/badges/v1/411a3fc2-565c-47ca-bfd1-a14850e3d737/2",
+   "image_url_4x": "https://static-cdn.jtvnw.net/badges/v1/411a3fc2-565c-47ca-bfd1-a14850e3d737/3",
+   "first_seen": "2026-12-16T07:21:37.627Z",
+   "baseline": false,
+   "removed_at": null,
+   "campaign": null,
+   "notified": {},
+   "type": null,
+   "column": null,
+   "cmd": null,
+   "reviewed": false
+  },
   {
    "set_id": "epic-gifter-2026",
    "id": "1",
@@ -14271,7 +14291,7 @@
   }
  ],
  "badgebase": {
-  "fetched_at": "2026-12-16T05:09:37.092Z",
+  "fetched_at": "2026-12-16T07:21:39.238Z",
   "events": [
    {
     "uid": "badge-28448524@badgebase.de",
