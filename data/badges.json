@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T08:10:36.926Z",
+ "updated_at": "2026-12-16T05:09:35.532Z",
  "count": 640,
  "badges": [
   {
@@ -408,10 +408,14 @@
    "baseline": false,
    "removed_at": null,
    "campaign": {
+    "start": "2026-12-17T05:00:00.000Z",
+    "end": "2026-12-31T07:58:59.000Z",
+    "source": "badgebase+manual",
+    "auto_title": "💰 Chijiko",
+    "auto_url": "https://badgebase.de/b/28448512-chijiko/",
     "game": "Nioh 3",
     "note": "透過在仁王系列十周年紀念活動期間，訂閱或贈訂給分類為 Nioh 3 的實況主解鎖",
-    "note_extra": "This badge was earned by subscribing or gifting a sub to a streamer in the Nioh 3 category during the 10th anniversary of the Nioh franchise!",
-    "source": "manual"
+    "note_extra": "This badge was earned by subscribing or gifting a sub to a streamer in the Nioh 3 category during the 10th anniversary of the Nioh franchise!"
    },
    "notified": {},
    "description_zh": "此徽章是通過在《仁王》系列10周年慶期間，訂閱或贈訂Nioh 3分類的實況主所獲得的。",
@@ -14267,7 +14271,7 @@
   }
  ],
  "badgebase": {
-  "fetched_at": "2026-12-15T08:10:38.560Z",
+  "fetched_at": "2026-12-16T05:09:37.092Z",
   "events": [
    {
     "uid": "badge-28448524@badgebase.de",
@@ -14292,6 +14296,14 @@
     "summary": "💰 Ultimate Gifter 2026",
     "desc": "This badge was earned by reaching Level 9 on a streamer’s Gifting Counter during Bonus Round 2026.\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448526-ultimate-gifter-2026/\n\n— BadgeBase.de",
     "url": "https://badgebase.de/b/28448526-ultimate-gifter-2026/"
+   },
+   {
+    "uid": "badge-28448512@badgebase.de",
+    "start": "2026-12-17T05:00:00.000Z",
+    "end": "2026-12-31T07:58:59.000Z",
+    "summary": "💰 Chijiko",
+    "desc": "This badge was earned by subscribing or gifting a sub to a streamer in the Nioh 3 category during the 10th anniversary of the Nioh franchise!\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448512-chijiko/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448512-chijiko/"
    },
    {
     "uid": "badge-28448470@badgebase.de",
