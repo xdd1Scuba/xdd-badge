@@ -1,7 +1,28 @@
 {
- "updated_at": "2026-12-16T22:24:25.731Z",
- "count": 641,
+ "updated_at": "2026-12-17T01:34:40.151Z",
+ "count": 642,
  "badges": [
+  {
+   "set_id": "marvel-rivals-frogjolnir",
+   "id": "1",
+   "title": "Marvel Rivals Frogjolnir",
+   "description": "This badge was earned by watching a streamer 120 minutes in the Marvel Rivals category during the Doomsday event.",
+   "click_action": null,
+   "click_url": null,
+   "image_url_1x": "https://static-cdn.jtvnw.net/badges/v1/4a958ac7-bf67-4c5a-8353-af82a03a5e70/1",
+   "image_url_2x": "https://static-cdn.jtvnw.net/badges/v1/4a958ac7-bf67-4c5a-8353-af82a03a5e70/2",
+   "image_url_4x": "https://static-cdn.jtvnw.net/badges/v1/4a958ac7-bf67-4c5a-8353-af82a03a5e70/3",
+   "first_seen": "2026-12-17T01:34:40.151Z",
+   "baseline": false,
+   "removed_at": null,
+   "campaign": null,
+   "notified": {},
+   "description_zh": "此徽章通過在《Marvel Rivals》分類的實況主頻道觀看120分鐘Doomsday活動的實況獲得。",
+   "type": null,
+   "column": null,
+   "cmd": null,
+   "reviewed": false
+  },
   {
    "set_id": "proto-man",
    "id": "1",
@@ -14299,7 +14320,7 @@
   }
  ],
  "badgebase": {
-  "fetched_at": "2026-12-16T22:15:44.423Z",
+  "fetched_at": "2026-12-17T01:34:42.036Z",
   "events": [
    {
     "uid": "badge-28448524@badgebase.de",
