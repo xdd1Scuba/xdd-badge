@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T01:34:40.151Z",
+ "updated_at": "2026-12-17T01:46:37.064Z",
  "count": 642,
  "badges": [
   {
@@ -15,7 +15,13 @@
    "first_seen": "2026-12-17T01:34:40.151Z",
    "baseline": false,
    "removed_at": null,
-   "campaign": null,
+   "campaign": {
+    "start": "2026-12-18T18:00:00.000Z",
+    "end": "2027-01-01T07:59:59.000Z",
+    "source": "badgebase",
+    "auto_title": "🆓 Marvel Rivals Frogjolnir",
+    "auto_url": "https://badgebase.de/b/28448528-marvel-rivals-frogjolnir/"
+   },
    "notified": {},
    "description_zh": "此徽章通過在《Marvel Rivals》分類的實況主頻道觀看120分鐘Doomsday活動的實況獲得。",
    "type": null,
@@ -14320,7 +14326,7 @@
   }
  ],
  "badgebase": {
-  "fetched_at": "2026-12-17T01:34:42.036Z",
+  "fetched_at": "2026-12-17T01:46:38.803Z",
   "events": [
    {
     "uid": "badge-28448524@badgebase.de",
@@ -14345,6 +14351,14 @@
     "summary": "💰 Ultimate Gifter 2026",
     "desc": "This badge was earned by reaching Level 9 on a streamer’s Gifting Counter during Bonus Round 2026.\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448526-ultimate-gifter-2026/\n\n— BadgeBase.de",
     "url": "https://badgebase.de/b/28448526-ultimate-gifter-2026/"
+   },
+   {
+    "uid": "badge-28448528@badgebase.de",
+    "start": "2026-12-18T18:00:00.000Z",
+    "end": "2027-01-01T07:59:59.000Z",
+    "summary": "🆓 Marvel Rivals Frogjolnir",
+    "desc": "This badge was earned by watching a streamer 120 minutes in the Marvel Rivals category during the Doomsday event.\n\nTags: free\n\nDetails, streamers & collectors: https://badgebase.de/b/28448528-marvel-rivals-frogjolnir/\n\n— BadgeBase.de",
+    "url": "https://badgebase.de/b/28448528-marvel-rivals-frogjolnir/"
    },
    {
     "uid": "badge-28448512@badgebase.de",
