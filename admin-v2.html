@@ -585,6 +585,14 @@ details.more summary{cursor:pointer;font-size:14px;font-weight:700}
       <p class="hint" style="margin:0">用最新偵測到的徽章，照正式格式發「新徽章」與「活動開始」各一則，只會送到 Worker 的 <span class="mono">DISCORD_TEST_WEBHOOK_URL</span>（測試頻道），不會送到正式頻道。</p>
     </details>
 
+    <details class="more" id="chatBox">
+      <summary>Twitch 聊天室通知 <span class="hint" id="chatState"></span></summary>
+      <label class="chk" for="chatOn" style="margin-top:10px"><input type="checkbox" id="chatOn" disabled> 偵測到新徽章、徽章可解鎖時，由 <span class="mono" id="chatBot">xddbot_</span> 在 <span class="mono" id="chatCh">x_d_d__</span> 的聊天室發訊息</label>
+      <p class="hint">訊息固定：「🆕 偵測到新徽章 New badge detected：名稱」「🔓 徽章現在可以解鎖 Badge now available：名稱」。同一個徽章的同一種訊息只發一次；同時多個合併成一則（前 3 個名稱＋「+N」）；剛偵測到就已開放的只發「可解鎖」；打開開關時不補發之前的徽章。Twitch 發送失敗不影響 Discord 通知，也不會重試。</p>
+      <div class="row"><button class="btn" type="button" id="chatTest">發測試訊息到聊天室</button><button class="btn" type="button" id="chatReload">重新整理</button><span class="msg" id="chatMsg" aria-live="polite"></span></div>
+      <div class="hist" id="chatLog" style="margin-top:8px"></div>
+    </details>
+
     <details class="more">
       <summary>手動備用：複製到 GitHub</summary>
       <ol class="how" style="margin-top:10px">
@@ -1338,6 +1346,29 @@ $("save").onclick=()=>doSave(false);
 $("sNotify").onclick=async()=>{const m=$("nMsg");m.className="msg";m.textContent="發送中…";$("sNotify").disabled=true;
   try{const j=await callWorker("/test-notify");m.textContent=`已送出（${j.badge}）${j.translated?"":"；Worker 沒有綁 Workers AI，只有英文"}，到測試頻道看看`}
   catch(e){m.className="msg bad";m.textContent=e.message}finally{$("sNotify").disabled=false}};
+/* Twitch 聊天室通知（Worker /chat-config、/chat-test）：開關存在 Worker 的 KV，打開這個區塊時才讀取 */
+function chatMsg(t,bad){const m=$("chatMsg");m.className="msg"+(bad?" bad":"");m.textContent=t}
+function chatRender(c){
+  $("chatOn").checked=!!c.on;$("chatOn").disabled=false;$("chatBot").textContent=c.bot;$("chatCh").textContent=c.channel;
+  $("chatState").textContent=c.on?"・已開啟":"・已關閉";
+  if(!c.ready)chatMsg("Worker 還沒設定 BOT_CLIENT_ID／BOT_CLIENT_SECRET，開了也不會發",true);
+  $("chatLog").innerHTML=(c.log||[]).length?c.log.map(x=>`<div><time>${esc(x["台灣時間"]||"")}</time><span>${esc(x["種類"]||"")}｜${esc(x["訊息"]||"")}｜<b style="color:${String(x["結果"]).startsWith("成功")?"var(--ok)":"var(--warn)"}">${esc(x["結果"]||"")}</b></span></div>`).join(""):"<div>還沒有發送紀錄</div>";
+}
+async function chatLoad(){
+  if(!workerURL()||!PASS){chatMsg("請先在上方「存檔設定」填 Worker 網址與密碼",true);return}
+  chatMsg("讀取中…");try{chatRender((await callWorker("/chat-config")).chat);if($("chatMsg").textContent==="讀取中…")chatMsg("")}
+  catch(e){chatMsg(/404|HTTP 4|找不到/.test(e.message)?"Worker 還是舊版，請先部署新版 Worker":e.message,true)}
+}
+$("chatBox").addEventListener("toggle",()=>{if($("chatBox").open)chatLoad()});
+$("chatReload").onclick=chatLoad;
+$("chatOn").onchange=async e=>{const on=e.target.checked;$("chatOn").disabled=true;chatMsg("儲存中…");
+  try{const j=await callWorker("/chat-config",{on});chatRender(j.chat);chatMsg(on?"已開啟：之後有新徽章或可解鎖才會發，之前的不補發":"已關閉")}
+  catch(err){e.target.checked=!on;$("chatOn").disabled=false;chatMsg(err.message,true)}};
+$("chatTest").onclick=async()=>{
+  if(!confirm(`會真的在 ${$("chatCh").textContent} 的聊天室發一則測試訊息，確定嗎？`))return;
+  $("chatTest").disabled=true;chatMsg("發送中…");
+  try{const j=await callWorker("/chat-test");chatMsg(`已發送：${j.text}`);await chatLoad();chatMsg(`已發送：${j.text}`)}
+  catch(e){chatMsg(e.message,true);chatLoad().then(()=>chatMsg(e.message,true))}finally{$("chatTest").disabled=false}};
 /* 畫面重畫時順便更新存檔狀態；上次沒存完的修改（還留在這台電腦）會接著存 */
 function kickSave(){try{if(!saving&&!saveTimer&&BADGES.length)scheduleSave(3000)}catch(_){}}
 /* 離開頁面前：還有沒存到網站的修改就立刻送出，並提醒 */
