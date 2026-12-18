@@ -197,7 +197,7 @@ html.transparent .game{box-shadow:none!important}
     linear-gradient(#020403,#07100a 50%,#0a170e)!important;
   border:1.5px solid #2b5c3c!important;box-shadow:0 0 0 1px rgba(76,240,138,.10),0 0 36px rgba(76,240,138,.16);color:#e8efe9}
 .dbody{flex:1;min-height:0;overflow:hidden}
-.din{position:relative;display:flex;flex-direction:column;gap:14px;padding:0 22px 18px}
+.din{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:0 22px 18px}
 /* 活動狀態放在主視覺左上角 */
 .dmeta{position:absolute;left:14px;top:12px;z-index:2}
 /* 主視覺：手套｜兜帽＋BONUS ROUND｜手套 */
@@ -276,7 +276,7 @@ html.transparent .game{box-shadow:none!important}
 .dlong p{margin:3px 0 0;font-size:16px;line-height:1.4;color:#c9d6ce}
 .dduo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 /* 參加條件：三項打勾 */
-.drules{margin-top:auto;display:flex;flex-direction:column;gap:9px;padding:11px 16px 13px;border-radius:12px;border:1px solid #24432f;
+.drules{display:flex;flex-direction:column;gap:9px;padding:11px 16px 13px;border-radius:12px;border:1px solid #24432f;
   background:linear-gradient(180deg,rgba(76,240,138,.07),rgba(76,240,138,.02)),var(--cd)}
 .drh{display:flex;align-items:center;gap:10px}
 .drh>b{font-size:21px;color:#fff}
@@ -788,7 +788,7 @@ function bonusHTML(ph){
       <p>${B2("不用一次衝完：已解鎖的等級馬上拿到，之後頻道每升一級也會補發給你","No need to rush: get every level already unlocked now, plus each new one the channel reaches")}</p></div></div>
     <div class="dfrog">${dim("Frogjolnir")}<div><div class="dfh"><b>Frogjolnir</b><i>${B2("觀看獎勵・免費","WATCH REWARD · FREE")}</i></div>
       <p>${B2("觀看 <em>Marvel Rivals</em> 分類實況 <em>120 分鐘</em>","Watch the <em>Marvel Rivals</em> category for <em>120 min</em>")}</p></div></div></div>
-    <div class="drules"><div class="drh"><b>${B2("參加條件","Requirements")}</b><span class="dok">${B2("本頻道全部符合","This channel meets all 3")}</span></div>
+    <div class="drules"><div class="drh"><b>${B2("參加條件","Requirements")}</b></div>
       <ul>${BR_RULES.map(([zt,zs,et,es])=>`<li><i class="dck">${BR_CK}</i><div><b>${B2(zt,et)}</b><div class="rs">${B2(zs,es)}</div></div></li>`).join("")}</ul></div>
   </div>`;
 }
@@ -809,7 +809,7 @@ function bonusFit(){const b=document.getElementById("bonusBody"),pin=b&&b.queryS
   pin.style.zoom=1;pin.style.height="auto";let z=1;
   const hero=pin.querySelector(".dhero"),fitT=()=>pin.querySelectorAll(".dtt,.dsub").forEach(e=>{e.style.fontSize="";let f=parseFloat(getComputedStyle(e).fontSize);
     while(e.scrollWidth>hero.clientWidth-110&&f>12){f-=1;e.style.fontSize=f+"px"}});
-  for(let i=0;i<4;i++){pin.style.width=(W/z)+"px";shrink();fitT();const nat=pin.scrollHeight,nz=Math.min(1,Math.floor(H/nat*1000)/1000);
+  for(let i=0;i<4;i++){pin.style.width=(W/z)+"px";shrink();fitT();const nat=pin.scrollHeight,nz=Math.min(1.3,Math.floor(H/nat*1000)/1000); // 空間比較多時也會放大填滿（最多 1.3 倍）
     if(Math.abs(nz-z)<.004){z=Math.min(z,nz);break} z=nz}
   for(let i=0;i<3;i++){pin.style.width=(W/z)+"px";shrink();fitT();const nat=pin.scrollHeight;if(nat*z<=H-4)break;z=Math.floor((H-4)/nat*1000)/1000} // 最後確認一次，留 4px 餘裕
   pin.style.zoom=z;pin.style.height=(H/z)+"px"}
