@@ -103,6 +103,17 @@ h2{margin:0;font-size:26px;font-weight:900;white-space:nowrap}
 .it strong{font-size:13.5px;font-weight:900;line-height:1.25;overflow-wrap:anywhere}
 .it.badge strong{color:#fff}.it.emote strong{color:var(--g)}
 .it em{font-style:normal;font-size:12px;color:var(--mu)}
+.ic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--g);color:#04200f;font-weight:900;font-size:22px;box-shadow:0 0 14px rgba(76,240,138,.45)}
+.ic.ok{width:34px;height:34px;font-size:18px}
+.cond{padding:20px 24px;background:var(--pn);border:1px solid var(--ln);border-radius:16px;display:flex;flex-direction:column;gap:14px}
+.cond h2{font-size:21px}
+.cds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 20px}
+@media(max-width:800px){.cds{grid-template-columns:minmax(0,1fr)}}
+.cd,.cnt{display:flex;align-items:center;gap:12px}
+.cd div,.cnt div{display:flex;flex-direction:column}
+.cd b{font-size:16px}.cd span,.cnt span{font-size:14px;color:var(--mu)}
+.cnt{padding:16px 20px;border:1px solid #24432f;border-radius:14px;background:linear-gradient(90deg,rgba(76,240,138,.1),transparent 70%),var(--cd)}
+.cnt b{font-size:18px}
 .notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media(max-width:800px){.notes{grid-template-columns:minmax(0,1fr)}}
 .note{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-left:3px solid var(--g2);background:var(--pn);border-radius:0 10px 10px 0}
@@ -157,11 +168,14 @@ h2{margin:0;font-size:26px;font-weight:900;white-space:nowrap}
  </div>
 </header>
 
+<section class="cond"><h2>Who can take part</h2><div class="cds"><div class="cd"><span class="ic ok"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#04200f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Affiliate / Partner</b><span>Only Affiliate and Partner channels take part</span></div></div><div class="cd"><span class="ic ok"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#04200f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Shared Discount Promotions on</b><span>Checkout shows 35% off</span></div></div><div class="cd"><span class="ic ok"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#04200f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Community gifts only</b><span>A gift to one specific person doesn't count</span></div></div></div></section>
+
 <section class="sec">
  <div class="sh"><span class="bar"></span><h2>Level rewards</h2><span class="en">GIFT SUB LEVEL COUNTER</span><span class="rule"></span><span class="num">9</span></div>
  <div class="sd"><p>Gift at least 1 community sub on a participating channel. Each reward level that channel's counter reaches unlocks that level's badge and emotes for you</p><p class="m">Late? No problem: your gift also unlocks every level the channel already reached. Everything unlocks by Level 9</p></div>
  <ol class="rail" aria-label="Level 1–9"><li class="on"><b>1</b></li><li class=""><b>2</b></li><li class=""><b>3</b></li><li class="on"><b>4</b></li><li class=""><b>5</b></li><li class="on"><b>6</b></li><li class=""><b>7</b></li><li class=""><b>8</b></li><li class="on"><b>9</b></li></ol>
  <div class="lvs"><article class="lv"><header><span>LEVEL</span><span class="tiles"><b class="t tb">1</b></span></header><div class="its n2"><div class="it emote"><div class="pr"><div class="im i-PowerUpDoomL " role="img" aria-label="PowerUpDoomL"></div><div class="im i-PowerUpDoomR " role="img" aria-label="PowerUpDoomR"></div></div><span class="tag">EMOTE</span><strong>PowerUpDoom<br>L + R</strong><em>2 emotes (L, R)</em></div><div class="it badge"><div class="im i-EpicGifter " role="img" aria-label="Epic Gifter 2026"></div><span class="tag">BADGE</span><strong>Epic Gifter 2026</strong></div></div></article><article class="lv"><header><span>LEVEL</span><span class="tiles"><b class="t tb">4</b></span></header><div class="its n2"><div class="it emote"><div class="im i-EyesOfDoom " role="img" aria-label="EyesOfDoom"></div><span class="tag">EMOTE</span><strong>EyesOfDoom</strong></div><div class="it emote"><div class="im i-ForeverGrateful " role="img" aria-label="ForeverGrateful"></div><span class="tag">EMOTE</span><strong>ForeverGrateful</strong></div></div></article><article class="lv"><header><span>LEVEL</span><span class="tiles"><b class="t tb">6</b></span></header><div class="its n2"><div class="it badge"><div class="im i-UltraGifter " role="img" aria-label="Ultra Gifter 2026"></div><span class="tag">BADGE</span><strong>Ultra Gifter 2026</strong></div><div class="it emote"><div class="im i-NaughtyList " role="img" aria-label="NaughtyList"></div><span class="tag">EMOTE</span><strong>NaughtyList</strong></div></div></article><article class="lv"><header><span>LEVEL</span><span class="tiles"><b class="t tb">9</b></span></header><div class="its n2"><div class="it badge"><div class="im i-UltimateGifter " role="img" aria-label="Ultimate Gifter 2026"></div><span class="tag">BADGE</span><strong>Ultimate Gifter 2026</strong></div><div class="it emote"><div class="im i-StarPower " role="img" aria-label="StarPower"></div><span class="tag">EMOTE</span><strong>StarPower</strong></div></div></article></div>
+ <div class="cnt"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 8.5c-2 0-3.5 1.6-3.5 3.5S5 15.5 7 15.5c3.5 0 6.5-7 10-7 2 0 3.5 1.6 3.5 3.5S19 15.5 17 15.5c-3.5 0-6.5-7-10-7z" fill="none" stroke="#04200f" stroke-width="2.6" stroke-linecap="round"/></svg></span><div><b>The counter runs until the end</b><span>No need to rush: levels already unlocked are yours right away, and every level the channel reaches later is added for you</span></div></div>
  <div class="notes"><div class="note"><b>What counts</b><span>Community gift subs and Bonus Subs. A Tier 2 gift counts as 2, a Tier 3 gift as 5</span></div><div class="note"><b>Doesn't count</b><span>Your own sub, gifts you receive, Prime, or a gift to one specific person</span></div><div class="note"><b>Per channel</b><span>Rewards follow the level of the channel you gifted on. Its in-channel counter shows how many gifts each level needs</span></div></div>
 </section>
 
