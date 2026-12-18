@@ -816,10 +816,11 @@ function bonusFit(){const b=document.getElementById("bonusBody"),pin=b&&b.queryS
 setInterval(()=>{renderBonus();bonusFit()},1000);
 addEventListener("resize",()=>{BR_SIG="";renderBonus()});
 document.fonts&&document.fonts.ready.then(()=>{BR_SIG="";renderBonus()});
-/* Bonus 版：擺放框之後 → 不放聊天室（?chat=1 可以放回來），Bonus 欄的底部對齊遊戲框底部（下方留給其他 overlay）、背景挖空遊戲畫面、重畫 Bonus 欄 */
+/* Bonus 版：擺放框之後 → 不放聊天室（?chat=1 可以放回來），Bonus 欄底部離畫面底部 ?bottom= px（預設 200，下方留給其他 overlay）、背景挖空遊戲畫面、重畫 Bonus 欄 */
 function bonusPlace(){
-  if(P.get("chat")!=="1"){const g=CFG.boxes.game,b=CFG.boxes.badges;document.querySelector('[data-box="chat"]').hidden=true;
-    if(g.show!==false&&g.y+g.h>b.y+120)document.querySelector('[data-box="badges"]').style.height=(g.y+g.h-b.y)+"px"}
+  if(P.get("chat")!=="1"){const b=CFG.boxes.badges,bt=Math.max(0,+(P.get("bottom")??200)||0);document.querySelector('[data-box="chat"]').hidden=true;
+    // Bonus 欄底部離畫面最下面 bottom px（預設 200，網址 ?bottom= 可改），下方留給其他 overlay
+    document.querySelector('[data-box="badges"]').style.height=Math.max(300,CFG.height-bt-b.y)+"px"}
   cutBg(); BR_SIG=""; renderBonus();
 }
 /* 背景挖空遊戲畫面（圓角跟遊戲框一樣） */
