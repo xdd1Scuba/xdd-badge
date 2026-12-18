@@ -245,6 +245,15 @@ html.transparent .game{box-shadow:none!important}
 .drail{display:flex;align-items:center;gap:5px}
 .drail i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#0d1610;border:1px solid var(--tlb);color:var(--mu);font-size:12px}
 .drail i.on{width:30px;height:30px;background:var(--g);border-color:var(--g);color:#04200f;font-size:16px;font-weight:900;box-shadow:0 0 12px rgba(76,240,138,.6)}
+/* ?level= ：已解鎖的等級金框＋「現在贈訂解鎖」黃標籤；還沒到的等級淡一點 */
+.dnow{flex:none;padding:5px 12px;border-radius:7px;background:#ffd23f;color:#1a1300;font-size:16px;font-weight:900;letter-spacing:.04em;white-space:nowrap;box-shadow:0 0 14px rgba(255,210,63,.45)}
+.dlv.got{border:2px solid #ffd23f!important;box-shadow:0 0 16px rgba(255,210,63,.30),inset 0 0 12px rgba(255,210,63,.08)!important}
+.dlv.got header .dtl b{background:#ffd23f;border-color:#ffd23f;color:#1a1300;box-shadow:none}
+.dlv.lock{opacity:.5}
+.drail i.cur{outline:3px solid #ffd23f;outline-offset:2px}
+html.th-flat .dnow,html.th-flat .dlv.got{box-shadow:none!important}
+html.th-comic .dnow{border:2px solid #000;box-shadow:3px 3px 0 #000;transform:rotate(-2deg)}
+html.th-comic .dlv.got{border:3px solid #ffd23f!important;box-shadow:4px 4px 0 #000!important}
 .dlvs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .dlv{background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:8px 8px 9px;display:flex;flex-direction:column;gap:7px}
 .dlv header{display:flex;align-items:center;justify-content:space-between;font-size:12px;letter-spacing:.16em;color:var(--mu);padding:0 2px}
@@ -313,6 +322,7 @@ html.transparent .game{box-shadow:none!important}
 .doom.nar .dwhen .dw{font-size:15px}
 .doom.nar .dtz{font-size:12px}
 .doom.nar .dsh b{font-size:20px}
+.doom.nar .dnow{font-size:14px;padding:4px 9px}
 .doom.nar .dlvs{grid-template-columns:minmax(0,1fr);gap:6px}
 .doom.nar .dlv{flex-direction:row;align-items:center;gap:8px;padding:6px 8px}
 .doom.nar .dlv header{flex-direction:column;gap:3px;font-size:9px;letter-spacing:.12em;padding:0}
@@ -754,6 +764,8 @@ const THEME={bg:"#050806",panel:"#0b120d",text:"#e8efe9",accent:"#4cf08a",line:"
 // 主視覺：?theme=metal（預設，金屬光澤）｜flat（平面）｜comic（美漫）
 const BR_THEME=(t=>["flat","comic"].includes(t)?t:"metal")(new URLSearchParams(location.search).get("theme"));
 document.documentElement.classList.add("th-"+BR_THEME);
+// 目前頻道等級：?level=7（7/8/9 等）→ 已解鎖的等級加金框，「贈訂等級獎勵」旁顯示黃色「現在贈訂解鎖」標籤；沒加就不標示
+const BR_LEVEL=(v=>v===null||v===""||isNaN(+v)?null:Math.max(0,Math.min(99,parseInt(v,10))))(new URLSearchParams(location.search).get("level"));
 const BR_START=Date.parse("2026-12-18T18:00:00Z"), BR_END=Date.parse("2027-01-01T07:59:59Z");
 const BONUS_IDS=new Set(["epic-gifter-2026","ultra-gifter-2026","ultimate-gifter-2026","marvel-rivals-frogjolnir"]);
 const B2=(zh,en)=>`<span class="zh">${zh}</span><span class="en">${en}</span>`;
@@ -781,9 +793,9 @@ function bonusHTML(ph){
     <div class="ddates">
       <div class="dcol"><span class="dlb">${B2("開始","Starts")}</span>${when("12/19","（六）","02:00","12/18","(Fri)","18:00")}</div>
       <div class="dcol"><span class="dlb">${B2("結束","Ends")}</span>${when("01/01","（五）","15:59","01/01","(Fri)","07:59")}</div></div>
-    <div class="dsh"><span class="bar"></span><b>${B2("贈訂等級獎勵","Gift Sub Level Rewards")}</b><span class="de">${B2("GIFT SUB LEVEL COUNTER","LEVEL COUNTER")}</span><span class="rule"></span>
-      <span class="drail">${[1,2,3,4,5,6,7,8,9].map(n=>`<i class="${[1,4,6,9].includes(n)?"on":""}">${n}</i>`).join("")}</span></div>
-    <div class="dlvs">${BR_LV.map(([lv,its])=>`<div class="dlv"><header><span>${B2("等級","LEVEL")}</span>${dtl(String(lv))}</header><div class="dits">${its.map(item).join("")}</div></div>`).join("")}</div>
+    <div class="dsh"><span class="bar"></span><b>${B2("贈訂等級獎勵","Gift Sub Level Rewards")}</b>${BR_LEVEL!==null?`<span class="dnow">${B2("現在贈訂解鎖","Unlocked by gifting now")}</span>`:""}<span class="de">${B2("GIFT SUB LEVEL COUNTER","LEVEL COUNTER")}</span><span class="rule"></span>
+      <span class="drail">${[1,2,3,4,5,6,7,8,9].map(n=>`<i class="${[1,4,6,9].includes(n)?"on":""}${BR_LEVEL===n?" cur":""}">${n}</i>`).join("")}</span></div>
+    <div class="dlvs">${BR_LV.map(([lv,its])=>`<div class="dlv${BR_LEVEL===null?"":BR_LEVEL>=lv?" got":" lock"}"><header><span>${B2("等級","LEVEL")}</span>${dtl(String(lv))}</header><div class="dits">${its.map(item).join("")}</div></div>`).join("")}</div>
     <div class="dduo"><div class="dlong"><i>∞</i><div><b>${B2("計數器累積到活動結束","The counter runs all event")}</b>
       <p>${B2("不用一次衝完：已解鎖的等級馬上拿到，之後頻道每升一級也會補發給你","No need to rush: get every level already unlocked now, plus each new one the channel reaches")}</p></div></div>
     <div class="dfrog">${dim("Frogjolnir")}<div><div class="dfh"><b>Frogjolnir</b><i>${B2("觀看獎勵・免費","WATCH REWARD · FREE")}</i></div>
