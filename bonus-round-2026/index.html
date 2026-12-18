@@ -103,6 +103,17 @@ h2{margin:0;font-size:26px;font-weight:900;white-space:nowrap}
 .it strong{font-size:13.5px;font-weight:900;line-height:1.25;overflow-wrap:anywhere}
 .it.badge strong{color:#fff}.it.emote strong{color:var(--g)}
 .it em{font-style:normal;font-size:12px;color:var(--mu)}
+.ic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--g);color:#04200f;font-weight:900;font-size:22px;box-shadow:0 0 14px rgba(76,240,138,.45)}
+.ic.ok{width:34px;height:34px;font-size:18px}
+.cond{padding:20px 24px;background:var(--pn);border:1px solid var(--ln);border-radius:16px;display:flex;flex-direction:column;gap:14px}
+.cond h2{font-size:21px}
+.cds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 20px}
+@media(max-width:800px){.cds{grid-template-columns:minmax(0,1fr)}}
+.cd,.cnt{display:flex;align-items:center;gap:12px}
+.cd div,.cnt div{display:flex;flex-direction:column}
+.cd b{font-size:16px}.cd span,.cnt span{font-size:14px;color:var(--mu)}
+.cnt{padding:16px 20px;border:1px solid #24432f;border-radius:14px;background:linear-gradient(90deg,rgba(76,240,138,.1),transparent 70%),var(--cd)}
+.cnt b{font-size:18px}
 .notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media(max-width:800px){.notes{grid-template-columns:minmax(0,1fr)}}
 .note{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-left:3px solid var(--g2);background:var(--pn);border-radius:0 10px 10px 0}
@@ -157,11 +168,14 @@ h2{margin:0;font-size:26px;font-weight:900;white-space:nowrap}
  </div>
 </header>
 
+<section class="cond"><h2>參加條件</h2><div class="cds"><div class="cd"><span class="ic ok"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#04200f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>實況盟友／合作夥伴</b><span>只有 Affiliate 與 Partner 頻道參加</span></div></div><div class="cd"><span class="ic ok"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#04200f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>實況主開啟「共享折扣促銷」</b><span>結帳畫面會顯示 65 折</span></div></div><div class="cd"><span class="ic ok"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#04200f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>只算社群贈訂</b><span>指定送給某個人的贈訂不算</span></div></div></div></section>
+
 <section class="sec">
  <div class="sh"><span class="bar"></span><h2>贈訂等級獎勵</h2><span class="en">GIFT SUB LEVEL COUNTER</span><span class="rule"></span><span class="num">9</span></div>
  <div class="sd"><p>在有參加活動的頻道送出至少 1 份社群贈訂，頻道的計數器每達到一個獎勵等級，你就拿到該等級的徽章與表情</p><p class="m">晚來也沒關係：送出贈訂後，會補發這個頻道已經解鎖的所有等級。Level 9 解鎖全部獎勵</p></div>
  <ol class="rail" aria-label="Level 1–9"><li class="on"><b>1</b></li><li class=""><b>2</b></li><li class=""><b>3</b></li><li class="on"><b>4</b></li><li class=""><b>5</b></li><li class="on"><b>6</b></li><li class=""><b>7</b></li><li class=""><b>8</b></li><li class="on"><b>9</b></li></ol>
  <div class="lvs"><article class="lv"><header><span>LEVEL</span><span class="tiles"><b class="t tb">1</b></span></header><div class="its n2"><div class="it emote"><div class="pr"><div class="im i-PowerUpDoomL " role="img" aria-label="PowerUpDoomL"></div><div class="im i-PowerUpDoomR " role="img" aria-label="PowerUpDoomR"></div></div><span class="tag">表情 EMOTE</span><strong>PowerUpDoom<br>L + R</strong><em>L、R 兩個表情</em></div><div class="it badge"><div class="im i-EpicGifter " role="img" aria-label="Epic Gifter 2026"></div><span class="tag">徽章 BADGE</span><strong>Epic Gifter 2026</strong></div></div></article><article class="lv"><header><span>LEVEL</span><span class="tiles"><b class="t tb">4</b></span></header><div class="its n2"><div class="it emote"><div class="im i-EyesOfDoom " role="img" aria-label="EyesOfDoom"></div><span class="tag">表情 EMOTE</span><strong>EyesOfDoom</strong></div><div class="it emote"><div class="im i-ForeverGrateful " role="img" aria-label="ForeverGrateful"></div><span class="tag">表情 EMOTE</span><strong>ForeverGrateful</strong></div></div></article><article class="lv"><header><span>LEVEL</span><span class="tiles"><b class="t tb">6</b></span></header><div class="its n2"><div class="it badge"><div class="im i-UltraGifter " role="img" aria-label="Ultra Gifter 2026"></div><span class="tag">徽章 BADGE</span><strong>Ultra Gifter 2026</strong></div><div class="it emote"><div class="im i-NaughtyList " role="img" aria-label="NaughtyList"></div><span class="tag">表情 EMOTE</span><strong>NaughtyList</strong></div></div></article><article class="lv"><header><span>LEVEL</span><span class="tiles"><b class="t tb">9</b></span></header><div class="its n2"><div class="it badge"><div class="im i-UltimateGifter " role="img" aria-label="Ultimate Gifter 2026"></div><span class="tag">徽章 BADGE</span><strong>Ultimate Gifter 2026</strong></div><div class="it emote"><div class="im i-StarPower " role="img" aria-label="StarPower"></div><span class="tag">表情 EMOTE</span><strong>StarPower</strong></div></div></article></div>
+ <div class="cnt"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 8.5c-2 0-3.5 1.6-3.5 3.5S5 15.5 7 15.5c3.5 0 6.5-7 10-7 2 0 3.5 1.6 3.5 3.5S19 15.5 17 15.5c-3.5 0-6.5-7-10-7z" fill="none" stroke="#04200f" stroke-width="2.6" stroke-linecap="round"/></svg></span><div><b>計數器累積到活動結束</b><span>不用一次衝完：已解鎖的等級馬上拿到，之後頻道每升一級也會補發給你</span></div></div>
  <div class="notes"><div class="note"><b>計算方式</b><span>社群贈訂與加碼贈訂都算數；Tier 2 贈訂算 2 份、Tier 3 算 5 份</span></div><div class="note"><b>不算數</b><span>自己訂閱、收到別人的贈訂、Prime，以及指定送給某一個人的贈訂</span></div><div class="note"><b>各頻道分開</b><span>獎勵看你贈訂的那個頻道升到幾級；每級需要幾份贈訂，請看頻道內的計數器</span></div></div>
 </section>
 
