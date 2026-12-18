@@ -53,10 +53,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC
 .kvc{display:flex;flex-direction:column;align-items:center;text-align:center}
 .hood{width:clamp(70px,11vw,118px);aspect-ratio:168/142;filter:drop-shadow(0 0 18px rgba(76,240,138,.55))}
 .eb{margin:10px 0 2px;font-size:clamp(11px,1.4vw,14px);font-weight:700;letter-spacing:.24em;color:var(--g)}
-.doom{font:900 clamp(44px,9.6vw,124px)/1 "Cinzel",serif;letter-spacing:.04em;
+.doom{font:900 clamp(40px,9vw,116px)/1.05 "Cinzel","Noto Sans TC",serif;letter-spacing:.03em;white-space:nowrap;
  background:linear-gradient(180deg,#ffffff 0%,#dfe6e2 30%,#7f8b85 52%,#eef3f0 60%,#a9b4ae 78%,#4d5852 100%);
  -webkit-background-clip:text;background-clip:text;color:transparent;
  filter:drop-shadow(0 2px 0 #0a120d) drop-shadow(0 0 26px rgba(76,240,138,.38));padding:4px 0}
+.doom.d-zh{font-size:clamp(30px,6.4vw,84px);letter-spacing:.02em}
 main{max-width:1200px;margin:0 auto;padding:28px 16px 40px;display:flex;flex-direction:column;gap:44px}
 .head{margin-top:-6px;display:flex;flex-direction:column;gap:24px;padding:28px 32px;background:var(--pn);border:1px solid var(--ln);border-radius:18px}
 .hrow{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
@@ -138,7 +139,7 @@ h2{margin:0;font-size:26px;font-weight:900;white-space:nowrap}
   <div class="kvc">
    <div class="im i-EyesOfDoom hood" role="img" aria-label="EyesOfDoom"></div>
    <p class="eb">TWITCH · BONUS ROUND 2026 × MARVEL RIVALS</p>
-   <div class="doom" aria-label="DOOMSDAY">DOOMSDAY</div>
+   <div class="doom d-en" aria-label="BONUS ROUND">BONUS ROUND</div>
   </div>
   <div class="im i-PowerUpDoomR g gr" role="img" aria-label="PowerUpDoomR"></div>
  </div>
