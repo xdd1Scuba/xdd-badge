@@ -445,6 +445,63 @@ html.th-comic .drules .rs{color:#3a3a3a}
 html.th-comic .dok{background:#000;color:#4cf08a;box-shadow:none}
 html.th-comic .dck{border:2px solid #000;box-shadow:2px 2px 0 #000}
 
+/* ===================== 遊戲版（窄欄）精簡版面 ===================== */
+.gdin{gap:10px!important;padding:12px 14px 12px!important}
+.ghead{display:flex;align-items:center;gap:9px;padding-bottom:10px;border-bottom:1px solid #1b2c20}
+.ghead .ghood{flex:none;width:40px;height:40px}
+.gtt{flex:1;min-width:0;font-size:22px;font-weight:900;line-height:1.1;color:#fff;white-space:nowrap;text-shadow:0 2px 0 #06140b,0 0 14px rgba(76,240,138,.4)}
+.ghead .dst{font-size:13px;padding:4px 9px}
+.glvp{flex:none;display:flex;align-items:center;gap:5px;font-size:12px;color:var(--mu);white-space:nowrap}
+.glvp b{padding:4px 8px;border-radius:7px;background:var(--g);color:#04200f;font-size:17px;font-weight:900}
+.ginfo{display:flex;flex-direction:column;gap:7px}
+.grow{display:flex;align-items:center;gap:10px;min-width:0}
+.gk{flex:none;padding:4px 8px;border-radius:6px;background:#16271d;color:var(--g);font-size:13px;white-space:nowrap}
+.goff{flex:none;padding:4px 8px;border-radius:6px;background:#ffd23f;color:#1a1300;font-size:13px;font-weight:900;white-space:nowrap}
+.gv{font-size:16.5px;line-height:1.35;color:#fff;min-width:0}
+.gv small{font-size:13px;color:var(--mu);margin-left:4px}
+.gv em,.glong em,.gfrog em{font-style:normal;color:#ffd23f}
+.gsec{display:flex;align-items:center;gap:10px;margin-top:2px}
+.gsec::after{content:"";flex:1;height:1px;background:#24392b}
+.gnow{padding:5px 12px;border-radius:7px;background:#ffd23f;color:#1a1300;font-size:17px;font-weight:900;box-shadow:0 0 14px rgba(255,210,63,.4);white-space:nowrap}
+.gsec.lock span{font-size:14px;color:var(--mu);white-space:nowrap}
+.ggrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}
+.gi{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:10px;background:#0b130e;border:1px solid #172419;min-width:0}
+.gi.got{border:1.5px solid rgba(255,210,63,.75);box-shadow:0 0 10px rgba(255,210,63,.18)}
+.gi.lock{opacity:.5}
+.gi>.im{flex:none;width:46px;height:46px}
+.gx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.gi b{display:block;max-width:100%;white-space:nowrap;font-size:16px;line-height:1.15;color:#fff}
+.gi.emote b{color:var(--g)}
+.gm{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mu);white-space:nowrap}
+.glv{font-style:normal;padding:2px 6px;border-radius:5px;background:var(--g);color:#04200f;font-weight:900;font-size:12px}
+.gi.lock .glv{background:#3a4a40;color:#c7d2cb}
+.glong{display:flex;align-items:center;gap:12px;padding:10px 13px;border-radius:12px;border:1.5px solid rgba(76,240,138,.6);background:linear-gradient(90deg,rgba(76,240,138,.18),rgba(76,240,138,.05))}
+.glong>i{flex:none;font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--g);color:#04200f;font-size:20px;font-weight:900;box-shadow:0 0 12px rgba(76,240,138,.5)}
+.glong b{display:block;font-size:18px;color:#fff;line-height:1.25}
+.glong p{margin:3px 0 0;font-size:15px;line-height:1.4;color:#dfe9e3}
+.gfrog{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:12px;background:#0f1812;border:1px solid #1c2a20}
+.gfrog>.im{flex:none;width:54px;height:54px}
+.gfh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gfh b{font-size:19px}
+.gfh i{font-style:normal;font-size:12px;padding:3px 7px;border-radius:5px;background:rgba(76,240,138,.12);color:var(--g)}
+.gfrog p{margin:2px 0 0;font-size:15px;color:var(--mu)}
+.greq{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;font-size:12.5px;color:var(--mu)}
+.greq span{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.greq .dck{width:16px;height:16px;margin:0;box-shadow:none}.greq .dck svg{width:11px;height:11px}
+/* 平面／美漫主題 */
+html.th-flat .gtt{text-shadow:0 3px 0 #0b3d20}
+html.th-flat .gnow,html.th-flat .gi.got,html.th-flat .glong>i,html.th-flat .glong{box-shadow:none}
+html.th-flat .glong{background:#4cf08a;border:0}html.th-flat .glong b,html.th-flat .glong p{color:#06140b}html.th-flat .glong em{color:#06140b;text-decoration:underline}
+html.th-flat .glong>i{background:#06140b;color:#4cf08a}
+html.th-flat .gi{background:#142219;border:0}html.th-flat .gi.got{border:2px solid #ffd23f}
+html.th-flat .gfrog{background:#142219;border:0}
+html.th-comic .gtt{color:#fff;text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000,3px 3px 0 #000}
+html.th-comic .gi{background:#261840;border:2px solid #000}html.th-comic .gi.got{border:2px solid #ffd23f;box-shadow:3px 3px 0 #000}
+html.th-comic .glong{background:#ffe14d;border:3px solid #000;box-shadow:4px 4px 0 #000}html.th-comic .glong b,html.th-comic .glong p,html.th-comic .glong em{color:#000}
+html.th-comic .glong>i{background:#000;color:#ffe14d;box-shadow:none}
+html.th-comic .gfrog{background:#1d1230;border:2px solid #000;box-shadow:3px 3px 0 #000}
+html.th-comic .gnow{border:2px solid #000;box-shadow:3px 3px 0 #000}
+
 /* Bonus 版標題列：頭貼｜日期時間（靠中間）｜中英切換（原位）｜空（右上角留給「現在贈訂解鎖」overlay） */
 .head-in .legend{display:none!important}
 .head-in .me{grid-column:1;grid-row:1}
@@ -811,19 +868,47 @@ function bonusHTML(ph){
       <ul>${BR_RULES.map(([zt,zs,et,es])=>`<li><i class="dck">${BR_CK}</i><div><b>${B2(zt,et)}</b><div class="rs">${B2(zs,es)}</div></div></li>`).join("")}</ul></div>
   </div>`;
 }
+/* ---------- 遊戲版（窄欄）精簡版面：大字、一區一件事 ----------
+   1 標題列（小）＋狀態＋目前等級　2 活動時間＋65 折（只算社群贈訂）　3 現在贈訂解鎖（2 欄大字）＋滿 9 等再解鎖
+   4 滿 9 等之前贈訂的人一次拿到全部獎勵　5 Frogjolnir　6 參加條件（一行小字） */
+const BR_ITEMS=[[1,"b","EpicGifter","Epic Gifter 2026"],[6,"b","UltraGifter","Ultra Gifter 2026"],[9,"b","UltimateGifter","Ultimate Gifter 2026"],
+  [1,"e","PowerUpDoomL","PowerUpDoomL"],[1,"e","PowerUpDoomR","PowerUpDoomR"],[4,"e","EyesOfDoom","EyesOfDoom"],[4,"e","ForeverGrateful","ForeverGrateful"],
+  [6,"e","NaughtyList","NaughtyList"],[9,"e","StarPower","StarPower"]];
+function bonusGameHTML(ph){
+  const st={soon:B2("即將開始","Starting soon"),live:B2("活動進行中","Live now"),end:B2("活動已結束","Ended")}[ph];
+  const L=BR_LEVEL, cell=([lv,ty,k,nm],cls)=>`<div class="gi ${ty==="b"?"badge":"emote"} ${cls}">${dim(k)}<div class="gx"><b>${nm}</b><div class="gm"><i class="glv">LV ${lv}</i>${ty==="b"?B2("徽章","Badge"):B2("貼圖","Emote")}</div></div></div>`;
+  const got=L===null?BR_ITEMS:BR_ITEMS.filter(r=>r[0]<=L), lock=L===null?[]:BR_ITEMS.filter(r=>r[0]>L);
+  const order=a=>[...a.filter(r=>r[1]==="b"),...a.filter(r=>r[1]==="e")];
+  return `<div class="din gdin">
+    <div class="ghead">${dim("EyesOfDoom","ghood")}<div class="gtt">${B2("Twitch 年末 Bonus 局","BONUS ROUND 2026")}</div>
+      <span class="dst ${ph}">${st}</span>${L!==null?`<span class="glvp">${B2("目前","NOW")} <b>LV ${L}</b></span>`:""}</div>
+    <div class="ginfo">
+      <div class="grow"><span class="gk">${B2("活動時間","Dates")}</span><span class="gv">${B2("12/19（六）02:00 → 1/1（五）15:59 <small>台灣時間</small>","Dec 18 (Fri) 18:00 → Jan 1 (Fri) 07:59 <small>UTC</small>")}</span></div>
+      <div class="grow"><span class="goff">35% OFF</span><span class="gv">${B2("社群贈訂 <em>65 折</em><small>（指定送給某人的不算）</small>","Community gift subs <em>35% off</em> <small>(gifts to one person don't count)</small>")}</span></div>
+    </div>
+    <div class="gsec"><span class="gnow">${L===null?B2("贈訂等級獎勵","Gift sub rewards"):B2("現在贈訂解鎖","Unlocked by gifting now")}</span></div>
+    <div class="ggrid">${order(got).map(r=>cell(r,L===null?"":"got")).join("")}</div>
+    ${lock.length?`<div class="gsec lock"><span>${B2(`滿 ${lock[0][0]} 等再解鎖`,`Unlocks at Level ${lock[0][0]}`)}</span></div><div class="ggrid">${order(lock).map(r=>cell(r,"lock")).join("")}</div>`:""}
+    <div class="glong"><i>∞</i><div><b>${B2("之前贈訂的人也算！","Already gifted? You still count!")}</b>
+      <p>${B2("只要 <em>1/1</em> 前頻道滿 <em>9 等</em>，之前贈訂過的人都會一次拿到全部獎勵（<em>3 徽章＋6 貼圖</em>）","If the channel hits <em>Level 9</em> before <em>Jan 1</em>, everyone who gifted gets every reward at once (<em>3 badges + 6 emotes</em>)")}</p></div></div>
+    <div class="gfrog">${dim("Frogjolnir")}<div><div class="gfh"><b>Frogjolnir</b><i>${B2("觀看獎勵・免費","Watch reward · Free")}</i></div>
+      <p>${B2("看 <em>Marvel Rivals</em> 分類實況 <em>120 分鐘</em>","Watch <em>Marvel Rivals</em> streams for <em>120 min</em>")}</p></div></div>
+    <div class="greq">${[B2("合作夥伴頻道","Partner channel"),B2("已開啟共享折扣促銷","Shared discounts on"),B2("只算社群贈訂","Community gifts only")].map(x=>`<span><i class="dck">${BR_CK}</i>${x}</span>`).join("")}</div>
+  </div>`;
+}
 var BR_SIG="";
 function renderBonus(){
   const body=document.getElementById("bonusBody"); if(!body) return;
   const panel=body.closest(".doom"), nar=panel.clientWidth<600, tall=panel.clientHeight>880, ph=brPhase(now()), k=ph+"/"+nar+"/"+tall;
   if(k===BR_SIG) return; BR_SIG=k;
-  panel.classList.toggle("nar",nar); panel.classList.toggle("tall",tall); body.innerHTML=bonusHTML(ph); bonusFit();
+  panel.classList.toggle("nar",nar); panel.classList.toggle("tall",tall); body.innerHTML=nar?bonusGameHTML(ph):bonusHTML(ph); bonusFit();
 }
 // 放不下時整塊等比縮小（字型、語言、欄寬不同時都不會被切掉）。
 // 先用「縮放後的寬度」排版量高度，反覆幾次找到剛好放得下的比例；單字太長（例如 ForeverGrateful）就把那一行字縮小，最小 10px
 function bonusFit(){const b=document.getElementById("bonusBody"),pin=b&&b.querySelector(".din");if(!pin)return;
   const H=b.clientHeight,W=b.clientWidth; if(H<=0||W<=0)return;
   const rg=document.createRange(), tw=e=>{rg.selectNodeContents(e);return rg.getBoundingClientRect().width}; // 文字最寬那一行的寬度
-  const shrink=()=>pin.querySelectorAll(".dit b").forEach(e=>{e.style.fontSize="";const w=e.getBoundingClientRect().width;if(tw(e)<=w+.5)return;
+  const shrink=()=>pin.querySelectorAll(".dit b,.gi b,.gtt").forEach(e=>{e.style.fontSize="";const w=e.getBoundingClientRect().width;if(tw(e)<=w+.5)return;
     let f=parseFloat(getComputedStyle(e).fontSize);while(tw(e)>w-2&&f>10){f-=.5;e.style.fontSize=f+"px"}});
   pin.style.zoom=1;pin.style.height="auto";let z=1;
   const hero=pin.querySelector(".dhero"),fitT=()=>pin.querySelectorAll(".dtt,.dsub").forEach(e=>{e.style.fontSize="";let f=parseFloat(getComputedStyle(e).fontSize);
