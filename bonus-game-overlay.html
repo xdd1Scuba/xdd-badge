@@ -502,6 +502,28 @@ html.th-comic .glong>i{background:#000;color:#ffe14d;box-shadow:none}
 html.th-comic .gfrog{background:#1d1230;border:2px solid #000;box-shadow:3px 3px 0 #000}
 html.th-comic .gnow{border:2px solid #000;box-shadow:3px 3px 0 #000}
 
+/* 遊戲版左欄夠寬（≥500px）：獎勵排 3 欄、9 等的獎勵併進同一格（淡色），省下高度讓字變大 */
+.doom.w3 .ggrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.doom.w3 .gi{flex-direction:column;align-items:center;gap:5px;padding:8px 6px 7px;text-align:center}
+.doom.w3 .gi>.im{width:52px;height:52px}
+.doom.w3 .gx{align-items:center;gap:5px}
+.doom.w3 .gi b{white-space:normal;overflow-wrap:normal;font-size:16px;line-height:1.15;text-align:center}
+.doom.w3 .gm{justify-content:center}
+/* 遊戲版：放大「現在贈訂解鎖」「LV／徽章／貼圖」「之前贈訂的人也算」，兩個重點加呼吸發光 */
+.gnow{font-size:22px!important;padding:6px 16px!important;border-radius:9px!important;animation:gGold 2.4s ease-in-out infinite}
+@keyframes gGold{0%,100%{box-shadow:0 0 10px rgba(255,210,63,.45),0 0 0 0 rgba(255,210,63,.0)}50%{box-shadow:0 0 22px rgba(255,210,63,.85),0 0 0 4px rgba(255,210,63,.18)}}
+.gm{font-size:15px!important;gap:7px!important}
+.glv{font-size:15px!important;padding:2px 7px!important}
+.glong{padding:12px 15px!important;animation:gGreen 2.4s ease-in-out infinite}
+@keyframes gGreen{0%,100%{box-shadow:0 0 10px rgba(76,240,138,.25);border-color:rgba(76,240,138,.6)}50%{box-shadow:0 0 26px rgba(76,240,138,.6),inset 0 0 18px rgba(76,240,138,.12);border-color:rgba(76,240,138,1)}}
+.glong>i{width:40px!important;height:40px!important;font-size:24px!important}
+.glong b{font-size:23px!important;text-shadow:0 0 14px rgba(76,240,138,.55)}
+.glong p{font-size:17.5px!important;margin-top:4px!important}
+html.th-flat .gnow,html.th-flat .glong{animation:none}
+html.th-flat .glong b{text-shadow:none}
+html.th-comic .gnow,html.th-comic .glong{animation:none}
+html.th-comic .glong b{text-shadow:none}
+
 /* Bonus 版標題列：頭貼｜日期時間（靠中間）｜中英切換（原位）｜空（右上角留給「現在贈訂解鎖」overlay） */
 .head-in .legend{display:none!important}
 .head-in .me{grid-column:1;grid-row:1}
@@ -874,7 +896,7 @@ function bonusHTML(ph){
 const BR_ITEMS=[[1,"b","EpicGifter","Epic Gifter 2026"],[6,"b","UltraGifter","Ultra Gifter 2026"],[9,"b","UltimateGifter","Ultimate Gifter 2026"],
   [1,"e","PowerUpDoomL","PowerUpDoomL"],[1,"e","PowerUpDoomR","PowerUpDoomR"],[4,"e","EyesOfDoom","EyesOfDoom"],[4,"e","ForeverGrateful","ForeverGrateful"],
   [6,"e","NaughtyList","NaughtyList"],[9,"e","StarPower","StarPower"]];
-function bonusGameHTML(ph){
+function bonusGameHTML(ph,w3){
   const st={soon:B2("即將開始","Starting soon"),live:B2("活動進行中","Live now"),end:B2("活動已結束","Ended")}[ph];
   const L=BR_LEVEL, cell=([lv,ty,k,nm],cls)=>`<div class="gi ${ty==="b"?"badge":"emote"} ${cls}">${dim(k)}<div class="gx"><b>${nm}</b><div class="gm"><i class="glv">LV ${lv}</i>${ty==="b"?B2("徽章","Badge"):B2("貼圖","Emote")}</div></div></div>`;
   const got=L===null?BR_ITEMS:BR_ITEMS.filter(r=>r[0]<=L), lock=L===null?[]:BR_ITEMS.filter(r=>r[0]>L);
@@ -887,8 +909,8 @@ function bonusGameHTML(ph){
       <div class="grow"><span class="goff">35% OFF</span><span class="gv">${B2("社群贈訂 <em>65 折</em><small>（指定送給某人的不算）</small>","Community gift subs <em>35% off</em> <small>(gifts to one person don't count)</small>")}</span></div>
     </div>
     <div class="gsec"><span class="gnow">${L===null?B2("贈訂等級獎勵","Gift sub rewards"):B2("現在贈訂解鎖","Unlocked by gifting now")}</span></div>
-    <div class="ggrid">${order(got).map(r=>cell(r,L===null?"":"got")).join("")}</div>
-    ${lock.length?`<div class="gsec lock"><span>${B2(`滿 ${lock[0][0]} 等再解鎖`,`Unlocks at Level ${lock[0][0]}`)}</span></div><div class="ggrid">${order(lock).map(r=>cell(r,"lock")).join("")}</div>`:""}
+    ${w3?`<div class="ggrid">${order(got).map(r=>cell(r,L===null?"":"got")).join("")}${order(lock).map(r=>cell(r,"lock")).join("")}</div>`:`<div class="ggrid">${order(got).map(r=>cell(r,L===null?"":"got")).join("")}</div>`}
+    ${lock.length&&!w3?`<div class="gsec lock"><span>${B2(`滿 ${lock[0][0]} 等再解鎖`,`Unlocks at Level ${lock[0][0]}`)}</span></div><div class="ggrid">${order(lock).map(r=>cell(r,"lock")).join("")}</div>`:""}
     <div class="glong"><i>∞</i><div><b>${B2("之前贈訂的人也算！","Already gifted? You still count!")}</b>
       <p>${B2("只要 <em>1/1</em> 前頻道滿 <em>9 等</em>，之前贈訂過的人都會一次拿到全部獎勵（<em>3 徽章＋6 貼圖</em>）","If the channel hits <em>Level 9</em> before <em>Jan 1</em>, everyone who gifted gets every reward at once (<em>3 badges + 6 emotes</em>)")}</p></div></div>
     <div class="gfrog">${dim("Frogjolnir")}<div><div class="gfh"><b>Frogjolnir</b><i>${B2("觀看獎勵・免費","Watch reward · Free")}</i></div>
@@ -899,38 +921,52 @@ function bonusGameHTML(ph){
 var BR_SIG="";
 function renderBonus(){
   const body=document.getElementById("bonusBody"); if(!body) return;
-  const panel=body.closest(".doom"), nar=panel.clientWidth<600, tall=panel.clientHeight>880, ph=brPhase(now()), k=ph+"/"+nar+"/"+tall;
+  const panel=body.closest(".doom"), nar=panel.clientWidth<600, w3=nar&&panel.clientWidth>=500, tall=panel.clientHeight>880, ph=brPhase(now()), k=ph+"/"+nar+"/"+tall+"/"+w3;
   if(k===BR_SIG) return; BR_SIG=k;
-  panel.classList.toggle("nar",nar); panel.classList.toggle("tall",tall); body.innerHTML=nar?bonusGameHTML(ph):bonusHTML(ph); bonusFit();
+  panel.classList.toggle("nar",nar); panel.classList.toggle("tall",tall); panel.classList.toggle("w3",w3); body.innerHTML=nar?bonusGameHTML(ph,w3):bonusHTML(ph); bonusFit();
 }
 // 放不下時整塊等比縮小（字型、語言、欄寬不同時都不會被切掉）。
 // 先用「縮放後的寬度」排版量高度，反覆幾次找到剛好放得下的比例；單字太長（例如 ForeverGrateful）就把那一行字縮小，最小 10px
 function bonusFit(){const b=document.getElementById("bonusBody"),pin=b&&b.querySelector(".din");if(!pin)return;
   const H=b.clientHeight,W=b.clientWidth; if(H<=0||W<=0)return;
   const rg=document.createRange(), tw=e=>{rg.selectNodeContents(e);return rg.getBoundingClientRect().width}; // 文字最寬那一行的寬度
-  const shrink=()=>pin.querySelectorAll(".dit b,.gi b,.gtt").forEach(e=>{e.style.fontSize="";const w=e.getBoundingClientRect().width;if(tw(e)<=w+.5)return;
-    let f=parseFloat(getComputedStyle(e).fontSize);while(tw(e)>w-2&&f>10){f-=.5;e.style.fontSize=f+"px"}});
+  const shrink=()=>pin.querySelectorAll(".dit b,.gi b,.gtt").forEach(e=>{e.style.fontSize="";const w=e.getBoundingClientRect().width;if(tw(e)<=w-2)return;
+    let f=parseFloat(getComputedStyle(e).fontSize);while(tw(e)>w-4&&f>10){f-=.5;e.style.fontSize=f+"px"}});
   pin.style.zoom=1;pin.style.height="auto";let z=1;
   const hero=pin.querySelector(".dhero"),fitT=()=>pin.querySelectorAll(".dtt,.dsub").forEach(e=>{e.style.fontSize="";let f=parseFloat(getComputedStyle(e).fontSize);
     while(e.scrollWidth>hero.clientWidth-110&&f>12){f-=1;e.style.fontSize=f+"px"}});
-  for(let i=0;i<4;i++){pin.style.width=(W/z)+"px";shrink();fitT();const nat=pin.scrollHeight,nz=Math.min(1.3,Math.floor(H/nat*1000)/1000); // 空間比較多時也會放大填滿（最多 1.3 倍）
+  for(let i=0;i<4;i++){pin.style.width=(W/z)+"px";shrink();fitT();const nat=pin.scrollHeight,nz=Math.min(1.08,Math.floor(H/nat*1000)/1000); // 空間比較多時也會放大填滿（最多 1.08 倍，再大格子會太窄）
     if(Math.abs(nz-z)<.004){z=Math.min(z,nz);break} z=nz}
   for(let i=0;i<3;i++){pin.style.width=(W/z)+"px";shrink();fitT();const nat=pin.scrollHeight;if(nat*z<=H-4)break;z=Math.floor((H-4)/nat*1000)/1000} // 最後確認一次，留 4px 餘裕
   pin.style.zoom=z;pin.style.height=(H/z)+"px"}
 setInterval(()=>{renderBonus();bonusFit()},1000);
 addEventListener("resize",()=>{BR_SIG="";renderBonus()});
 document.fonts&&document.fonts.ready.then(()=>{BR_SIG="";renderBonus()});
-/* Bonus 版：擺放框之後 → 不放聊天室（?chat=1 可以放回來），Bonus 欄底部離畫面底部 ?bottom= px（預設 200，下方留給其他 overlay）、背景挖空遊戲畫面、重畫 Bonus 欄 */
+/* Bonus 版：擺放框之後重新排版（Bonus 欄＋遊戲框）、背景挖空遊戲畫面、重畫 Bonus 欄
+   預設：不放聊天室（?chat=1 放回）；Bonus 欄和遊戲框底部都對齊「離畫面底部 ?bottom= px」（預設 200），
+   遊戲框維持 16:9 靠右，左邊剩下的寬度全部給 Bonus 欄（遊戲框縮小、Bonus 欄變寬，字可以更大）。
+   ?auto=0 → 改回照控制台設定的框位置 */
+let GAME_RECT=null;
 function bonusPlace(){
-  if(P.get("chat")!=="1"){const b=CFG.boxes.badges,bt=Math.max(0,+(P.get("bottom")??200)||0);document.querySelector('[data-box="chat"]').hidden=true;
-    // Bonus 欄底部離畫面最下面 bottom px（預設 200，網址 ?bottom= 可改），下方留給其他 overlay
-    document.querySelector('[data-box="badges"]').style.height=Math.max(300,CFG.height-bt-b.y)+"px"}
+  const c=CFG.boxes.chat,b=CFG.boxes.badges,g=CFG.boxes.game,bt=Math.max(0,+(P.get("bottom")??200)||0);
+  const elB=document.querySelector('[data-box="badges"]'),elG=document.querySelector('[data-box="game"]'),elC=document.querySelector('[data-box="chat"]');
+  GAME_RECT={x:+g.x,y:+g.y,w:+g.w,h:+g.h};
+  if(P.get("chat")!=="1"){
+    elC.hidden=true;
+    const bottom=CFG.height-bt;
+    if(P.get("auto")!=="0"&&g.show!==false){
+      const gap=8,right=CFG.boxes.head.x+CFG.boxes.head.w,gh=Math.max(200,bottom-g.y),gw=Math.round(gh*16/9),gx=right-gw;
+      GAME_RECT={x:gx,y:+g.y,w:gw,h:gh};
+      Object.assign(elG.style,{left:gx+"px",top:g.y+"px",width:gw+"px",height:gh+"px"});
+      Object.assign(elB.style,{left:b.x+"px",top:g.y+"px",width:Math.max(300,gx-gap-b.x)+"px",height:gh+"px"});
+    }else elB.style.height=Math.max(300,bottom-b.y)+"px";
+  }
   cutBg(); BR_SIG=""; renderBonus();
 }
 /* 背景挖空遊戲畫面（圓角跟遊戲框一樣） */
 function cutBg(){const bg=$("bg");if(!bg)return;const g=CFG.boxes.game,W=CFG.width,H=CFG.height;
   if(g.show===false){bg.style.webkitMaskImage=bg.style.maskImage="none";return}
-  const x=+g.x,y=+g.y,w=+g.w,h=+g.h,r=Math.min(Math.max(0,+CFG.frameRadius||0),w/2,h/2);
+  const R=GAME_RECT||g,x=+R.x,y=+R.y,w=+R.w,h=+R.h,r=Math.min(Math.max(0,+CFG.frameRadius||0),w/2,h/2);
   const d=`M0 0H${W}V${H}H0Z M${x+r} ${y}H${x+w-r}A${r} ${r} 0 0 1 ${x+w} ${y+r}V${y+h-r}A${r} ${r} 0 0 1 ${x+w-r} ${y+h}H${x+r}A${r} ${r} 0 0 1 ${x} ${y+h-r}V${y+r}A${r} ${r} 0 0 1 ${x+r} ${y}Z`;
   const u=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${W}' height='${H}' viewBox='0 0 ${W} ${H}' preserveAspectRatio='none'><path fill-rule='evenodd' d='${d}'/></svg>`)}")`;
   bg.style.webkitMaskImage=bg.style.maskImage=u}
