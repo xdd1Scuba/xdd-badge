@@ -524,12 +524,10 @@ html.th-flat .glong b{text-shadow:none}
 html.th-comic .gnow,html.th-comic .glong{animation:none}
 html.th-comic .glong b{text-shadow:none}
 
-/* Bonus 版標題列：頭貼｜日期時間（靠中間）｜中英切換（原位）｜空（右上角留給「現在贈訂解鎖」overlay） */
-.head-in .legend{display:none!important}
-.head-in .me{grid-column:1;grid-row:1}
-.head-in .clock{grid-column:2;grid-row:1;justify-content:flex-end}
-.head-in .langbox{grid-column:3;grid-row:1}
-.head-in.narrow .clock{grid-column:2}
+/* 9 等：「目前 LV 9　贈訂 1 份就可以拿全部獎勵」整條大字 */
+.gsec:has(.g9)::after{display:none}
+.gnow.g9{flex:1;font-size:25px!important;line-height:1.3;padding:8px 16px!important;white-space:normal;text-align:center}
+.gnow.g9 b{font-weight:900;color:#000;background:rgba(255,255,255,.55);padding:0 6px;border-radius:5px}
 </style>
 </head>
 <body>
@@ -903,16 +901,18 @@ function bonusGameHTML(ph,w3){
   const order=a=>[...a.filter(r=>r[1]==="b"),...a.filter(r=>r[1]==="e")];
   return `<div class="din gdin">
     <div class="ghead">${dim("EyesOfDoom","ghood")}<div class="gtt">${B2("Twitch 年末 Bonus 局","BONUS ROUND 2026")}</div>
-      <span class="dst ${ph}">${st}</span>${L!==null?`<span class="glvp">${B2("目前","NOW")} <b>LV ${L}</b></span>`:""}</div>
+      <span class="dst ${ph}">${st}</span>${L!==null&&L<9?`<span class="glvp">${B2("目前","NOW")} <b>LV ${L}</b></span>`:""}</div>
     <div class="ginfo">
       <div class="grow"><span class="gk">${B2("活動時間","Dates")}</span><span class="gv">${B2("12/19（六）02:00 → 1/1（五）15:59 <small>台灣時間</small>","Dec 18 (Fri) 18:00 → Jan 1 (Fri) 07:59 <small>UTC</small>")}</span></div>
       <div class="grow"><span class="goff">35% OFF</span><span class="gv">${B2("社群贈訂 <em>65 折</em><small>（指定送給某人的不算）</small>","Community gift subs <em>35% off</em> <small>(gifts to one person don't count)</small>")}</span></div>
     </div>
-    <div class="gsec"><span class="gnow">${L===null?B2("贈訂等級獎勵","Gift sub rewards"):B2("現在贈訂解鎖","Unlocked by gifting now")}</span></div>
+    <div class="gsec">${L!==null&&L>=9?`<span class="gnow g9">${B2(`目前 <b>LV ${L}</b>　贈訂 <b>1 份</b>就可以拿全部獎勵`,`Now <b>LV ${L}</b>: gift <b>1 sub</b> to get every reward`)}</span>`:`<span class="gnow">${L===null?B2("贈訂等級獎勵","Gift sub rewards"):B2("現在贈訂解鎖","Unlocked by gifting now")}</span>`}</div>
     ${w3?`<div class="ggrid">${order(got).map(r=>cell(r,L===null?"":"got")).join("")}${order(lock).map(r=>cell(r,"lock")).join("")}</div>`:`<div class="ggrid">${order(got).map(r=>cell(r,L===null?"":"got")).join("")}</div>`}
     ${lock.length&&!w3?`<div class="gsec lock"><span>${B2(`滿 ${lock[0][0]} 等再解鎖`,`Unlocks at Level ${lock[0][0]}`)}</span></div><div class="ggrid">${order(lock).map(r=>cell(r,"lock")).join("")}</div>`:""}
-    <div class="glong"><i>∞</i><div><b>${B2("之前贈訂的人也算！","Already gifted? You still count!")}</b>
-      <p>${B2("只要 <em>1/1</em> 前頻道滿 <em>9 等</em>，之前贈訂過的人都會一次拿到全部獎勵（<em>3 徽章＋6 貼圖</em>）","If the channel hits <em>Level 9</em> before <em>Jan 1</em>, everyone who gifted gets every reward at once (<em>3 badges + 6 emotes</em>)")}</p></div></div>
+    ${L!==null&&L>=9?`<div class="glong"><i>∞</i><div><b>${B2("已經滿 9 等！","Level 9 reached!")}</b>
+      <p>${B2("之前贈訂過的人已經拿到全部獎勵（<em>3 徽章＋6 貼圖</em>），現在送 <em>1 份</em>也能一次全部拿到","Everyone who gifted already has every reward (<em>3 badges + 6 emotes</em>). Gift <em>1 sub</em> now to get them all at once")}</p></div></div>`
+    :`<div class="glong"><i>∞</i><div><b>${B2("之前贈訂的人也算！","Already gifted? You still count!")}</b>
+      <p>${B2("只要 <em>1/1</em> 前頻道滿 <em>9 等</em>，之前贈訂過的人都會一次拿到全部獎勵（<em>3 徽章＋6 貼圖</em>）","If the channel hits <em>Level 9</em> before <em>Jan 1</em>, everyone who gifted gets every reward at once (<em>3 badges + 6 emotes</em>)")}</p></div></div>`}
     <div class="gfrog">${dim("Frogjolnir")}<div><div class="gfh"><b>Frogjolnir</b><i>${B2("觀看獎勵・免費","Watch reward · Free")}</i></div>
       <p>${B2("看 <em>Marvel Rivals</em> 分類實況 <em>120 分鐘</em>","Watch <em>Marvel Rivals</em> streams for <em>120 min</em>")}</p></div></div>
     <div class="greq">${[B2("合作夥伴頻道","Partner channel"),B2("已開啟共享折扣促銷","Shared discounts on"),B2("只算社群贈訂","Community gifts only")].map(x=>`<span><i class="dck">${BR_CK}</i>${x}</span>`).join("")}</div>
