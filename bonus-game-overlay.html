@@ -528,6 +528,12 @@ html.th-comic .glong b{text-shadow:none}
 .gsec:has(.g9)::after{display:none}
 .gnow.g9{flex:1;font-size:25px!important;line-height:1.3;padding:8px 16px!important;white-space:normal;text-align:center}
 .gnow.g9 b{font-weight:900;color:#000;background:rgba(255,255,255,.55);padding:0 6px;border-radius:5px}
+/* 放大：活動時間／65 折那兩行、最下面的參加條件 */
+.gk,.goff{font-size:15px!important;padding:5px 9px!important}
+.gv{font-size:19px!important}
+.gv small{font-size:15px!important}
+.greq{font-size:15px!important;gap:6px 16px!important}
+.greq .dck{width:20px!important;height:20px!important}.greq .dck svg{width:13px!important;height:13px!important}
 </style>
 </head>
 <body>
@@ -921,9 +927,9 @@ function bonusGameHTML(ph,w3){
 var BR_SIG="";
 function renderBonus(){
   const body=document.getElementById("bonusBody"); if(!body) return;
-  const panel=body.closest(".doom"), nar=panel.clientWidth<600, w3=nar&&panel.clientWidth>=500, tall=panel.clientHeight>880, ph=brPhase(now()), k=ph+"/"+nar+"/"+tall+"/"+w3;
+  const panel=body.closest(".doom"), nar=panel.clientWidth<600, w3=panel.clientWidth>=500, tall=panel.clientHeight>880, ph=brPhase(now()), k=ph+"/"+nar+"/"+tall+"/"+w3;
   if(k===BR_SIG) return; BR_SIG=k;
-  panel.classList.toggle("nar",nar); panel.classList.toggle("tall",tall); panel.classList.toggle("w3",w3); body.innerHTML=nar?bonusGameHTML(ph,w3):bonusHTML(ph); bonusFit();
+  panel.classList.toggle("nar",nar); panel.classList.toggle("tall",tall); panel.classList.toggle("w3",w3); body.innerHTML=bonusGameHTML(ph,w3); // 兩個 overlay 的左欄都用精簡大字版面（舊的 bonusHTML 保留備用） bonusFit();
 }
 // 放不下時整塊等比縮小（字型、語言、欄寬不同時都不會被切掉）。
 // 先用「縮放後的寬度」排版量高度，反覆幾次找到剛好放得下的比例；單字太長（例如 ForeverGrateful）就把那一行字縮小，最小 10px
