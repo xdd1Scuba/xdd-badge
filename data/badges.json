@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-25T17:02:42.255Z",
+ "updated_at": "2026-12-26T18:04:40.452Z",
  "count": 642,
  "badges": [
   {
@@ -14326,7 +14326,7 @@
   }
  ],
  "badgebase": {
-  "fetched_at": "2026-12-25T17:02:44.112Z",
+  "fetched_at": "2026-12-26T18:04:42.139Z",
   "events": [
    {
     "uid": "badge-28448524@badgebase.de",
@@ -14735,14 +14735,6 @@
     "summary": "🆓 RuneScape Santa Hat",
     "desc": "This badge was earned by watching 60 minutes of any channel streaming in the Old School RuneScape category during December 2026.\n\nTags: free, runescape\n\nDetails, streamers & collectors: https://badgebase.de/b/28448465-runescape-santa-hat/\n\n— BadgeBase.de",
     "url": "https://badgebase.de/b/28448465-runescape-santa-hat/"
-   },
-   {
-    "uid": "badge-28448448@badgebase.de",
-    "start": "2026-11-14T18:00:00.000Z",
-    "end": "2026-12-12T17:59:59.000Z",
-    "summary": "💰 Gallica",
-    "desc": "This badge was earned by subscribing or gifting a sub to a streamer in the Metaphor: ReFantazio category during the Switch 2 launch!\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448448-gallica/\n\n— BadgeBase.de",
-    "url": "https://badgebase.de/b/28448448-gallica/"
    },
    {
     "uid": "badge-28448408@badgebase.de",
