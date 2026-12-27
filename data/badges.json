@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-26T18:04:40.452Z",
+ "updated_at": "2026-12-27T23:31:44.641Z",
  "count": 642,
  "badges": [
   {
@@ -14326,7 +14326,7 @@
   }
  ],
  "badgebase": {
-  "fetched_at": "2026-12-26T18:04:42.139Z",
+  "fetched_at": "2026-12-27T23:32:05.452Z",
   "events": [
    {
     "uid": "badge-28448524@badgebase.de",
@@ -14647,22 +14647,6 @@
     "summary": "🆓 RuneScape Quest Icon",
     "desc": "This badge was earned by watching 60 minutes of any channel streaming in the RuneScape category.\n\nTags: free, runescape\n\nDetails, streamers & collectors: https://badgebase.de/b/28448463-runescape-quest-icon/\n\n— BadgeBase.de",
     "url": "https://badgebase.de/b/28448463-runescape-quest-icon/"
-   },
-   {
-    "uid": "badge-28448480@badgebase.de",
-    "start": "2026-12-02T08:00:00.000Z",
-    "end": "2026-12-13T23:29:59.000Z",
-    "summary": "🆓 Clixmas",
-    "desc": "This badge was earned by watching Clix during Clixmas!\n\nTags: free\n\nDetails, streamers & collectors: https://badgebase.de/b/28448480-clixmas/\n\n— BadgeBase.de",
-    "url": "https://badgebase.de/b/28448480-clixmas/"
-   },
-   {
-    "uid": "badge-28448481@badgebase.de",
-    "start": "2026-12-02T08:00:00.000Z",
-    "end": "2026-12-13T23:29:59.000Z",
-    "summary": "💰 Santa Clix",
-    "desc": "This badge was earned by gifting 3 subs in Clix's channel during Clixmas.\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448481-santa-clix/\n\n— BadgeBase.de",
-    "url": "https://badgebase.de/b/28448481-santa-clix/"
    },
    {
     "uid": "badge-28448469@badgebase.de",
