@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-27T23:31:44.641Z",
+ "updated_at": "2026-12-28T08:03:42.136Z",
  "count": 642,
  "badges": [
   {
@@ -14326,7 +14326,7 @@
   }
  ],
  "badgebase": {
-  "fetched_at": "2026-12-27T23:32:05.452Z",
+  "fetched_at": "2026-12-28T08:03:43.527Z",
   "events": [
    {
     "uid": "badge-28448524@badgebase.de",
@@ -14687,30 +14687,6 @@
     "summary": "🆓 Witcher Holidays Geralt",
     "desc": "This badge was earned by watching a streamer in The Witcher 3: Wild Hunt Remastered category for 30 minutes\n\nTags: free\n\nDetails, streamers & collectors: https://badgebase.de/b/28448474-witcher-holidays-geralt/\n\n— BadgeBase.de",
     "url": "https://badgebase.de/b/28448474-witcher-holidays-geralt/"
-   },
-   {
-    "uid": "badge-28448466@badgebase.de",
-    "start": "2026-12-01T08:00:00.000Z",
-    "end": "2026-12-14T07:59:59.000Z",
-    "summary": "💰 Giving",
-    "desc": "This badge was earned by donating $5 or more during Twitch Together for Good 2026!\n\nTags: paid, charity, heart\n\nDetails, streamers & collectors: https://badgebase.de/b/28448466-giving/\n\n— BadgeBase.de",
-    "url": "https://badgebase.de/b/28448466-giving/"
-   },
-   {
-    "uid": "badge-28448467@badgebase.de",
-    "start": "2026-12-01T08:00:00.000Z",
-    "end": "2026-12-14T07:59:59.000Z",
-    "summary": "💰 Giving-er",
-    "desc": "This badge was earned by donating $50 or more during Twitch Together for Good 2026!\n\nTags: paid, charity, heart\n\nDetails, streamers & collectors: https://badgebase.de/b/28448467-givinger/\n\n— BadgeBase.de",
-    "url": "https://badgebase.de/b/28448467-givinger/"
-   },
-   {
-    "uid": "badge-28448468@badgebase.de",
-    "start": "2026-12-01T08:00:00.000Z",
-    "end": "2026-12-14T07:59:59.000Z",
-    "summary": "💰 Giving-est",
-    "desc": "This badge was earned by donating $100 or more during Twitch Together for Good 2026!\n\nTags: paid, charity, heart\n\nDetails, streamers & collectors: https://badgebase.de/b/28448468-givingest/\n\n— BadgeBase.de",
-    "url": "https://badgebase.de/b/28448468-givingest/"
    },
    {
     "uid": "badge-28448465@badgebase.de",
