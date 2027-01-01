@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T00:02:43.972Z",
+ "updated_at": "2027-01-01T18:05:37.968Z",
  "count": 642,
  "badges": [
   {
@@ -14326,7 +14326,7 @@
   }
  ],
  "badgebase": {
-  "fetched_at": "2027-01-01T00:02:45.369Z",
+  "fetched_at": "2027-01-01T18:05:39.627Z",
   "events": [
    {
     "uid": "badge-28448524@badgebase.de",
@@ -14519,22 +14519,6 @@
     "summary": "🆓 Xenoflora",
     "desc": "This badge was earned by watching 30 minutes of a Warframe streamer during the launch of Warframe: Tau.\n\nTags: free\n\nDetails, streamers & collectors: https://badgebase.de/b/28448519-xenoflora/\n\n— BadgeBase.de",
     "url": "https://badgebase.de/b/28448519-xenoflora/"
-   },
-   {
-    "uid": "badge-28448482@badgebase.de",
-    "start": "2026-12-08T18:00:00.000Z",
-    "end": "2026-12-18T17:59:59.000Z",
-    "summary": "🆓 Apex Sigil",
-    "desc": "This badge was earned by watching a streamer in the Apex Legends category for 30 minutes\n\nTags: free\n\nDetails, streamers & collectors: https://badgebase.de/b/28448482-apex-sigil/\n\n— BadgeBase.de",
-    "url": "https://badgebase.de/b/28448482-apex-sigil/"
-   },
-   {
-    "uid": "badge-28448483@badgebase.de",
-    "start": "2026-12-08T18:00:00.000Z",
-    "end": "2026-12-18T17:59:59.000Z",
-    "summary": "💰 Predator Icon",
-    "desc": "This badge was earned by subscribing or gifting a sub to a streamer in the Apex Legends category\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448483-predator-icon/\n\n— BadgeBase.de",
-    "url": "https://badgebase.de/b/28448483-predator-icon/"
    },
    {
     "uid": "badge-28448484@badgebase.de",
