@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T18:05:37.968Z",
+ "updated_at": "2027-01-02T08:00:36.498Z",
  "count": 642,
  "badges": [
   {
@@ -14326,7 +14326,7 @@
   }
  ],
  "badgebase": {
-  "fetched_at": "2027-01-01T18:05:39.627Z",
+  "fetched_at": "2027-01-02T08:00:38.130Z",
   "events": [
    {
     "uid": "badge-28448524@badgebase.de",
@@ -14569,44 +14569,12 @@
     "url": "https://badgebase.de/b/28448522-arc-logo/"
    },
    {
-    "uid": "badge-28448520@badgebase.de",
-    "start": "2026-12-05T08:00:00.000Z",
-    "end": "2026-12-19T07:59:59.000Z",
-    "summary": "💰 2026 GTWS Finals - Skyline",
-    "desc": "This badge was earned by subscribing or gifting a sub to a streamer in the Gran Turismo 7 category during the 2026 Gran Turismo World Series Finals.\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448520-2026-gtws-finals---skyline/\n\n— BadgeBase.de",
-    "url": "https://badgebase.de/b/28448520-2026-gtws-finals---skyline/"
-   },
-   {
-    "uid": "badge-28448513@badgebase.de",
-    "start": "2026-12-04T08:00:00.000Z",
-    "end": "2026-12-19T07:58:59.000Z",
-    "summary": "💰 Aion 2",
-    "desc": "This badge was earned by subscribing or gifting a sub to a streamer in the Aion 2 category during the Season 2 launch!\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448513-aion-2/\n\n— BadgeBase.de",
-    "url": "https://badgebase.de/b/28448513-aion-2/"
-   },
-   {
-    "uid": "badge-28448514@badgebase.de",
-    "start": "2026-12-04T08:00:00.000Z",
-    "end": "2026-12-19T07:59:59.000Z",
-    "summary": "💰 Mega Man",
-    "desc": "This badge was earned by subscribing or gifting a sub to a streamer in select Capcom categories during Winter Drops Fest 2026!\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448514-mega-man/\n\n— BadgeBase.de",
-    "url": "https://badgebase.de/b/28448514-mega-man/"
-   },
-   {
     "uid": "badge-28448508@badgebase.de",
     "start": "2026-12-04T08:00:00.000Z",
     "end": "2027-01-01T07:59:59.000Z",
     "summary": "💰 St Trina",
     "desc": "This badge was earned by subscribing or gifting a sub to a streamer in the ELDEN RING category.\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448508-st-trina/\n\n— BadgeBase.de",
     "url": "https://badgebase.de/b/28448508-st-trina/"
-   },
-   {
-    "uid": "badge-28448510@badgebase.de",
-    "start": "2026-12-04T08:00:00.000Z",
-    "end": "2026-12-19T07:58:59.000Z",
-    "summary": "💰 Jeff-Pool",
-    "desc": "This badge was earned by subscribing or gifting a sub to a streamer in the Marvel Rivals category during Marvel Rivals' 2nd Anniversary!\n\nTags: paid\n\nDetails, streamers & collectors: https://badgebase.de/b/28448510-jeff-pool/\n\n— BadgeBase.de",
-    "url": "https://badgebase.de/b/28448510-jeff-pool/"
    },
    {
     "uid": "badge-28448509@badgebase.de",
